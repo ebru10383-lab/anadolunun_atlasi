@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gezilecek Yerler | Anadolu'nun Atlası</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bordo:#630b20;--bordo-koyu:#2b060f;--altin:#d4af37;--krem:#ffffff;--yazi:#4a0715}
+body{background:var(--krem);color:#3d2929;font-family:'Poppins',sans-serif;overflow-x:hidden}
+header{position:relative;min-height:430px;padding:50px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:white;overflow:hidden;background:#630b20}
+.hero-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-perde{position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,6,15,.25),rgba(43,6,15,.68))}
+header:before{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.5);pointer-events:none;z-index:2}
+header>*{position:relative;z-index:3}
+header h1{max-width:1100px;font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(52px,7vw,84px);line-height:1.25;color:#fff9eb;text-shadow:0 4px 25px #0009}
+.altin-cizgi{display:flex;align-items:center;gap:13px;margin:8px 0 10px;color:var(--altin)}
+.altin-cizgi span{display:block;width:55px;height:1px;background:linear-gradient(90deg,transparent,var(--altin))}
+.altin-cizgi span:last-child{transform:rotate(180deg)}
+header p{color:#f6e9d5;font-family:'Cormorant Garamond',serif;font-size:clamp(19px,3vw,25px);letter-spacing:1px;text-shadow:0 2px 12px #0009}
+.don{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:30px}
+.don-kutu{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:220px;padding:15px 26px;background:rgba(255,255,255,.92);color:var(--bordo);border:1px solid var(--altin);border-radius:999px;text-decoration:none;font-size:11px;font-weight:600;letter-spacing:1.2px;transition:.3s;white-space:nowrap}
+.don-kutu:hover{background:var(--bordo);color:white;transform:translateY(-3px)}
+.container{max-width:1200px;margin:0 auto;padding:55px 25px 70px}
+.bolum-baslik{text-align:center;margin-bottom:42px}
+.bolum-baslik h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(40px,5vw,56px);color:var(--bordo)}
+.bolum-baslik p{margin-top:8px;color:#8b7771;font-family:'Cormorant Garamond',serif;font-size:20px}
+.baslik-cizgi{width:75px;height:2px;background:var(--altin);margin:18px auto 0}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:27px}
+.kart{grid-column:span 2;position:relative;display:flex;flex-direction:column;align-items:center;min-height:285px;padding:35px 25px 28px;background:linear-gradient(145deg,#fffefa,#fff9ef);border:1px solid #eadcc8;border-top:3px solid var(--bordo);border-radius:18px;text-decoration:none;color:#443434;text-align:center;box-shadow:0 6px 22px #4a07150f;transition:.4s}
+.kart:nth-child(4){grid-column:2/span 2}
+.kart:nth-child(5){grid-column:4/span 2}
+.kart:before{content:"";position:absolute;inset:9px;border:1px solid #d4af373b;border-radius:12px;pointer-events:none}
+.kart:hover{transform:translateY(-9px) scale(1.025);box-shadow:0 18px 38px #4a071524;border-top-color:var(--altin)}
+.kart-numara{display:flex;align-items:center;justify-content:center;width:39px;height:39px;margin-bottom:17px;border:1px solid #d8bb79;border-radius:50%;color:#a47b32;font-family:'Cormorant Garamond',serif;font-size:20px}
+.kart:hover .kart-numara{background:var(--bordo);color:#f8efd9}
+.kart h3{font-family:'Cormorant Garamond',serif;font-size:32px;line-height:1.2;color:var(--bordo)}
+.kart p{margin:13px 0 22px;color:#806f69;font-size:12px;line-height:1.9;font-weight:300}
+.detay{margin-top:auto;padding:10px 22px;background:var(--bordo);color:#f0d68a;border-radius:999px;font-size:10px;letter-spacing:1px}
+.alt-not{text-align:center;margin-top:48px;padding:23px 20px;border-top:1px solid #e9dcc8;border-bottom:1px solid #e9dcc8;color:#927e70;font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic}
+.diger-sayfalar{text-align:center;padding:34px 24px 10px}
+.diger-yazi{font-family:'Great Vibes',cursive;font-size:38px;color:var(--bordo);margin-bottom:16px}
+.diger-butonlar{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.diger-buton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:300px;padding:18px 34px;background:#ffffff;color:var(--bordo);border:1px solid var(--altin);border-radius:999px;text-decoration:none;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;box-shadow:0 10px 26px #651b2b1a;transition:.3s}
+.diger-buton:hover{background:var(--bordo);color:white;transform:translateY(-3px)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.kart{grid-column:span 2}.kart:nth-child(4){grid-column:1/span 2}.kart:nth-child(5){grid-column:3/span 2}header{min-height:400px}}
+@media(max-width:560px){header{min-height:380px}.grid{grid-template-columns:1fr}.kart,.kart:nth-child(4),.kart:nth-child(5){grid-column:1;min-height:250px}.don-kutu{min-width:200px}.diger-buton{width:100%}.diger-yazi{font-size:32px}}
+</style>
+</head>
+<body>
+<header id="hero">
+<img class="hero-foto" id="heroFoto" alt="">
+<div class="hero-perde"></div>
+<h1 id="baslik"></h1>
+<div class="altin-cizgi"><span></span><b>✦</b><span></span></div>
+<p id="altYazi"></p>
+<div class="don">
+<a class="don-kutu" id="geriLink" href="#"><span id="geriYazi"></span></a>
+<a class="don-kutu" href="index.html">🏠 ANA SAYFA</a>
+</div>
+</header>
+<main class="container">
+<div class="bolum-baslik">
+<h2>Keşfe nereden başlamak istersin?</h2>
+<p>Binlerce yıllık tarihten günümüze uzanan güzellikler</p>
+<div class="baslik-cizgisi"></div>
+</div>
+<div class="grid" id="liste"></div>
+<div class="alt-not">“Her taşında bir tarih, her köşesinde keşfedilmeyi bekleyen bir hikâye...”</div>
+<div class="diger-sayfalar">
+<p class="diger-yazi">Keşfe devam etmek için bir butona dokun</p>
+<div class="diger-butonlar">
+<a class="diger-buton" id="linkOyun" href="#">❋ Halk Oyunlarına Git →</a>
+<a class="diger-buton" id="linkLez" href="#">❖ Yöresel Lezzetlere Git →</a>
+</div>
+</div>
+</main>
+<script src="sehirler.js"></script>
+<script src="gezilecek.js"></script>
+<script>
+const plaka = Number(new URLSearchParams(location.search).get('plaka')) || 6;
+const s = SEHIRLER[plaka] || SEHIRLER[6];
+document.title = s.ad + " Gezilecek Yerler | Anadolu'nun Atlası";
+const heroFoto = document.getElementById('heroFoto');
+const fotoAdaylari = ["images/" + plaka + ".jpg", s.foto, "images/adana.jpg"].filter(Boolean);
+let fotoSira = 0;
+heroFoto.onerror = function(){
+  fotoSira++;
+  if(fotoSira < fotoAdaylari.length){ heroFoto.src = fotoAdaylari[fotoSira]; }
+  else{ heroFoto.style.display = "none"; }
+};
+heroFoto.src = fotoAdaylari[0];
+const sonUnlu = (s.ad.toLowerCase().match(/[aeıioöuü]/g) || []).pop() || "a";
+const deEk = "eiöü".includes(sonUnlu) ? "'de" : "'da";
+const aEk = "eiöü".includes(sonUnlu) ? "'e" : "'a";
+document.getElementById('baslik').innerText = s.ad + deEk + " Gezilecek Yerler";
+document.getElementById('altYazi').innerText = s.ad + " şehrinin tarihini, kültürünü ve güzelliklerini keşfet";
+document.getElementById('geriLink').href = "sehir-yeni.html?plaka=" + plaka;
+document.getElementById('geriYazi').innerText = "← " + s.ad.toUpperCase() + aEk.toUpperCase() + " DÖN";
+document.getElementById('linkOyun').href = "oyunlar-yeni.html?plaka=" + plaka;
+document.getElementById('linkLez').href = "lezzetler-yeni.html?plaka=" + plaka;
+const yerler = GEZILECEK[plaka] || [];
+document.getElementById('liste').innerHTML = yerler.map(function(y,i){
+  return '<a class="kart" href="detay-yeni.html?plaka=' + plaka + '&id=' + (i+1) + '">' +
+  '<span class="kart-numara">0' + (i+1) + '</span><h3>' + y.ad + '</h3><p>' + y.aciklama + '</p>' +
+  '<span class="detay">YERİ KEŞFET →</span></a>';
+}).join('');
+</script>
+</body>
+</html>

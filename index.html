@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anadolu'nun Atlası</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #fdfbf8;
+}
+
+header {
+    background: linear-gradient(180deg, #4a0715, #630b20 45%, #7a0f28);
+    color: white;
+    text-align: center;
+    padding: 38px 20px 48px;
+    position: relative;
+    overflow: visible;
+}
+
+.hero {
+    max-width: 900px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.rozet {
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: #d4af37;
+}
+
+.cizgi {
+    width: 80px;
+    height: 1px;
+    background: #d4af37;
+    margin: 16px auto;
+}
+
+/* BAŞLIK */
+.atlas-baslik-alani {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin: 20px auto;
+}
+
+.anadolu-yazisi {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    color: #fff4d4;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 5vw, 54px);
+    font-weight: 600;
+    letter-spacing: 7px;
+    text-shadow: 0 3px 14px rgba(0,0,0,.45);
+    margin-bottom: -10px;
+}
+
+.atlas-logo {
+    display: block;
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    object-fit: contain;
+}
+
+/* UÇAN KUŞ SİLUETLERİ */
+.ucan-kus {
+    position: absolute;
+    width: clamp(45px, 9vw, 100px);
+    height: auto;
+    z-index: 6;
+    pointer-events: none;
+    fill: #f5e9d0;
+    filter: drop-shadow(0 3px 5px rgba(0,0,0,.3));
+}
+
+.kus-sol {
+    top: 8%;
+    left: -2%;
+    animation: kusUcusSol 5s ease-in-out infinite;
+}
+
+.kus-sag {
+    top: 24%;
+    right: -2%;
+    animation: kusUcusSag 6s ease-in-out infinite;
+}
+
+@keyframes kusUcusSol {
+    0%, 100% { transform: translate(0,0) rotate(-8deg); }
+    50% { transform: translate(35px,-20px) rotate(8deg); }
+}
+
+@keyframes kusUcusSag {
+    0%, 100% { transform: translate(0,0) scaleX(-1) rotate(5deg); }
+    50% { transform: translate(-35px,15px) scaleX(-1) rotate(-8deg); }
+}
+
+.turk-cizgi {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 18px auto 0;
+}
+
+.turk-cizgi span {
+    width: 58px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #d4af37);
+    display: block;
+}
+
+.turk-cizgi span:last-child {
+    background: linear-gradient(90deg, #d4af37, transparent);
+}
+
+.turk-cizgi i {
+    font-style: normal;
+    font-size: 16px;
+    color: #e8c97a;
+}
+
+.hero p {
+    font-weight: 300;
+    margin-top: 16px;
+    line-height: 1.7;
+}
+
+.nav-kutular {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 26px;
+}
+
+.nav-kutular a {
+    background: white;
+    border: 2px solid #d4af37;
+    color: #7a0f28;
+    text-decoration: none;
+    padding: 15px 34px;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.22);
+    transition: background .3s, color .3s;
+}
+
+.nav-kutular a:hover {
+    background: #e8c97a;
+    color: #4a0715;
+}
+
+.nav-kutular a.active {
+    background: white;
+    color: #7a0f28;
+    border-color: #e8c97a;
+    box-shadow: 0 0 0 3px rgba(212,175,55,.35), 0 6px 18px rgba(0,0,0,.22);
+}
+/* ANA SAYFA - ŞEHİRLER - HAKKIMIZDA SIRAYLA BÜYÜME */
+.nav-kutular a {
+    position: relative;
+}
+
+.nav-kutular a:nth-child(1) { animation: navBuyu1 4.8s ease-in-out infinite; }
+.nav-kutular a:nth-child(2) { animation: navBuyu2 4.8s ease-in-out infinite; }
+.nav-kutular a:nth-child(3) { animation: navBuyu3 4.8s ease-in-out infinite; }
+
+@keyframes navBuyu1 {
+    0%   { transform: scale(1); z-index: 1; }
+    10%  { transform: scale(1.22); z-index: 5; }
+    20%  { transform: scale(1); z-index: 1; }
+    78%  { transform: scale(1); }
+    89%  { transform: scale(1.18); z-index: 5; }
+    100% { transform: scale(1); z-index: 1; }
+}
+
+@keyframes navBuyu2 {
+    0%, 20% { transform: scale(1); z-index: 1; }
+    32%  { transform: scale(1.22); z-index: 5; }
+    44%  { transform: scale(1); z-index: 1; }
+    78%  { transform: scale(1); }
+    89%  { transform: scale(1.18); z-index: 5; }
+    100% { transform: scale(1); z-index: 1; }
+}
+
+@keyframes navBuyu3 {
+    0%, 44% { transform: scale(1); z-index: 1; }
+    56%  { transform: scale(1.22); z-index: 5; }
+    68%  { transform: scale(1); z-index: 1; }
+    78%  { transform: scale(1); }
+    89%  { transform: scale(1.18); z-index: 5; }
+    100% { transform: scale(1); z-index: 1; }
+}
+.search-bar {
+    max-width: 580px;
+    margin: 26px auto 0;
+    display: flex;
+    gap: 10px;
+}
+
+.search-bar input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 22px;
+    border-radius: 30px;
+    border: none;
+    outline: none;
+}
+
+.search-bar button {
+    background: #d4af37;
+    color: #4a0715;
+    border: none;
+    padding: 15px 26px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filters {
+    max-width: 1150px;
+    margin: 30px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 20px;
+}
+
+.filters button {
+    background: white;
+    border: 1px solid #e8d5d8;
+    padding: 9px 19px;
+    border-radius: 30px;
+    cursor: pointer;
+    color: #630b20;
+}
+
+.filters button.active {
+    background: #630b20;
+    color: white;
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 38px 20px 60px;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 28px;
+    position: relative;
+    isolation: isolate;
+}
+
+.grid:has(.card:hover) .card:not(:hover) {
+    filter: blur(3px);
+    opacity: 0.35;
+    transform: scale(0.97);
+}
+
+.grid:has(.card:focus-visible) .card:not(:focus-visible) {
+    filter: blur(3px);
+    opacity: 0.35;
+    transform: scale(0.97);
+}
+
+@keyframes kartNefes {
+    0%,100% { translate: 0 0; }
+    50% { translate: 0 -4px; }
+}
+
+.card-foto {
+    height: 170px;
+    overflow: hidden;
+    background: linear-gradient(135deg,#630b20,#d4af37);
+}
+
+.card-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    animation: fotografCanli 9s ease-in-out infinite alternate;
+}
+
+@keyframes fotografCanli {
+    from { transform: scale(1); }
+    to { transform: scale(1.12); }
+}
+
+.card-top {
+    padding: 24px 15px 8px;
+    text-align: center;
+}
+
+.bolge-etiket {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #fdf2f3;
+    color: #7a0f28;
+}
+
+.card-top h3 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+    color: #3d0a18;
+    margin-top: 10px;
+}
+
+.card-top .bolge {
+    color: #999;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.card-bottom {
+    padding: 0 20px 24px;
+    text-align: center;
+}
+
+.plate {
+    display: inline-flex;
+    border: 1px solid #d4b8be;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.plate span {
+    padding: 8px 13px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #7a0f28;
+    background: #fdfbf8;
+}
+
+.plate b {
+    background: #630b20;
+    color: #e8c97a;
+    padding: 8px 16px;
+}
+.tarih-kutusu {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 170px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+
+    background: linear-gradient(
+        180deg,
+        rgba(45, 5, 17, 0.88),
+        rgba(75, 7, 21, 0.96)
+    );
+
+    color: #fff8eb;
+    border-radius: 19px 19px 0 0;
+    font-size: 12px;
+    line-height: 1.8;
+    z-index: 2;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s ease,
+        visibility 0.4s ease;
+
+    pointer-events: none;
+}
+
+.tarih-kutusu strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 600;
+    color: #e8c97a;
+    line-height: 1.2;
+}
+
+.tarih-kutusu p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #fff8eb;
+}
+
+.card:hover .tarih-kutusu,
+.card:focus-visible .tarih-kutusu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+.card {
+    background: white;
+    border-radius: 20px;
+    border: 1px solid #f3e8e8;
+    text-decoration: none;
+    color: #222;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(75,7,21,.07);
+        animation: kartNefes 5.5s ease-in-out infinite;
+    transition:
+        transform 0.45s ease,
+        box-shadow 0.45s ease,
+        filter 0.45s ease,
+        opacity 0.45s ease;
+}
+
+.card:hover,
+.card:focus-visible {
+    transform: translateY(-8px) scale(1.06);
+    box-shadow: 0 24px 50px rgba(75,7,21,.28);
+    z-index: 10;
+}
+
+.hakkimizda {
+    background: #fdf2f3;
+    border: 1px solid #f3d8dd;
+    border-radius: 22px;
+    padding: 32px;
+    margin-top: 42px;
+    text-align: center;
+}
+
+.hakkimizda h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: #630b20;
+    margin-bottom: 8px;
+}
+
+footer {
+    background: #2b060f;
+    color: #cbb9bc;
+    text-align: center;
+    padding: 24px;
+}
+
+footer b {
+    color: #e8c97a;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+}
+
+@media(max-width:600px) {
+    .atlas-baslik-alani { width: 94%; }
+    .anadolu-yazisi {
+        font-size: 28px;
+        letter-spacing: 3px;
+        margin-bottom: -4px;
+    }
+    .rozet { letter-spacing: 3px; }
+    .grid {
+        grid-template-columns: repeat(auto-fill,minmax(155px,1fr));
+        gap: 16px;
+    }
+    .card-foto { height: 130px; }
+    .card-top h3 { font-size: 40px; }
+    .nav-kutular a { padding: 10px 16px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        transition-duration:.01ms!important;
+    }
+}
+/* BAŞLIK ALTI FOTOĞRAF */
+.baslik-foto-alani {
+    max-width: 760px;
+    margin: 22px auto 6px;
+    padding: 6px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(212,175,55,.65);
+    border-radius: 22px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.35);
+}
+
+.baslik-foto {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 380px;
+    object-fit: cover;
+    border-radius: 17px;
+}
+/* BORDO ALANIN TAMAMI FOTOĞRAF */
+header {
+    background:
+        linear-gradient(180deg, rgba(74,7,21,.45), rgba(99,11,32,.40) 45%, rgba(122,15,40,.55)),
+        url('images/baslik-foto.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+/* 81 KART 5 SANİYEDE BİR, SÜREKLİ BÜYÜYÜP KÜÇÜLSÜN */
+.card {
+    animation: kartBuyu 5s ease-in-out infinite;
+}
+
+@keyframes kartBuyu {
+    0%   { scale: 1; }
+    50%  { scale: 1.06; }
+    100% { scale: 1; }
+}
+/* MEVSİM + YAPILACAKLAR KUTULARI */
+.ozel-kutular{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    max-width:1150px;
+    margin:34px auto 6px;
+    padding:0 20px;
+}
+.ozel-kutu{
+    width:220px;
+    height:220px;
+box-sizing:border-box;
+overflow:hidden;
+    aspect-ratio:1/1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    text-decoration:none;
+    background:linear-gradient(160deg,#630b20,#7a0f28);
+    border:2px solid #d4af37;
+    border-radius:24px;
+    padding:22px;
+    box-shadow:0 16px 36px rgba(75,7,21,.22);
+    transition:.35s;
+}
+.ozel-kutu:hover{
+    transform:translateY(-6px) scale(1.04);
+    box-shadow:0 22px 44px rgba(75,7,21,.30);
+}
+.ozel-kutu .ikon{font-size:38px;line-height:1.3}
+.ozel-kutu h3{
+    font-family:'Cormorant Garamond',serif;
+    font-size:23px;
+    line-height:1.25;
+    color:#fff4d4;
+    margin-top:10px;
+}
+.ozel-kutu p{color:#e8c97a;font-size:13px;margin-top:8px}
+.mevsim-kutu{
+    background-image:linear-gradient(rgba(75,7,21,.25),rgba(75,7,21,.88)),url('images/mevsimler.jpg');
+    background-size:cover;
+    background-position:center;
+    justify-content:flex-end;
+}
+.yapilacak-kutu{
+    background-image:linear-gradient(rgba(75,7,21,.25),rgba(75,7,21,.88)),url('images/yapilacaklar.jpg');
+    background-size:cover;
+    background-position:center;
+    justify-content:flex-end;
+}
+@media(max-width:600px){
+    .ozel-kutu{width:calc(50% - 14px);padding:14px}
+    .ozel-kutu h3{font-size:21px}
+    .ozel-kutu .ikon{font-size:28px}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="hero">
+    <div class="rozet">81 ŞEHİR • 81 HİKAYE • 1 VATAN</div>
+    <div class="cizgi"></div>
+
+    <div class="atlas-baslik-alani">
+        <div class="anadolu-yazisi">ANADOLU’NUN</div>
+
+        <img
+            src="images/atlas-logo.png"
+            alt="Anadolu'nun Atlası"
+            class="atlas-logo"
+        >
+
+        <svg class="ucan-kus kus-sol" viewBox="0 0 120 70" aria-hidden="true">
+            <path d="M5 48 Q28 5 57 38 Q76 8 115 15 Q88 35 68 53 Q57 30 44 48 Q24 30 5 48Z"/>
+        </svg>
+
+        <svg class="ucan-kus kus-sag" viewBox="0 0 120 70" aria-hidden="true">
+            <path d="M5 48 Q28 5 57 38 Q76 8 115 15 Q88 35 68 53 Q57 30 44 48 Q24 30 5 48Z"/>
+        </svg>
+    </div>
+
+    <div class="turk-cizgi"><span></span><i>☪</i><span></span></div>
+    <p>Türkiye'nin her şehri bir hikaye.</p>
+
+    <div class="nav-kutular">
+        <a href="index.html" class="active">Ana Sayfa</a>
+        <a href="#sehirler">Şehirler</a>
+        <a href="#hakkimizda">Hakkımızda</a>
+    </div>
+
+    <div class="search-bar">
+        <input id="search" placeholder="Şehir ara..." oninput="ciz()">
+        <button onclick="ciz()">Ara</button>
+    </div>
+</div>
+</header>
+<div class="ozel-kutular">
+    <a class="ozel-kutu mevsim-kutu" href="mevsimler.html">
+        <h3>Hangi Mevsimde<br>Hangi Şehre Gidilir?</h3>
+        <p>Keşfet →</p>
+    </a>
+
+    <a class="ozel-kutu yapilacak-kutu" href="yapilacaklar.html">
+        <h3>Şehirlere Gidince<br>Yapılacaklar Listesi</h3>
+        <p>Yakında →</p>
+    </a>
+</div>
+<div class="filters" id="filters">
+    <button class="active" onclick="bolgeSec('Tümü',this)">Tümü (81)</button>
+    <button onclick="bolgeSec('Marmara',this)">Marmara</button>
+    <button onclick="bolgeSec('Ege',this)">Ege</button>
+    <button onclick="bolgeSec('Akdeniz',this)">Akdeniz</button>
+    <button onclick="bolgeSec('Karadeniz',this)">Karadeniz</button>
+    <button onclick="bolgeSec('İç Anadolu',this)">İç Anadolu</button>
+    <button onclick="bolgeSec('Doğu Anadolu',this)">Doğu Anadolu</button>
+    <button onclick="bolgeSec('Güneydoğu Anadolu',this)">Güneydoğu Anadolu</button>
+</div>
+
+<div class="container" id="sehirler">
+    <div class="grid" id="grid"></div>
+
+    <div class="hakkimizda" id="hakkimizda">
+        <h2>Hakkımızda</h2>
+        <p>Anadolu'nun Atlası, Türkiye'nin 81 şehrini tek bir yerde toplamak için yapıldı.</p>
+    </div>
+</div>
+
+<footer><b>ANADOLU'NUN ATLASI</b></footer>
+<script src="tarihceler.js"></script>
+<script>
+const sehirler = [
+{plaka:1,ad:"Adana",bolge:"Akdeniz"},{plaka:2,ad:"Adıyaman",bolge:"Güneydoğu Anadolu"},
+{plaka:3,ad:"Afyonkarahisar",bolge:"Ege"},{plaka:4,ad:"Ağrı",bolge:"Doğu Anadolu"},
+{plaka:5,ad:"Amasya",bolge:"Karadeniz"},{plaka:6,ad:"Ankara",bolge:"İç Anadolu"},
+{plaka:7,ad:"Antalya",bolge:"Akdeniz"},{plaka:8,ad:"Artvin",bolge:"Karadeniz"},
+{plaka:9,ad:"Aydın",bolge:"Ege"},{plaka:10,ad:"Balıkesir",bolge:"Marmara"},
+{plaka:11,ad:"Bilecik",bolge:"Marmara"},{plaka:12,ad:"Bingöl",bolge:"Doğu Anadolu"},
+{plaka:13,ad:"Bitlis",bolge:"Doğu Anadolu"},{plaka:14,ad:"Bolu",bolge:"Karadeniz"},
+{plaka:15,ad:"Burdur",bolge:"Akdeniz"},{plaka:16,ad:"Bursa",bolge:"Marmara"},
+{plaka:17,ad:"Çanakkale",bolge:"Marmara"},{plaka:18,ad:"Çankırı",bolge:"İç Anadolu"},
+{plaka:19,ad:"Çorum",bolge:"Karadeniz"},{plaka:20,ad:"Denizli",bolge:"Ege"},
+{plaka:21,ad:"Diyarbakır",bolge:"Güneydoğu Anadolu"},{plaka:22,ad:"Edirne",bolge:"Marmara"},
+{plaka:23,ad:"Elazığ",bolge:"Doğu Anadolu"},{plaka:24,ad:"Erzincan",bolge:"Doğu Anadolu"},
+{plaka:25,ad:"Erzurum",bolge:"Doğu Anadolu"},{plaka:26,ad:"Eskişehir",bolge:"İç Anadolu"},
+{plaka:27,ad:"Gaziantep",bolge:"Güneydoğu Anadolu"},{plaka:28,ad:"Giresun",bolge:"Karadeniz"},
+{plaka:29,ad:"Gümüşhane",bolge:"Karadeniz"},{plaka:30,ad:"Hakkari",bolge:"Doğu Anadolu"},
+{plaka:31,ad:"Hatay",bolge:"Akdeniz"},{plaka:32,ad:"Isparta",bolge:"Akdeniz"},
+{plaka:33,ad:"Mersin",bolge:"Akdeniz"},{plaka:34,ad:"İstanbul",bolge:"Marmara"},
+{plaka:35,ad:"İzmir",bolge:"Ege"},{plaka:36,ad:"Kars",bolge:"Doğu Anadolu"},
+{plaka:37,ad:"Kastamonu",bolge:"Karadeniz"},{plaka:38,ad:"Kayseri",bolge:"İç Anadolu"},
+{plaka:39,ad:"Kırklareli",bolge:"Marmara"},{plaka:40,ad:"Kırşehir",bolge:"İç Anadolu"},
+{plaka:41,ad:"Kocaeli",bolge:"Marmara"},{plaka:42,ad:"Konya",bolge:"İç Anadolu"},
+{plaka:43,ad:"Kütahya",bolge:"Ege"},{plaka:44,ad:"Malatya",bolge:"Doğu Anadolu"},
+{plaka:45,ad:"Manisa",bolge:"Ege"},{plaka:46,ad:"Kahramanmaraş",bolge:"Akdeniz"},
+{plaka:47,ad:"Mardin",bolge:"Güneydoğu Anadolu"},{plaka:48,ad:"Muğla",bolge:"Ege"},
+{plaka:49,ad:"Muş",bolge:"Doğu Anadolu"},{plaka:50,ad:"Nevşehir",bolge:"İç Anadolu"},
+{plaka:51,ad:"Niğde",bolge:"İç Anadolu"},{plaka:52,ad:"Ordu",bolge:"Karadeniz"},
+{plaka:53,ad:"Rize",bolge:"Karadeniz"},{plaka:54,ad:"Sakarya",bolge:"Marmara"},
+{plaka:55,ad:"Samsun",bolge:"Karadeniz"},{plaka:56,ad:"Siirt",bolge:"Güneydoğu Anadolu"},
+{plaka:57,ad:"Sinop",bolge:"Karadeniz"},{plaka:58,ad:"Sivas",bolge:"İç Anadolu"},
+{plaka:59,ad:"Tekirdağ",bolge:"Marmara"},{plaka:60,ad:"Tokat",bolge:"Karadeniz"},
+{plaka:61,ad:"Trabzon",bolge:"Karadeniz"},{plaka:62,ad:"Tunceli",bolge:"Doğu Anadolu"},
+{plaka:63,ad:"Şanlıurfa",bolge:"Güneydoğu Anadolu"},{plaka:64,ad:"Uşak",bolge:"Ege"},
+{plaka:65,ad:"Van",bolge:"Doğu Anadolu"},{plaka:66,ad:"Yozgat",bolge:"İç Anadolu"},
+{plaka:67,ad:"Zonguldak",bolge:"Karadeniz"},{plaka:68,ad:"Aksaray",bolge:"İç Anadolu"},
+{plaka:69,ad:"Bayburt",bolge:"Karadeniz"},{plaka:70,ad:"Karaman",bolge:"İç Anadolu"},
+{plaka:71,ad:"Kırıkkale",bolge:"İç Anadolu"},{plaka:72,ad:"Batman",bolge:"Güneydoğu Anadolu"},
+{plaka:73,ad:"Şırnak",bolge:"Güneydoğu Anadolu"},{plaka:74,ad:"Bartın",bolge:"Karadeniz"},
+{plaka:75,ad:"Ardahan",bolge:"Doğu Anadolu"},{plaka:76,ad:"Iğdır",bolge:"Doğu Anadolu"},
+{plaka:77,ad:"Yalova",bolge:"Marmara"},{plaka:78,ad:"Karabük",bolge:"Karadeniz"},
+{plaka:79,ad:"Kilis",bolge:"Güneydoğu Anadolu"},{plaka:80,ad:"Osmaniye",bolge:"Akdeniz"},
+{plaka:81,ad:"Düzce",bolge:"Karadeniz"}
+];
+
+let aktifBolge = 'Tümü';
+
+
+function klasorAdi(ad) {
+    return ad
+        .toLocaleLowerCase('tr-TR')
+        .replace(/ı/g, 'i')
+        .replace(/ğ/g, 'g')
+        .replace(/ü/g, 'u')
+        .replace(/ş/g, 's')
+        .replace(/ö/g, 'o')
+        .replace(/ç/g, 'c')
+        .replace(/â/g, 'a')
+        .replace(/î/g, 'i')
+        .replace(/û/g, 'u')
+        .replace(/\s+/g, '');
+}
+
+function foto(s) {
+    if (s.plaka === 1) return 'images/Adana_kebab.jpg';
+    if (s.plaka === 2) return 'adiyaman/adiyaman.jpg';
+
+    const p = String(s.plaka).padStart(2, '0');
+    return `images/${p}.jpg`;
+}
+
+
+function ciz() {
+    const arama = document.getElementById('search').value.toLocaleLowerCase('tr-TR').trim();
+
+    const liste = sehirler.filter(s => {
+        const plakaStr = String(s.plaka).padStart(2,'0');
+        return (aktifBolge === 'Tümü' || s.bolge === aktifBolge) &&
+        (s.ad.toLocaleLowerCase('tr-TR').includes(arama) ||
+        plakaStr.includes(arama) || String(s.plaka) === arama);
+    });
+
+    document.getElementById('grid').innerHTML = liste.map(s => `
+   <a class="card" href="sehir-yeni.html?plaka=${s.plaka}"
+   aria-label="${s.ad} şehrini incele">
+           <div class="card-foto">
+    <img src="${foto(s)}" alt="${s.ad} fotoğrafı"
+         onerror="this.parentElement.style.display='none';this.remove();">
+</div>
+            <div class="tarih-kutusu">
+                <strong>${s.ad}'ın Tarihçesi</strong>
+              <p>${TARIHCELER[s.plaka] || 'Bu şehrin tarihçesi yakında eklenecek.'}</p>
+            </div>
+            <div class="card-top">
+                <span class="bolge-etiket">${s.bolge.toLocaleUpperCase('tr-TR')}</span>
+                <h3>${s.ad}</h3>
+                <div class="bolge">${s.bolge}</div>
+            </div>
+            <div class="card-bottom">
+                <div class="plate">
+                    <span>PLAKA</span>
+                    <b>${String(s.plaka).padStart(2,'0')}</b>
+                </div>
+            </div>
+        </a>
+    `).join('');
+}
+
+function bolgeSec(b, btn) {
+    aktifBolge = b;
+    document.querySelectorAll('.filters button').forEach(x => x.classList.remove('active'));
+    btn.classList.add('active');
+    ciz();
+}
+
+ciz();
+</script>
+</body>
+</html>

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yöresel Lezzetler | Anadolu'nun Atlası</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#fdfbf8;color:#3d2929}
+.wrap{max-width:1180px;margin:auto;padding:0 18px 70px}
+.ust{background:linear-gradient(180deg,#7a0f28,#4a0715);color:#fff9eb;text-align:center;padding:46px 20px 40px;border-bottom:3px solid #d4af37;margin:0 -18px}
+.ust .kucuk{letter-spacing:5px;font-size:11px;color:#f0d68a}
+.ust h1{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,8vw,76px);margin:8px 0}
+.ust p{color:#f6e9d5;font-family:'Cormorant Garamond',serif;font-size:21px}
+.don{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:26px}
+.don a{background:#f8efd9;color:#630b20;border:1px solid #d4af37;text-decoration:none;font-size:11px;font-weight:600;letter-spacing:1.5px;padding:13px 26px;transition:.3s}
+.don a:hover{background:#e8d5a7;transform:translateY(-3px)}
+.foto{max-width:760px;height:340px;margin:34px auto 6px;border:2px solid #d4af37;border-radius:18px;overflow:hidden;background:linear-gradient(150deg,#7a0f28,#38050f);display:flex;align-items:center;justify-content:center;color:#f0d68a;font-family:'Cormorant Garamond',serif;font-size:30px;text-align:center;padding:20px}
+.foto img{width:100%;height:100%;object-fit:cover}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.kart{background:#fffefa;border:1px solid #eadcc8;border-top:3px solid #630b20;border-radius:14px;padding:28px;box-shadow:0 6px 22px rgba(74,7,21,.06)}
+.kart h2{font-family:'Cormorant Garamond',serif;font-size:34px;color:#630b20;margin-bottom:12px}
+.kart h2 span{font-family:'Poppins',sans-serif;font-size:10px;letter-spacing:2px;border:1px solid #d4af37;border-radius:999px;padding:3px 11px;vertical-align:middle;color:#a47b32}
+.kart p,.kart li{font-size:14.5px;line-height:1.9;color:#5a4444}
+.kart ul{list-style:none}.kart ul li:before{content:"✦ ";color:#d4af37}
+.kart ol{list-style:none;counter-reset:a}
+.kart ol li{counter-increment:a;padding:9px 0 9px 50px;position:relative;border-bottom:1px dashed #eadcc8}
+.kart ol li:before{content:counter(a);position:absolute;left:0;top:7px;width:34px;height:34px;border-radius:50%;background:#630b20;color:#f0d68a;font-weight:700;display:flex;align-items:center;justify-content:center}
+.mekan{margin-top:22px;text-align:center;border-radius:18px;padding:42px 28px;background:linear-gradient(150deg,#fff8e6,#f3dfae);border:2px solid #d4af37}
+.mekan .ust-yazi{letter-spacing:4px;font-size:10px;color:#9a7414}
+.mekan h2{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,6vw,54px);color:#630b20;margin:8px 0}
+.yildiz{font-size:34px;color:#e6a817;letter-spacing:5px}
+.yorum{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:24px 0;text-align:left}
+.yorum div{background:white;border-radius:14px;padding:18px;line-height:1.75;font-size:14px}
+.yorum b{color:#e6a817;letter-spacing:2px}
+.harita{display:inline-block;background:#630b20;color:#f0d68a;text-decoration:none;font-weight:600;padding:15px 40px;border-radius:999px;border:2px solid #d4af37}
+.alt-nav{display:flex;justify-content:space-between;gap:14px;margin-top:24px}
+.alt-nav a{flex:1;text-align:center;background:#fffefa;border:1px solid #eadcc8;border-top:3px solid #d4af37;border-radius:14px;padding:20px 12px;text-decoration:none;color:#630b20;font-family:'Cormorant Garamond',serif;font-size:26px}
+.alt-nav small{display:block;font-family:'Poppins',sans-serif;font-size:10px;letter-spacing:3px;color:#a47b32;margin-bottom:5px}
+@media(max-width:760px){.iki{grid-template-columns:1fr}.foto{height:240px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script src="sehirler.js"></script>
+<script src="lezzetler.js"></script>
+<script>
+const SEHIRLER_LISTE=["Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya","Ankara","Antalya","Artvin","Aydın","Balıkesir","Bilecik","Bingöl","Bitlis","Bolu","Burdur","Bursa","Çanakkale","Çankırı","Çorum","Denizli","Diyarbakır","Edirne","Elazığ","Erzincan","Erzurum","Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkari","Hatay","Isparta","Mersin","İstanbul","İzmir","Kars","Kastamonu","Kayseri","Kırklareli","Kırşehir","Kocaeli","Konya","Kütahya","Malatya","Manisa","Kahramanmaraş","Mardin","Muğla","Muş","Nevşehir","Niğde","Ordu","Rize","Sakarya","Samsun","Siirt","Sinop","Sivas","Tekirdağ","Tokat","Trabzon","Tunceli","Şanlıurfa","Uşak","Van","Yozgat","Zonguldak","Aksaray","Bayburt","Karaman","Kırıkkale","Batman","Şırnak","Bartın","Ardahan","Iğdır","Yalova","Karabük","Kilis","Osmaniye","Düzce"];
+const YEMEKLER={
+"Adana":["Adana Kebabı","Şalgam","Bici Bici","İçli Köfte","Analı Kızlı"],
+"Adıyaman":["Çiğ Köfte","İçli Köfte","Adıyaman Tavası","Basalla","Peynirli Helva"],
+"Afyonkarahisar":["Afyon Sucuğu","Bükme","Ağzı Açık","Kaymaklı Lokum","Ekmek Kadayıfı"],
+"Ağrı":["Abdigör Köftesi","Ağrı Yaprak Döneri","Haşıl","Hengel","Hasude"],
+"Amasya":["Amasya Elması","Baklalı Dolma","Toyga Çorbası","Keşkek","Sakala Çarpan Çorbası"],
+"Ankara":["Ankara Tavası","Beypazarı Güveci","İnceğiz Çorbası","Beypazarı Kurusu","Ankara Simidi"],
+"Antalya":["Piyaz","Hibeş","Tandır Kebabı","Portakallı Ördek","Şilofta"],
+"Artvin":["Kuymak","Hinkal","Cevizli Kete","Karalahana Sarması","Mısır Ekmeği"],
+"Aydın":["Çöp Şiş","Keşkek","Yuvarlama","İncir Tatlısı","Kırlı Kızartması"]
+};
+const DETAY={
+"Adana|Adana Kebabı":["","Kebapçı Bayram Usta","4.8","Çukurova'da erkek kuzu etinin zırhla çekilip kuyruk yağıyla yoğrulmasıyla doğdu, coğrafi işaretle korunan şehrin simgesidir.","Born in Çukurova from hand-minced male lamb kneaded with tail fat.","Kuzu kıyma|Kuyruk yağı|Pul biber|Tuz|Lavaş, sumaklı soğan","Minced lamb|Tail fat|Chili flakes|Salt|Lavash, sumac onions","Eti zırhla çek|Baharatla yoğur, dinlendir|Şişe sapla|Közde pişir","Mince by hand|Knead with spices, rest|Press on skewers|Grill over charcoal"],
+"Adana|Şalgam":["","Şalgamcı Orhan","4.7","Mor havuç ve şalgamın bulgur mayasıyla fermente edildiği, kebabın ayrılmaz eşlikçisidir.","Fermented purple carrots and turnips, the inseparable companion of kebab.","Mor havuç|Şalgam|Bulgur|Tuz, su|Acı biber","Purple carrots|Turnip|Bulgur|Salt, water|Hot pepper","Bulguru mayalandır|Sebzeyi doğra|Mayalı suyu ekle|10-15 gün beklet","Ferment bulgur|Chop vegetables|Add yeast water|Wait 10-15 days"],
+"Adana|Bici Bici":["","Aşkın Bici Bici","4.6","Adana sıcağına karşı buz, nişasta peltesi, gül suyu ve pudra şekeriyle yapılan serinletici tatlıdır.","A refreshing dessert of ice, starch jelly, rose water and powdered sugar.","Nişasta|Su|Buz rendesi|Gül suyu|Pudra şekeri","Starch|Water|Shaved ice|Rose water|Powdered sugar","Peltesini pişir, soğut|Küp kes|Buz ekle|Şerbetle servis et","Cook and cool jelly|Cut cubes|Add ice|Serve with syrup"],
+"Adana|İçli Köfte":["","Kebapçı Şeyhmus","4.3","İnce bulgur kabuğu, kıyma ve cevizli içiyle bayram sofralarının baş tacıdır.","With its thin bulgur shell and walnut-meat filling, the crown of festive tables.","İnce bulgur|İrmik|Kıyma|Ceviz|Salça, baharat","Fine bulgur|Semolina|Minced meat|Walnuts|Paste, spices","Hamuru yoğur|İçi kavur|Açıp doldur|Haşla veya kızart","Knead dough|Fry filling|Shape and fill|Boil or fry"],
+"Adana|Analı Kızlı":["","5 Ocak Kebap","4.2","Büyük köftelerle küçük bulgur toplarının nohutlu ekşili suda buluştuğu Adana çorbasıdır.","An Adana soup where large köfte and small bulgur balls meet in sour chickpea broth.","Köfte hamuru|Kıymalı iç|Nohut|Nar ekşisi|Nane","Köfte dough|Meat filling|Chickpeas|Pomegranate molasses|Mint","Köfteleri hazırla|Nohudu haşla|Suda pişir|Ekşiyle servis et","Prepare köfte|Boil chickpeas|Cook in broth|Serve sour"],
+"Adıyaman|Çiğ Köfte":["","Esensoy Çiğ Köfte","4.6","İnce bulgurun isot ve baharatla uzun uzun yoğrulduğu, Adıyaman'ın en ünlü lezzetidir.","Fine bulgur kneaded long with isot pepper.","İnce bulgur|İsot|Salça, soğan|Nar ekşisi|Yeşillik","Fine bulgur|Isot pepper|Paste, onion|Pomegranate molasses|Greens","Yoğurmaya başla|Su ekleyerek yoğur|Ekşi ve yağ kat|Dürüm yap","Start kneading|Add water slowly|Add molasses and oil|Wrap and serve"],
+"Adıyaman|İçli Köfte":["","Beğendi Fastfood","4.6","İnce kabuğu ve bol baharatlı içiyle davet sofralarının vazgeçilmezidir.","A must of banquet tables with its thin shell and spiced filling.","Bulgur, irmik|Kıyma|Ceviz|Maydanoz|Baharat","Bulgur, semolina|Minced meat|Walnuts|Parsley|Spices","Hamuru yoğur|İçi kavur|Doldur|Kızart","Knead dough|Fry filling|Fill|Fry"],
+"Adıyaman|Adıyaman Tavası":["","Beğendi Fastfood","4.6","Kuşbaşı etin patlıcan, biber ve domatesle güveçte ağır ağır pişmesidir.","Diced meat slowly cooked in clay with eggplant, peppers and tomatoes.","Kuşbaşı et|Patlıcan|Biber, domates|Sarımsak|Baharat","Diced meat|Eggplant|Peppers, tomatoes|Garlic|Spices","Sebzeyi diz|Eti ekle|Salçalı su gezdir|Fırında pişir","Layer vegetables|Add meat|Pour tomato water|Bake"],
+"Adıyaman|Basalla":["","Çiğköfteci Fehmi Usta","4.5","Patlıcan ve bulgur köftelerinin ekşili suda piştiği yöresel yemektir.","A local dish of eggplant and bulgur köfte in sour broth.","Patlıcan|Bulgur köftesi|Nohut|Sumak ekşisi|Nane","Eggplant|Bulgur köfte|Chickpeas|Sumac sour|Mint","Patlıcanı hazırla|Köfteleri yuvarla|Ekşili suda pişir|Naneli yağla sun","Prepare eggplant|Roll köfte|Cook in sour broth|Serve with mint oil"],
+"Adıyaman|Peynirli Helva":["","Esensoy Çiğ Köfte","4.6","Tuzsuz peynirin irmik ve şekerle kavrulduğu, sıcak yenen tatlıdır.","A warm dessert of unsalted cheese roasted with semolina and sugar.","Tuzsuz peynir|İrmik|Şeker|Tereyağı|Fıstık","Unsalted cheese|Semolina|Sugar|Butter|Pistachios","İrmiği kavur|Şekerli su ekle|Peyniri erit|Sıcak servis et","Roast semolina|Add sugared water|Melt cheese|Serve warm"],
+"Afyonkarahisar|Afyon Sucuğu":["","Cumhuriyet Sucukları","4.7","Dana eti, sarımsak ve baharatla yoğrulup kurutulan coğrafi işaretli lezzettir.","A protected flavour of beef kneaded with garlic and spices, then dried.","Dana kıyma|Sarımsak|Kimyon|Pul biber|Doğal kılıf","Ground beef|Garlic|Cumin|Chili flakes|Natural casing","Yoğur, dinlendir|Kılıfa doldur|Kurut|Dilimleyip pişir","Knead and rest|Fill casing|Dry|Slice and fry"],
+"Afyonkarahisar|Bükme":["","Uzun Çarşı","4.8","Haşhaş ezmesiyle kat kat açılan Afyon'un ünlü böreğidir.","Afyon's famous pastry layered with poppy paste.","Un|Haşhaş ezmesi|Sıvı yağ|Mercimek|Yumurta","Flour|Poppy paste|Oil|Lentils|Egg","Aç, haşhaş sür|Katla, şerit kes|Muska katla|Fırında pişir","Roll, spread poppy|Fold, cut strips|Fold triangles|Bake"],
+"Afyonkarahisar|Ağzı Açık":["","Uzun Çarşı","4.8","Ortası açık bırakılıp kıyma veya peynirle doldurulan börektir.","A pastry left open in the middle, filled with mince or cheese.","Un|Kıyma veya peynir|Soğan|Haşhaş|Sıvı yağ","Flour|Minced meat or cheese|Onion|Poppy|Oil","Kat kat aç|Kare kes|İçi koy, ağzını açık bırak|Fırında pişir","Layer dough|Cut squares|Fill, leave open|Bake"],
+"Afyonkarahisar|Kaymaklı Lokum":["","Altınay Şekerleme","4.7","Manda kaymağıyla lokumun buluştuğu şehrin en ünlü hediyeliğidir.","The city's most famous gift, buffalo cream meeting Turkish delight.","Şeker|Nişasta|Manda kaymağı|Pudra şekeri|Limon","Sugar|Starch|Buffalo cream|Powdered sugar|Lemon","Uzun süre pişir|Soğut|Kaymakla sar|Kesip sun","Cook long|Cool|Roll with cream|Cut and serve"],
+"Afyonkarahisar|Ekmek Kadayıfı":["","Aftat","4.9","Şerbetli kadayıf ekmeğinin bol manda kaymağıyla sunulduğu ünlü tatlıdır.","Syrup-soaked kadayıf bread served with plenty of buffalo cream.","Ekmek kadayıfı|Şeker|Su|Manda kaymağı|Fıstık","Kadayıf bread|Sugar|Water|Buffalo cream|Pistachios","Islatıp yumuşat|Şerbeti dök|Şerbeti çektir|Kaymakla sun","Soften|Pour syrup|Let it absorb|Serve with cream"],
+"Ağrı|Abdigör Köftesi":["","Ergül'ün Mutfağı Doğubayazıt","4.7","Doğubayazıt'ın coğrafi işaretli köftesidir. Yağsız dana eti taş üstünde dövülüp macun kıvamına getirilir, pilav üstünde servis edilir.","Doğubayazıt's protected meatball. Lean beef is pounded on stone into a paste and served over rice.","Yağsız dana eti|Soğan|Yumurta|Tuz, karabiber|Pirinç, tereyağı","Lean beef|Onion|Egg|Salt, black pepper|Rice, butter","Eti taşta döv|Soğan ve yumurtayla yoğur|Köfteleri şekillendir|Suda haşla, pilavla sun","Pound meat on stone|Knead with onion and egg|Shape the balls|Boil, serve over rice"],
+"Ağrı|Ağrı Yaprak Döneri":["","Sultan Sofrası","4.3","Ağrı merkezinin coğrafi işaretli döneridir, ince yaprak gibi kesilen etiyle ünlüdür.","Ağrı centre's protected döner, famous for its thin leaf-like slices.","Dana eti|Kuyruk yağı|Soğan, süt|Tuz, baharat|Lavaş","Beef|Tail fat|Onion, milk|Salt, spices|Lavash","Eti marine et|Şişe dizip dinlendir|Dönerde pişir|İnce ince kesip sun","Marinate meat|Stack and rest|Cook on döner spit|Slice thinly and serve"],
+"Ağrı|Haşıl":["","Ağrı Sofrası","4.5","İri bulgurun lapa kıvamında pişirilip ortasına tereyağı havuzu açıldığı Ağrı yemeğidir.","Coarse bulgur cooked to a porridge, with a butter pool in the middle.","İri bulgur|Tereyağı|Yoğurt, sarımsak|Tuz|Su","Coarse bulgur|Butter|Yoghurt, garlic|Salt|Water","Bulguru lapa pişir|Tabağa yayıp ortasını aç|Eritilmiş tereyağı dök|Yoğurtla servis et","Cook bulgur to porridge|Spread and make a pool|Pour melted butter|Serve with yoghurt"],
+"Ağrı|Hengel":["","Ağrı Sofrası","4.5","İnce açılan hamurun kare kesilip haşlandığı, sarımsaklı yoğurt ve tereyağıyla sunulan mantıdır.","Square-cut dough dumplings served with garlic yoghurt and butter.","Un, su, tuz|Yoğurt, sarımsak|Tereyağı|Pul biber","Flour, water, salt|Yoghurt, garlic|Butter|Chili flakes","Hamuru açıp kare kes|Suda haşla|Yoğurtla karıştır|Tereyağı gezdir","Roll and cut squares|Boil in water|Mix with yoghurt|Drizzle butter"],
+"Ağrı|Hasude":["","Ergül'ün Mutfağı Doğubayazıt","4.7","Un, şeker ve yağla yapılan, helvaya benzeyen sade Ağrı tatlısıdır.","A simple Ağrı dessert similar to halva.","Un|Şeker|Su|Tereyağı|Ceviz","Flour|Sugar|Water|Butter|Walnuts","Şerbeti hazırla|Unu şerbete çırp|Yağda karıştırarak pişir|Sıcak servis et","Prepare syrup|Whisk flour into syrup|Cook stirring in butter|Serve warm"],
+"Amasya|Amasya Elması":["","Amasya Elma Pazarı","4.8","Misket elması olarak da bilinen, kokusu ve sulu tadıyla ünlü Amasya'nın simgesidir.","Also known as the misket apple, famous for its scent and juicy taste.","Taze Amasya elması|Su","Fresh Amasya apples|Water","Yıka|Soğut|Dilimleyip servis et","Wash|Chill|Slice and serve"],
+"Amasya|Baklalı Dolma":["","Amaseia Mutfağı","4.6","Bakla ve bulgurla sarılan, kemikli etle pişirilen Amasya dolmasıdır.","Amasya dolma of fava beans and bulgur cooked with bone-in meat.","Asma yaprağı|İç bakla|Bulgur|Kemikli et|Salça","Vine leaves|Fava beans|Bulgur|Bone-in meat|Paste","İçi hazırla|Yaprakları sar|Etle birlikte pişir|Sıcak sun","Prepare filling|Wrap leaves|Cook with meat|Serve warm"],
+"Amasya|Toyga Çorbası":["","Amaseia Mutfağı","4.6","Yoğurt, buğday ve nohutla yapılan geleneksel Amasya çorbasıdır.","Traditional Amasya soup with yoghurt, wheat and chickpeas.","Yoğurt|Dövme buğday|Nohut|Nane, tereyağı","Yoghurt|Cracked wheat|Chickpeas|Mint, butter","Buğday ve nohudu haşla|Yoğurdu ekle|Kaynat|Naneli yağla sun","Boil wheat and chickpeas|Add yoghurt|Simmer|Serve with mint butter"],
+"Amasya|Keşkek":["","Amaseia Mutfağı","4.7","Buğday ve etin uzun süre dövülerek pişirildiği düğün yemeğidir.","A wedding dish of wheat and meat pounded and cooked for hours.","Buğday|Dana eti|Tereyağı|Tuz","Wheat|Beef|Butter|Salt","Buğdayı ıslat|Etle pişir|Dövüp özleştir|Tereyağıyla sun","Soak wheat|Cook with meat|Pound until smooth|Serve with butter"],
+"Amasya|Sakala Çarpan Çorbası":["","Amaseia Mutfağı","4.5","Yeşil mercimek ve erişteyle yapılan Amasya çorbasıdır.","Amasya soup with green lentils and noodles.","Yeşil mercimek|Erişte|Soğan, salça|Nane","Green lentils|Noodles|Onion, paste|Mint","Mercimeği haşla|Erişteyi ekle|Salçalı sos yap|Karıştırıp sun","Boil lentils|Add noodles|Make tomato sauce|Mix and serve"],
+"Ankara|Ankara Tavası":["","Düveroğlu","4.6","Arpa şehriye ve kuzu etiyle fırında pişirilen Ankara yemeğidir.","Ankara dish of orzo and lamb baked in the oven.","Kuzu eti|Arpa şehriye|Domates, biber|Tereyağı","Lamb|Orzo|Tomatoes, peppers|Butter","Eti kavur|Şehriyeyi ekle|Fırında pişir|Sıcak sun","Brown the meat|Add orzo|Bake|Serve warm"],
+"Ankara|Beypazarı Güveci":["","Beypazarı Tarihi Taş Mektep","4.7","Et, pirinç ve sebzenin güveçte ağır ağır piştiği Beypazarı lezzetidir.","Meat, rice and vegetables slowly cooked in clay.","Kuşbaşı et|Pirinç|Domates, biber|Tereyağı","Diced meat|Rice|Tomatoes, peppers|Butter","Malzemeleri güvece diz|Su ekle|Fırında ağır pişir|Sun","Layer in clay pot|Add water|Bake slowly|Serve"],
+"Ankara|İnceğiz Çorbası":["","Düveroğlu","4.5","Kıyma, bulgur ve yoğurtla yapılan Ankara çorbasıdır.","Ankara soup with minced meat, bulgur and yoghurt.","Kıyma|İnce bulgur|Yoğurt|Nane","Minced meat|Fine bulgur|Yoghurt|Mint","Köfteleri yuvarla|Haşla|Yoğurtla terbiye et|Naneli yağla sun","Roll meatballs|Boil|Temper with yoghurt|Serve with mint butter"],
+"Ankara|Beypazarı Kurusu":["","Beypazarı Kurusu Fırını","4.8","Tereyağlı, gevrek ve uzun süre bayatlamayan Beypazarı kurabiyesidir.","Buttery, crisp Beypazarı biscuit.","Un|Tereyağı|Süt|Tarçın, mahlep","Flour|Butter|Milk|Cinnamon, mahleb","Hamuru yoğur|Şeritler kes|Fırında kurut|Çayla sun","Knead dough|Cut strips|Dry in oven|Serve with tea"],
+"Ankara|Ankara Simidi":["","Ankara Simit Fırını","4.7","Pekmezli suya batırılıp susamlanan, ince ve gevrek Ankara simididir.","Thin, crisp Ankara simit dipped in molasses and sesame.","Un, maya|Pekmez|Susam|Tuz","Flour, yeast|Molasses|Sesame|Salt","Hamuru mayala|Halka yap|Pekmez ve susama bula|Fırında pişir","Proof dough|Shape rings|Dip in molasses and sesame|Bake"],
+"Antalya|Piyaz":["","Piyazcı Sami","4.7","Tahinli sosuyla ünlü Antalya piyazı, köftenin ayrılmaz eşidir.","Antalya piyaz with tahini sauce.","Kuru fasulye|Tahin|Sirke, limon|Soğan, domates|Yumurta","Beans|Tahini|Vinegar, lemon|Onion, tomato|Egg","Fasulyeyi haşla|Tahinli sos yap|Karıştır|Yumurta ile sun","Boil beans|Make tahini sauce|Mix|Serve with egg"],
+"Antalya|Antalya Piyazı":["","Piyazcı Sami","4.7","Tahinli sosuyla ünlü Antalya piyazı, köftenin ayrılmaz eşidir.","Antalya piyaz with tahini sauce.","Kuru fasulye|Tahin|Sirke, limon|Soğan, domates|Yumurta","Beans|Tahini|Vinegar, lemon|Onion, tomato|Egg","Fasulyeyi haşla|Tahinli sos yap|Karıştır|Yumurta ile sun","Boil beans|Make tahini sauce|Mix|Serve with egg"],
+"Antalya|Hibeş":["","7 Mehmet","4.8","Tahin, limon ve baharatla yapılan Antalya mezesi.","Antalya meze made with tahini, lemon and spices.","Tahin|Limon suyu|Sarımsak|Kimyon, pul biber","Tahini|Lemon juice|Garlic|Cumin, chili","Tahini çırp|Limon ekle|Baharatla karıştır|Ekmekle sun","Whisk tahini|Add lemon|Mix spices|Serve with bread"],
+"Antalya|Tandır Kebabı":["","7 Mehmet","4.8","Kuzu etinin tandırda ağır ağır pişirildiği Antalya klasiği.","Antalya classic of lamb slowly cooked in a tandoor.","Kuzu eti|Tuz|Tereyağı|Lavaş","Lamb|Salt|Butter|Lavash","Eti tuzla|Tandıra as|Ağır ağır pişir|Lavaşla sun","Salt the meat|Hang in tandoor|Cook slowly|Serve with lavash"],
+"Antalya|Portakallı Ördek":["","7 Mehmet","4.8","Portakal sosuyla pişirilen, Antalya mutfağının özel yemeği.","Duck cooked with orange sauce.","Ördek|Portakal suyu|Bal|Baharat","Duck|Orange juice|Honey|Spices","Ördeği mühürle|Portakal sosu ekle|Fırında pişir|Sosuyla sun","Sear the duck|Add orange sauce|Roast|Serve with sauce"],
+"Antalya|Şilofta":["","7 Mehmet","4.7","Tahin ve pekmezle yapılan Antalya tatlısı.","Antalya dessert made with tahini and molasses.","Tahin|Pekmez|Ceviz|Tarçın","Tahini|Molasses|Walnuts|Cinnamon","Tahin ve pekmezi karıştır|Ceviz ekle|Soğut|Sun","Mix tahini and molasses|Add walnuts|Chill|Serve"],
+"Artvin|Kuymak":["","Artvin Yöresel Mutfağı","4.7","Mısır unu, tereyağı ve peynirle yapılan Karadeniz lezzeti.","Black Sea flavour of cornmeal, butter and cheese.","Mısır unu|Tereyağı|Kolot peyniri|Su","Cornmeal|Butter|Kolot cheese|Water","Tereyağını erit|Mısır ununu kavur|Su ve peynir ekle|Uzayınca sun","Melt butter|Roast cornmeal|Add water and cheese|Serve when stretchy"],
+"Artvin|Hinkal":["","Artvin Yöresel Mutfağı","4.6","Kıymalı hamur bohçalarının haşlanıp yoğurtla sunulduğu yemektir.","Meat-filled dough parcels boiled and served with yoghurt.","Un, yumurta|Kıyma, soğan|Yoğurt, sarımsak|Tereyağı","Flour, egg|Minced meat, onion|Yoghurt, garlic|Butter","Hamuru aç|Kıymayla bohça yap|Haşla|Yoğurtla sun","Roll dough|Make meat parcels|Boil|Serve with yoghurt"],
+"Artvin|Cevizli Kete":["","Artvin Yöresel Mutfağı","4.6","İçi cevizli, kat kat hamuruyla Artvin ketesi.","Artvin kete with walnut filling.","Un|Süt, maya|Ceviz|Tereyağı","Flour|Milk, yeast|Walnuts|Butter","Hamuru mayala|Açıp yağla|Ceviz koyup katla|Fırında pişir","Proof dough|Roll and butter|Fill with walnuts, fold|Bake"],
+"Artvin|Karalahana Sarması":["","Artvin Yöresel Mutfağı","4.5","Karalahana yaprağına bulgur ve kıyma sarılan yöresel dolma.","Local dolma wrapped in black cabbage leaves.","Karalahana|Bulgur|Kıyma|Salça","Black cabbage|Bulgur|Minced meat|Paste","Yaprakları haşla|İçi hazırla|Sar|Pişirip sun","Blanch leaves|Prepare filling|Wrap|Cook and serve"],
+"Artvin|Mısır Ekmeği":["","Artvin Yöresel Mutfağı","4.6","Mısır unuyla yapılan, kuymak ve karalahananın arkadaşı.","Cornmeal bread, partner of kuymak.","Mısır unu|Un|Yoğurt|Kabartma tozu","Cornmeal|Flour|Yoghurt|Baking powder","Karıştır|Tepsiye dök|Fırında pişir|Dilimleyip sun","Mix|Pour into tray|Bake|Slice and serve"],
+"Aydın|Çöp Şiş":["","Ortaklar Çöp Şiş","4.8","Küçük kuzu eti parçalarının şişte közde pişirildiği Aydın klasiği.","Aydın classic of small lamb pieces grilled on skewers.","Kuzu eti|Kuyruk yağı|Tuz|Lavaş, soğan","Lamb|Tail fat|Salt|Lavash, onion","Eti küp doğra|Şişe diz|Közde pişir|Lavaşla sun","Cube the meat|Skewer|Grill over charcoal|Serve with lavash"],
+"Aydın|Keşkek":["","Aydın Yöresel Mutfağı","4.7","Buğday ve etin dövülerek pişirildiği düğün yemeği.","Wedding dish of wheat and meat.","Buğday|Dana eti|Tereyağı|Tuz","Wheat|Beef|Butter|Salt","Buğdayı ıslat|Etle pişir|Döv|Tereyağıyla sun","Soak wheat|Cook with meat|Pound|Serve with butter"],
+"Aydın|Yuvarlama":["","Aydın Yöresel Mutfağı","4.6","Kıyma ve bulgur toplarının yoğurtlu suda piştiği yemektir.","Meat and bulgur balls cooked in yoghurt broth.","Kıyma|İnce bulgur|Yoğurt|Nane","Minced meat|Fine bulgur|Yoghurt|Mint","Topları yuvarla|Haşla|Yoğurtla terbiye et|Sun","Roll balls|Boil|Temper with yoghurt|Serve"],
+"Aydın|İncir Tatlısı":["","Aydın Yöresel Mutfağı","4.7","Kuru incirin cevizle doldurulup şerbetle pişirildiği tatlı.","Dried figs filled with walnuts.","Kuru incir|Ceviz|Şeker|Kaymak","Dried figs|Walnuts|Sugar|Clotted cream","İncirleri ıslat|Cevizle doldur|Şerbetle pişir|Kaymakla sun","Soak figs|Fill with walnuts|Cook in syrup|Serve with cream"],
+"Aydın|Kırlı Kızartması":["","Aydın Yöresel Mutfağı","4.5","Patlıcan, biber ve domatesin kızartılıp yoğurtlandığı yaz yemeği.","Summer dish of fried vegetables with yoghurt.","Patlıcan|Biber|Domates|Yoğurt, sarımsak","Eggplant|Peppers|Tomatoes|Yoghurt, garlic","Sebzeleri kızart|Domates sosu yap|Yoğurtla karıştır|Sun","Fry vegetables|Make tomato sauce|Mix with yoghurt|Serve"]
+};
+const YAPILIS={
+// PARCA1
+"Adana Kebabı":"Erkek kuzu etini ve kuyruk yağını zırhla ince ince çek|Tuz ve pul biber ekleyip et birbirini tutana kadar yoğur|Buzdolabında en az 2 saat dinlendir|Elini ıslatarak geniş şişlere sapla, parmak izi bırak|Harlı közde çevirerek 8-10 dakika pişir, lavaş ve sumaklı soğanla sun",
+"Şalgam":"Bulguru ılık suyla ıslatıp 3 gün mayalandır|Mor havuçları uzunlamasına kesip kavanoza diz|Mayalı suyu ve tuzu ekleyip üstünü suyla tamamla|Serin yerde 10-15 gün beklet|Acı isteyenler için içine acı biber atıp soğuk servis et",
+"Bici Bici":"Nişastayı suyla karıştırıp kısık ateşte pelte kıvamına gelene kadar pişir|Tepsiye döküp soğut, küp küp kes|Kaseye pelte ve bol buz rendesi koy|Üstüne gül suyu ve pudra şekeri gezdir|Bekletmeden soğuk servis et",
+"İçli Köfte":"İnce bulgur ve irmiği ılık suyla ıslatıp unla macun gibi yoğur|Kıymayı soğanla kavur, ceviz ve baharat ekleyip soğut|Hamurdan ceviz büyüklüğünde parçalar alıp parmağınla ince oy|İçi doldurup limon şeklinde kapat|Kızgın yağda kızart veya tuzlu suda haşla",
+"Analı Kızlı":"Bulgur hamurundan bir kısmını kıymayla doldurup büyük köfteler yap|Kalan hamurdan küçük toplar yuvarla|Nohudu haşlayıp salçalı, nar ekşili suyu kaynat|Önce büyük köfteleri, sonra küçük topları ekle|15 dakika pişirip naneli tereyağıyla sun",
+"Çiğ Köfte":"İnce bulguru salça, soğan, sarımsak ve isotla yoğurmaya başla|Ara ara azar azar soğuk su ekleyerek 30-40 dakika yoğur|Bulgur yumuşayınca nar ekşisi ve zeytinyağını ekle|10 dakika daha yoğurup sıkım yap|Lavaş, marul ve limonla dürüm yap",
+"Adıyaman Tavası":"Patlıcanları alacalı soyup iri doğra, tuzlu suda beklet|Kuşbaşı et, patlıcan, biber, domates ve sarımsağı tepsiye karıştır|Salçayı suda eritip yağ ve baharatla üstüne gezdir|Üstünü ıslatılmış yağlı kağıtla kapatıp 200 derecede 1 saat pişir|Kağıdı alıp 15 dakika daha kızart",
+"Basalla":"Bulgur ve irmiği ıslatıp yoğur, küçük köfteler yuvarla|Patlıcanları iri doğrayıp tuzlu suda beklet|Salçalı suyu kaynatıp patlıcan ve haşlanmış nohudu ekle|Köfteleri katıp 15 dakika pişir|Sumak ekşisini ekleyip naneli tereyağıyla sun",
+"Peynirli Helva":"Tuzsuz peyniri rendeleyip kısık ateşte erit|İrmiği ekleyip karıştırarak kavur|Şekeri katıp uzayana kadar pişir|Tereyağını ekleyip karıştır|Fıstıkla sıcak servis et",
+"Afyon Sucuğu":"Dana kıymayı sarımsak, kimyon ve pul biberle iyice yoğur|Bir gece buzdolabında dinlendir|Doğal kılıfa hava bırakmadan doldurup bağla|Serin ve havadar yerde 7-10 gün kurut|Dilimleyip kısık ateşte kendi yağında pişir",
+"Bükme":"Un, su ve tuzla yumuşak hamur yoğurup dinlendir|Hamuru açıp haşhaş ezmesi ve yağ sür, katlayıp tekrar aç|Şeritler kesip haşlanmış mercimek koy|Muska şeklinde katla|Üstüne yumurta sürüp 200 derecede kızarana kadar pişir",
+"Ağzı Açık":"Haşhaşlı kat kat hamuru kare kare kes|Ortasına kıymalı veya peynirli harç koy|Kenarları ortada birleştir ama ağzını tamamen kapatma|Tepsiye dizip üstüne yağ sür|200 derecede kızarana kadar pişir",
+"Kaymaklı Lokum":"Şeker, su ve nişastayı kısık ateşte 1 saatten uzun karıştırarak pişir|Kıvam alınca tepsiye döküp bir gece soğut|Şeritler kesip aralarına manda kaymağı koy|Rulo yapıp pudra şekerine bula|Dilimleyip servis et",
+"Ekmek Kadayıfı":"Kuru kadayıf ekmeğini ılık suyla ıslatıp yumuşat|Şeker ve suyu kaynatıp şerbet yap|Kadayıfı şerbetle kısık ateşte şerbeti çekene kadar pişir|Soğutup dilimle|Bol manda kaymağıyla servis et",
+"Abdigör Köftesi":"Yağsız dana etini sinirlerinden ayırıp taş üstünde macun olana kadar döv|Soğan rendesi, yumurta, tuz ve karabiberle yoğur|İri köfteler şekillendir|Kaynayan tuzlu suda 20-25 dakika haşla|Tereyağlı pirinç pilavının üstünde sun",
+"Ağrı Yaprak Döneri":"Dana etini ince yapraklar halinde dilimle|Soğan suyu, süt ve baharatla bir gece marine et|Kuyruk yağıyla birlikte şişe dizip dinlendir|Döner ateşinde pişirip ince ince kes|Evde yapacaksan kızgın tavada kurutmadan mühürle, lavaşla sun",
+"Haşıl":"İri bulguru tuzlu suda lapa kıvamına gelene kadar pişir|Tabağa yayıp ortasını çukurlaştır|Eritilmiş tereyağını çukura dök|Çevresine sarımsaklı yoğurt koy|Kaşıkla tereyağına bandırarak ye",
+"Hengel":"Un, yumurta, tuz ve suyla sert hamur yoğurup dinlendir|İnce açıp kare kare kes|Kaynar tuzlu suda 6-8 dakika haşla|Sarımsaklı yoğurtla karıştır|Pul biberli tereyağı gezdir",
+"Hasude":"Şeker ve suyu kaynatıp şerbet yap|Unu soğuk şerbetin bir kısmıyla çırp|Karışımı kaynayan şerbete yavaşça ekle|Kısık ateşte koyulaşana kadar karıştır|Tereyağı ve cevizle sıcak sun",
+"Amasya Elması":"Elmaları yıka|Soğut|Dilimleyip servis et",
+"Amasya Çöreği":"Mayalı hamuru yoğurup kabart|Hamuru açıp haşhaş ezmesi ve ceviz sür|Rulo yapıp dilimle, tepsiye diz|Tepside tekrar kabart|180 derecede kızarana kadar pişir",
+"Bakla Dolması":"Kuru baklayı ıslatıp kabuğunu soy|Bulgur, soğan, salça ve baharatla karıştır|Asma yapraklarına sarıp tencereye diz, aralara kemikli et koy|Üstüne tabak kapatıp suyunu ekle|Kısık ateşte 1 saat pişir",
+"Baklalı Dolma":"Baklayı ıslatıp kabuğunu soy|Bulgur, soğan, salça ve baharatla karıştır|Yaprakları sarıp tencereye diz, aralara eti koy|Üstüne tabak kapatıp suyunu ekle|Kısık ateşte 1 saat pişir",
+"Keşkek":"Buğdayı bir gece ıslat|Etle birlikte kısık ateşte 2-3 saat pişir|Tahta kaşıkla dövüp özleştir|Tuzunu ekle|Pul biberli tereyağıyla sun",
+"Elma Tatlısı":"Elmaların içini oyup ceviz ve tarçın doldur|Şekerli suda kısık ateşte yumuşayana kadar pişir|Şerbetini koyulaştır|Soğutup kaymakla sun",
+"Toyga Çorbası":"Dövme buğdayı haşla, nohudu ekle|Yoğurt, un ve yumurta sarısını çırp|Çorbanın suyuyla ılıştırıp ekle|Kaynatmadan 5 dakika pişir|Naneli tereyağıyla sun",
+"Sakala Çarpan Çorbası":"Yeşil mercimeği haşla|Soğanı kavurup salça ekle, mercimeğe kat|Erişteyi ekleyip yumuşayana kadar pişir|Tuz ve nane ekle|Sıcak servis et",
+"Ankara Tavası":"Kuzu etini tereyağında kavurup suyla yumuşayana kadar pişir|Arpa şehriyeyi ayrı kavur|Şehriyeyi tepsiye yayıp eti ve domatesi üstüne koy|Et suyunu ekle|200 derece fırında şehriye suyunu çekene kadar pişir",
+"Ankara Tava":"Kuzu etini tereyağında kavurup suyla yumuşayana kadar pişir|Arpa şehriyeyi ayrı kavur|Şehriyeyi tepsiye yayıp eti ve domatesi üstüne koy|Et suyunu ekle|200 derece fırında şehriye suyunu çekene kadar pişir",
+"Beypazarı Güveci":"Kuşbaşı et, pirinç, domates ve biberi güvece kat kat diz|Tereyağı ve tuz ekle|Suyunu koyup ağzını kapat|Fırında kısık ateşte 2 saat pişir|Dinlendirip güveçle sun",
+"İnceğiz Çorbası":"Kıyma ve ince bulgurla küçük köfteler yuvarla|Kaynayan suda haşla|Yoğurt ve unu çırpıp çorbayla ılıştırarak ekle|Kaynatmadan pişir|Naneli tereyağıyla sun",
+"Beypazarı Kurusu":"Un, tereyağı, süt, tarçın ve mahleple hamur yoğur|Şeritler yapıp dilimle|Tepsiye diz|Düşük ısıda kuruyup gevrekleşene kadar pişir|Soğutup çayla sun",
+"Ankara Simidi":"Mayalı hamuru yoğurup kabart|Halka şekli ver|Pekmezli suya batırıp susama bula|Tepside kısa dinlendir|220 derecede kızarana kadar pişir",
+"Ayaş Domatesi Yemekleri":"Olgun Ayaş domateslerini doğra|Zeytinyağında soğan ve biberi kavur|Domatesi ekleyip suyunu çekene kadar pişir|İstersen yumurta kırıp menemen yap|Tuz ve baharatla sun",
+"Höşmerim":"Süt veya tuzsuz peyniri kısık ateşte ısıt|İrmik veya unu ekleyip karıştırarak kavur|Şekeri katıp koyulaşana kadar pişir|Tereyağını ekle|Sıcak veya soğuk servis et",
+"Piyaz":"Fasulyeyi bir gece ıslatıp dağılmadan haşla|Tahin, sirke, limon ve sarımsakla sos yap|Fasulyeye soğan ve domates ekle|Sosun yarısını karıştır, kalanını üstüne gezdir|Haşlanmış yumurta ve maydanozla sun",
+"Antalya Piyazı":"Fasulyeyi bir gece ıslatıp dağılmadan haşla|Tahin, sirke, limon ve sarımsakla sos yap|Fasulyeye soğan ve domates ekle|Sosun yarısını karıştır, kalanını üstüne gezdir|Haşlanmış yumurta ve maydanozla sun",
+"Şiş Köfte":"Kıymayı tuz ve baharatla yoğurup dinlendir|Şişlere sapla|Közde veya ızgarada çevirerek pişir|Piyaz ve lavaşla sun",
+"Hibeş":"Tahini limon suyuyla çırp|Ezilmiş sarımsak ekle|Kimyon, pul biber ve tuz kat|Kıvamı koyuysa azar azar su ekle|Üstüne zeytinyağı gezdirip ekmekle sun",
+"Tandır Kebabı":"Kuzu etini tuzla ovup dinlendir|Tandıra asıp ağzını kapat|Kendi buharında ağır ağır pişir|Evde yapacaksan ağzı kapalı güveçte 160 derecede 3 saat pişir|Lavaşla sun",
+"Portakallı Ördek":"Ördeği tuzlayıp kızgın tavada her tarafını mühürle|Portakal suyu ve balı ekle|Fırında sosuyla birlikte pişir|Arada sosundan üstüne gezdir|Dilimleyip sosuyla sun",
+"Şilofta":"Tahin ve pekmezi karıştır|Ceviz ve tarçın ekle|Soğut|Kaseyle servis et",
+"Kabak Tatlısı":"Kabağı dilimleyip üstüne şeker serp, bir gece beklet|Kendi suyunda kısık ateşte yumuşayana kadar pişir|Soğut|Tahin ve cevizle sun",
+"Gülüklü Çorba":"Kıyma ve bulgurla küçük köfteler yuvarla|Haşlanmış nohudu salçalı suda kaynat|Köfteleri ekleyip pişir|Limon suyu ekle|Naneli tereyağıyla sun",
+"Kuymak":"Tereyağını tavada erit|Mısır ununu ekleyip kokusu çıkana kadar kavur|Suyu azar azar ekleyip karıştır|Peyniri katıp eriyene kadar kısık ateşte pişir|Uzayınca sıcak sun",
+"Muhlama":"Tereyağını tavada erit|Mısır ununu ekleyip kokusu çıkana kadar kavur|Suyu azar azar ekleyip karıştır|Peyniri katıp eriyene kadar kısık ateşte pişir|Uzayınca sıcak sun",
+"Hinkal":"Sert hamur yoğurup ince aç|Kare kesip ortasına kıymalı harç koy|Bohça gibi kapat|Kaynar tuzlu suda haşla|Sarımsaklı yoğurt ve tereyağıyla sun",
+"Cevizli Kete":"Mayalı hamuru yoğurup kabart|Açıp tereyağı sür, katla|İçine ceviz koyup kapat|Tepside dinlendir|180 derecede kızarana kadar pişir",
+"Karalahana Sarması":"Karalahana yapraklarını kaynar suda yumuşat|Bulgur, kıyma, soğan ve salçayla iç hazırla|Yapraklara sarıp tencereye diz|Suyunu ekleyip kısık ateşte pişir|Yoğurtla sun",
+"Mısır Ekmeği":"Mısır unu, un, yoğurt ve kabartma tozunu karıştır|Tepsiye dök|180 derecede kızarana kadar pişir|Dilimleyip sun",
+"Hamsili Pilav":"Hamsilerin kılçığını çıkarıp tuzla|Pirinci soğan ve baharatla yarı pişir|Tepsiyi hamsilerle kapla, pilavı koy, üstünü yine hamsiyle kapat|Fırında kızarana kadar pişir|Ters çevirip sun",
+"Laz Böreği":"Süt, un ve şekerle muhallebi pişir|Baklava yufkalarını yağlayıp tepsiye diz|Arasına muhallebi koyup üstünü yufkayla kapat|Dilimleyip fırında kızart|Şerbeti döküp dinlendir",
+"Puçuko":"Kuru fasulyeyi haşlayıp ez|Soğanı kavurup salça ekle|Fasulyeyle karıştırıp pişir|Üstüne tereyağı gezdirip sun",
+"Çöp Şiş":"Kuzu etini küçük küpler halinde doğra|Tuzla ovup şişlere kuyruk yağıyla diz|Harlı közde kısa sürede çevirerek pişir|Kurutmadan al|Lavaş ve soğanla sun",
+"Paşa Böreği":"Yufkaları yağlayıp tepsiye kat kat diz|Arasına kıymalı harç koy|Üstünü yufkayla kapatıp dilimle|Fırında kızart|İstersen et suyu gezdirip sun",
+"Yuvarlama":"Kıyma ve ince bulgurla küçük toplar yuvarla|Kaynayan suda haşla|Yoğurtlu terbiyeyi ılıştırıp ekle|Kaynatmadan pişir|Naneli tereyağıyla sun",
+"İncir Tatlısı":"Kuru incirleri ılık suda yumuşat|İçine ceviz doldur|Şekerli suda kısık ateşte pişir|Soğutup kaymakla sun",
+"Kırlı Kızartması":"Patlıcan, biber ve kabağı kızart|Domates sosu pişir|Sarımsaklı yoğurtla karıştır|Üstüne sos gezdirip sun",
+"Balıkesir Mantısı":"Mantıları tepsiye dizip fırında kızart|Et suyunu ekleyip çektir|Sarımsaklı yoğurt koy|Salçalı tereyağı gezdirip sun",
+"Tirit":"Eti haşlayıp didikle|Ekmekleri et suyuyla ıslat|Üstüne eti koy|Sarımsaklı yoğurt ve tereyağı gezdirip sun",
+"Ayvalık Tostu":"Ayvalık ekmeğini ortadan kes|Kaşar, sucuk, sosis ve turşuyu diz|Tost makinesinde bastırarak pişir|Ketçap ve mayonezle sun",
+"Zeytinyağlı Yemekler":"Sebzeyi zeytinyağında soğanla kavur|Domates ve az su ekle|Kısık ateşte yumuşayana kadar pişir|Soğutup limonla sun",
+"Bilecik Güveci":"Et ve sebzeleri güvece kat kat diz|Salçalı suyu ve tereyağını ekle|Ağzını kapat|Fırında kısık ateşte 2 saat pişir|Güveçle sun",
+"Nohutlu Mantı":"Hamuru açıp kare kes|Haşlanmış nohutlu harcı koyup kapat|Kaynar suda haşla|Sarımsaklı yoğurt ve tereyağıyla sun",
+"Dağ Eriği Ekşisi":"Dağ eriklerini yıkayıp suyla kaynat|Yumuşayınca süzgeçten geçir|Kısık ateşte koyulaşana kadar pişir|Soğutup yemek ve salatalarda kullan",
+"Bıldırcın Kebabı":"Bıldırcınları tuz ve baharatla ov|Şişe diz veya tavada mühürle|Tereyağıyla pişir|Pilavla sun",
+"Mastuva":"Pirinci haşlayıp süz|Yoğurtla karıştır|Üstüne tereyağı gezdir|Sıcak sun",
+"Kavurma":"Eti kendi yağında kısık ateşte kavur|Tuzunu ekle|Suyunu çekip kızarınca al|Kışlık saklayacaksan yağıyla kavanozla",
+"Ayran Çorbası":"Buğday ve nohudu haşla|Ayranı unla çırpıp ılıştırarak ekle|Kaynatmadan pişir|Nane ekleyip sun",
+"Tutmaç Çorbası":"Mercimeği haşla|Erişteyi ekleyip pişir|Yoğurtlu terbiyeyi ılıştırıp kat|Naneli tereyağıyla sun",
+"Kalbur Hurması":"Hamuru yoğurup kalbur üstünde şekil ver|İçine ceviz koyup kapat|Kızgın yağda kızart|Soğuk şerbete atıp çıkar",
+"Büryan Kebabı":"Kuzu etini tuzla ov|Kuyu tandırına asıp ağzını kapat|Kendi buharında saatlerce pişir|Evde ağzı kapalı güveçte 160 derecede 3 saat pişir|Lavaşla sun",
+"Katıklı Dolma":"Kabakları oy|Bulgurlu harcı doldur|Salçalı suda pişir|Sarımsaklı yoğurtla sun",
+"Çorti Aşı":"Lahana turşusunu doğra|Bulgur ve salçayla pişir|Üstüne tereyağı gezdir|Sıcak sun",
+"Avşor Çorbası":"Eti haşlayıp didikle|Buğdayı et suyunda pişir|Eti geri ekle|Tereyağıyla sun",
+"Bolu Köftesi":"Kıymayı soğan, ekmek içi ve baharatla yoğur|Dinlendirip şekil ver|Izgara veya tavada pişir|Pilav ve közlenmiş biberle sun",
+"Abant Kebabı":"Kuzu etini kavur|Patlıcan ve mantarı ekle|Salçalı suyla güveçte pişir|Üstüne kaşar koyup fırınla|Sıcak sun",
+"Kedi Batmaz":"Mısır ununu suyla lapa pişir|Ceviz ve tereyağı ekle|Karıştırıp sun",
+"Ovmaç Çorbası":"Unu suyla ovup küçük parçalar yap|Kaynayan salçalı suya at|Pişince nane ekle|Sıcak sun",
+"Oğmaç Çorbası":"Unu suyla ovup küçük parçalar yap|Kaynayan salçalı suya at|Pişince nane ekle|Sıcak sun",
+"Bolu Çikolatası":"Çikolatayı benmari erit|Fındık veya ceviz ekle|Kalıba döküp soğut|Dilimleyip sun",
+"Burdur Şiş":"Kıymayı sadece tuzla yoğur|Şişe sapla|Közde çevirerek pişir|Pide ve soğanla sun",
+"Ceviz Ezmesi":"Cevizi ince çek|Şeker şerbetiyle yoğur|Tepsiye yayıp soğut|Dilimleyip sun",
+"Testi Kebabı":"Et ve sebzeleri testiye doldur|Ağzını hamurla kapat|Fırında 2 saat pişir|Sofrada testiyi kırıp sun",
+"Gölhisar Kavurması":"Eti kendi yağında kavur|Tuz ve baharat ekle|Kızarınca sun",
+"Haşhaş Helvası":"Haşhaşı kavur|Şeker şerbeti ekle|Koyulaşana kadar karıştır|Soğutup dilimle",
+"İskender Kebap":"Döneri ince kesip tereyağında çevir|Pideleri küp doğrayıp tabağa diz|Üstüne döner, domates sosu ve yoğurt koy|Kızgın tereyağı gezdirip sun",
+"İskender Kebabı":"Döneri ince kesip tereyağında çevir|Pideleri küp doğrayıp tabağa diz|Üstüne döner, domates sosu ve yoğurt koy|Kızgın tereyağı gezdirip sun",
+"İnegöl Köfte":"Kıymayı tuz ve karbonatla yoğurup bir gece dinlendir|Küçük köfteler yap|Izgara veya tavada pişir|Piyazla sun",
+"Pideli Köfte":"Köfteleri ızgarada pişir|Pideleri et suyuyla ıslatıp tabağa diz|Üstüne köfte, yoğurt ve domates sosu koy|Tereyağı gezdirip sun",
+"Kemalpaşa Tatlısı":"Peynirli hamuru yoğurup top yap|Fırında kızart|Kaynayan şerbete atıp şişene kadar pişir|Kaymakla sun",
+"Kestane Şekeri":"Kestaneleri haşlayıp soy|Şeker şerbetinde kısık ateşte pişir|Şerbeti çekince soğut|Sun",
+"Peynir Helvası":"Tuzsuz peyniri erit|İrmik ekleyip kavur|Şekeri katıp uzayana kadar pişir|Sıcak sun",
+"Ezine Peyniri":"Peyniri dilimle|Domates ve zeytinle kahvaltıda sun|Börek ve salatalarda kullan",
+"Sardalya":"Sardalyaları temizleyip tuzla|Izgara veya tavada pişir|Limon ve soğanla sun",
+"Bayramiç Beyazı":"Meyveyi yıka|Soğut|Dilimleyip sun",
+"Çırpma":"Yufkayı tepsiye buruşturarak diz|Arasına peynir serp|Yumurta, süt ve yağ karışımını dök|Fırında kızarana kadar pişir",
+"Yaren Güveci":"Et ve sebzeleri güvece diz|Suyunu ekleyip ağzını kapat|Fırında ağır ağır pişir|Güveçle sun",
+"İncegeliş Hamuru":"Hamuru ince açıp şerit kes|Kaynar suda haşla|Sarımsaklı yoğurt ve tereyağıyla sun",
+"Yumurta Tatlısı":"Yumurta ve şekeri çırp|Un ekleyip hamur yap|Kızart veya fırınla|Şerbetleyip sun",
+"Çankırı Ekmeği":"Mayalı hamuru yoğurup kabart|Şekil verip tepside dinlendir|Taş fırında veya 220 derecede pişir",
+"Tarhana Çorbası":"Tarhanayı soğuk suda ıslat|Salçalı tereyağında kavur|Suyunu ekleyip karıştırarak kaynat|Nane ile sun",
+"İskilip Dolması":"Pirinci et suyuyla yarı pişir|Kuzu etiyle birlikte bez torbaya koy|Kazanda buharda saatlerce pişir|Pilavı tepsiye yayıp eti üstüne koyarak sun",
+"Çorum Leblebisi":"Nohudu ıslatıp kurut|Kumda veya tavada kavur|Tuzlayıp sun",
+"Kargı Tulum Peyniri":"Peyniri dilimle|Kahvaltıda ceviz ve balla sun",
+"Madımak":"Madımak otunu ayıklayıp yıka|Soğan ve salçayla kavur|Bulgur ve su ekleyip pişir|Sarımsaklı yoğurtla sun",
+"Hingal":"Hamuru açıp kare kes|İç harcı koyup kapat|Kaynar suda haşla|Sarımsaklı yoğurt ve tereyağıyla sun",
+"Denizli Kebabı":"Kuzu etini tuzla ov|Tandırda ağır ağır pişir|Evde ağzı kapalı güveçte 160 derecede 3 saat pişir|Elle yenilecek şekilde lavaşla sun",
+"Zafer Gazozu":"Soğut|Şişesiyle servis et",
+"Çaput Aşı":"Asma yapraklarını ince doğra|Bulgur, soğan ve salçayla pişir|Üstüne sarımsaklı yoğurt koyup sun",
+"Börülce Taratoru":"Deniz börülcesini haşlayıp kılçığını ayıkla|Sarımsak, limon ve zeytinyağıyla karıştır|Soğuk sun",
+"Kale Biberi Yemekleri":"Biberleri doğrayıp zeytinyağında kavur|Domates ekleyip pişir|İstersen yumurta kır|Ekmekle sun",
+// PARCA2
+"Kaburga Dolması":"Kaburganın içini cep gibi aç|İç pilavı badem ve baharatla yarı pişir|Kaburgayı doldurup dik|Salçalı suyla fırında ağır ağır pişir|Dilimleyip pilavıyla sun",
+"Ciğer Kebabı":"Ciğeri kuşbaşı doğrayıp kuyruk yağıyla şişe diz|Tuz ve pul biber serp|Harlı közde kısa sürede çevirerek pişir|Kurutmadan al|Lavaş, soğan ve sumakla sun",
+"Mumbar Dolması":"Mumbarı ters çevirip tuz ve limonla iyice yıka|Pirinç, kıyma ve baharatla iç hazırla|Mumbarı doldurup bağla|Salçalı suda yumuşayana kadar pişir|Dilimleyip kızartarak sun",
+"Burma Kadayıf":"Kadayıfı fıstıkla sarıp burma şekli ver|Tereyağı gezdirip fırında kızart|Soğuk şerbeti sıcak kadayıfa dök|Dinlendirip sun",
+"Karpuz":"Karpuzu soğut|Dilimleyip servis et",
+"Edirne Ciğeri":"Ciğeri yaprak gibi ince dilimle|Unlayıp fazla ununu silkele|Kızgın yağda kısa sürede kızart|Tuz ve pul biber serp|Kızarmış kuru biber ve soğanla sun",
+"Kavala Kurabiyesi":"Tereyağı, un, badem ve pudra şekeriyle hamur yoğur|Hilal şekli ver|Düşük ısıda beyaz kalacak şekilde pişir|Soğuyunca pudra şekerine bula",
+"Badem Ezmesi":"Bademi sıcak suda bekletip kabuğunu soy|Şekerle birlikte macun olana kadar çek|Şekil verip dinlendir|Sun",
+"Zerde":"Pirinci haşla|Şeker ve safran ekleyip koyulaşana kadar pişir|Kaselere döküp soğut|Nar ve fıstıkla sun",
+"Ciğer Sarma":"Ciğerli iç pilavı yarı pişir|Kuzu gömleğini ıslatıp kaselere ser|İç pilavı koyup bohça gibi kapat|Fırında kızarana kadar pişir|Ters çevirip sun",
+"Harput Köftesi":"İnce bulgur ve kıymayı baharatla yoğur|Küçük köfteler yap|Salçalı suda haşla|Üstüne naneli tereyağı gezdirip sun",
+"Orcik":"Üzüm şırasını unla koyulaştırıp kaynat|İpe dizili cevizleri şıraya batır|Asıp kurut|Dilimleyip sun",
+"Palu Tava":"Et ve sebzeleri tepsiye diz|Salçalı suyu ekle|Fırında ağır ağır pişir|Sıcak sun",
+"Sırın":"Yufkaları rulo yapıp dilimle, tepsiye diz|Et suyuyla ıslatıp fırınla|Sarımsaklı yoğurt koy|Tereyağı gezdirip sun",
+"Ağın Leblebisi":"Nohudu ıslatıp kurut|Kumda kavur|Tuzlayıp sun",
+"Erzincan Tulum Peyniri":"Peyniri dilimle|Kahvaltıda ceviz ve balla sun",
+"Kesme Çorbası":"Yeşil mercimeği haşla|Ev eriştesini ekleyip pişir|Salçalı sos ve nane ekle|Sıcak sun",
+"Kemaliye Lökü":"Dut kurusunu cevizle birlikte döv|Macun kıvamına getir|Şekil verip sun",
+"Babuko":"Hamuru açıp tepsiye diz|Fırında pişirip parçala|Sarımsaklı yoğurtla karıştır|Tereyağı gezdirip sun",
+"Cimin Üzümü":"Üzümü yıka|Soğutup sun",
+"Cağ Kebabı":"Kuzu etini soğan ve tuzla bir gece marine et|Yatık şişe dizip közde çevirerek pişir|Cağ şişlerine ince ince kes|Közde tekrar mühürleyip lavaşla sun",
+"Kadayıf Dolması":"Kadayıfı cevizle sar|Yumurtaya bula|Kızgın yağda kızart|Şerbete atıp çıkar|Fıstıkla sun",
+"Civil Peyniri":"Peyniri tel tel ayır|Kahvaltıda tereyağında eriterek veya sade sun",
+"Su Böreği":"Yufkaları tek tek kaynar suda haşlayıp soğuk suya al|Tepsiye yağlayarak kat kat diz|Arasına peynir koy|Ocakta çevirerek iki tarafını kızart",
+"Çiğ Börek":"Un, su ve tuzla hamur yoğurup dinlendir|İnce açıp kıymalı sulu harcı koy|Yarım ay kapatıp kenarını bastır|Kızgın yağda balon gibi kabarana kadar kızart|Sıcak sun",
+"Çibörek":"Un, su ve tuzla hamur yoğurup dinlendir|İnce açıp kıymalı sulu harcı koy|Yarım ay kapatıp kenarını bastır|Kızgın yağda kızart|Sıcak sun",
+"Balaban Köfte":"Köfteleri ızgarada pişir|Pideleri et suyuyla ıslatıp tabağa diz|Üstüne köfte ve yoğurt koy|Salçalı tereyağı gezdirip sun",
+"Balaban Kebabı":"Köfteleri ızgarada pişir|Pideleri et suyuyla ıslatıp tabağa diz|Üstüne köfte ve yoğurt koy|Salçalı tereyağı gezdirip sun",
+"Met Helvası":"Unu tereyağında kavur|Şeker şerbetiyle yoğur|Tel tel çekip şekil ver|Sun",
+"Haşhaşlı Gözleme":"Hamuru açıp haşhaş ezmesi sür|Katlayıp sacda veya tavada pişir|Tereyağıyla sun",
+"Boza":"Bulgur ve pirinci haşlayıp ez|Süzüp şeker ekle|Maya ile bir gece mayalandır|Tarçın ve leblebiyle sun",
+"Antep Baklavası":"Baklava yufkalarını tereyağıyla kat kat diz|Arasına bol Antep fıstığı serp|Dilimleyip kızgın tereyağı gezdir|Fırında kızart|Soğuk şerbeti sıcak baklavaya dök",
+"Baklava":"Baklava yufkalarını tereyağıyla kat kat diz|Arasına fıstık veya ceviz serp|Dilimleyip fırında kızart|Soğuk şerbeti sıcak baklavaya dök|Dinlendirip sun",
+"Antep Lahmacunu":"Hamuru ince aç|Kıyma, sarımsak, biber ve maydanozlu harcı yay|Taş fırında veya kızgın tavada pişir|Maydanoz ve limonla dürüm yap",
+"Lahmacun":"Hamuru ince aç|Kıymalı harcı yay|Kızgın fırında pişir|Maydanoz ve limonla dürüm yap",
+"Beyran":"Kuzu etini haşlayıp didikle|Pirinci et suyunda pişir|Bakır sahana et, pirinç, sarımsak ve pul biber koy|Üstüne kaynar et suyu döküp ocakta kaynat|Limonla sun",
+"Katmer":"Hamuru incecik aç|Kaymak ve fıstık serp|Katlayıp kare yap|Tavada veya fırında kızart|Fıstıkla sun",
+"Ali Nazik":"Patlıcanları közleyip soy, ez|Sarımsaklı yoğurtla karıştırıp tabağa yay|Kuşbaşı eti tereyağında kavur|Yoğurtlu patlıcanın üstüne koyup sun",
+"Hamsi Böreği":"Hamsilerin kılçığını çıkarıp tuzla|Pilavı yarı pişir|Tepsiyi hamsiyle kaplayıp pilavı koy, üstünü kapat|Fırında kızart|Ters çevirip sun",
+"Karalahana Çorbası":"Karalahanayı ince doğra|Mısır ve fasulyeyle haşla|Mısır unuyla koyulaştır|Tereyağı ekleyip sun",
+"Fındık":"Fındığı kavur|Kabuklarını ayıkla|Sun veya tatlılarda kullan",
+"Pide":"Mayalı hamuru açıp kayık şekli ver|İç harcı koyup kenarlarını kıvır|Kızgın fırında pişir|Tereyağı sürüp sun",
+"Pestil ve Köme":"Dut şırasını unla koyulaştırıp bezlere ser|Güneşte kurutup pestil yap|İpe dizili cevizi şıraya batırıp kurutarak köme yap|Dilimleyip sun",
+"Pestil":"Dut şırasını unla koyulaştırıp bezlere ser|Güneşte kurut|Dilimleyip cevizle sun",
+"Köme":"İpe dizili cevizi dut şırasına batır|Asıp kurut|Dilimleyip sun",
+"Sirton":"Yufkaları rulo yapıp dilimle, tepsiye diz|Et suyuyla ıslatıp fırınla|Sarımsaklı yoğurt ve tereyağıyla sun",
+"Siron":"Yufkaları rulo yapıp dilimle, tepsiye diz|Et suyuyla ıslatıp fırınla|Sarımsaklı yoğurt ve tereyağıyla sun",
+"Lemis":"Hamuru açıp peynirli harcı koy|Katlayıp sacda pişir|Tereyağıyla sun",
+"Kuşburnu Çayı":"Kuşburnunu ezip suyla kaynat|Demlendirip süz|Ballı veya sade sun",
+"Gendime Çorbası":"Buğdayı haşla|Yoğurtlu terbiyeyi ılıştırıp ekle|Kaynatmadan pişir|Naneli tereyağıyla sun",
+"Doğaba":"Eti haşlayıp nohudu ekle|Yoğurtlu terbiyeyi ılıştırıp kat|Kısık ateşte pişir|Tereyağıyla sun",
+"Kiris":"Hamuru açıp peynirli harcı koy|Katlayıp tavada pişir|Tereyağıyla sun",
+"Keledoş":"Kurutu suda erit|Haşlanmış buğday, nohut ve otları ekle|Kısık ateşte pişir|Üstüne tereyağı gezdirip sun",
+"Hakkari Balı":"Balı kaseye al|Kaymak ve cevizle sun",
+"Cevizli Sucuk":"İpe dizili cevizi üzüm şırasına batır|Asıp kurut|Dilimleyip sun",
+"Künefe":"Kadayıfı tereyağıyla harmanlayıp tepsiye bas|Arasına tuzsuz peynir koy, üstünü kadayıfla kapat|Ocakta çevirerek iki tarafını kızart|Şerbeti döküp fıstıkla sun",
+"Tepsi Kebabı":"Kıymayı baharatla yoğurup tepsiye bas|Üstüne domates ve biber diz|Fırında pişir|Lavaşla sun",
+"Humus":"Nohudu haşlayıp kabuğunu ayıkla|Tahin, limon ve sarımsakla pürüzsüz çek|Tabağa yayıp ortasını aç|Zeytinyağı ve kimyonla sun",
+"Oruk":"Bulgur hamurunu yoğur|Kıymalı cevizli içi kavurup soğut|Hamuru oyup doldur, kapat|Kızgın yağda kızart",
+"Biberli Ekmek":"Mayalı hamuru açıp tepsiye yay|Acı biber, soğan ve baharatlı harcı üstüne sür|Fırında pişir|Dilimleyip sun",
+"Kabune Pilavı":"Eti haşlayıp didikle|Pirinci et suyunda nohutla pişir|Tepsiye et ve pilavı kat kat diz|Dinlendirip ters çevirerek sun",
+"Banak":"Eti haşlayıp didikle|Ekmekleri et suyuyla ıslat|Üstüne eti koy|Tereyağı gezdirip sun",
+"Gül Reçeli":"Gül yapraklarını şekerle ovup beklet|Şerbeti kaynatıp yaprakları ekle|Kıvam alınca limon suyu kat|Soğutup kavanozla",
+"Fırın Kebabı":"Kuzu etini tuzla ov|Ağzı kapalı güveçte veya taş fırında ağır ağır pişir|Kendi yağında kızarınca sun|Lavaşla servis et",
+"Haşhaşlı Pide":"Mayalı hamuru aç|Haşhaş ezmesi sürüp katla|Tepside dinlendir|Fırında kızarana kadar pişir",
+"Tantuni":"Eti ince ince doğrayıp sacda kavur|Pamuk yağıyla pişirip pul biber ekle|Lavaşı etin yağına bastır|Eti, domates ve maydanozu koyup dürüm yap|Limonla sun",
+"Cezerye":"Havucu haşlayıp ez|Şekerle koyulaşana kadar pişir|Ceviz ekleyip tepsiye yay|Soğutup dilimle, hindistan cevizine bula",
+"Kerebiç":"İrmikli hamuru yoğurup cevizle doldur|Kalıpta şekil verip fırınla|Çöven köpüğünü çırp|Kerebiçin üstüne köpük koyup tarçınla sun",
+"Batırık":"İnce bulguru domates ve salçayla yoğur|Tahin, limon ve ceviz ekle|Su ekleyip çorba kıvamına getir|Haşlanmış lahana veya asma yaprağıyla sun",
+"Sultanahmet Köftesi":"Kıymayı soğan, ekmek içi ve baharatla yoğur|Dinlendirip şekil ver|Izgara veya tavada pişir|Piyaz ve közlenmiş biberle sun",
+"Balık Ekmek":"Balığı ızgarada pişir|Ekmeği ısıtıp balığı koy|Marul, soğan ve limon ekle|Sıcak sun",
+"Kanlıca Yoğurdu":"Yoğurdu kaseye al|Üstüne pudra şekeri serp|Soğuk sun",
+"Vefa Bozası":"Bulgur ve pirinci haşlayıp ez|Süzüp şeker ekle|Mayalandır|Tarçın ve leblebiyle sun",
+"Simit":"Mayalı hamuru halka yap|Pekmezli suya batırıp susama bula|Tepside dinlendir|Kızgın fırında pişir",
+"Boyoz":"Hamuru yağlayıp kat kat katla, dinlendir|Küçük toplar yapıp tepsiye diz|Fırında kabarıp kızarana kadar pişir|Haşlanmış yumurtayla sun",
+"Kumru":"Kumru ekmeğini ısıt|Sucuk, salam ve kaşarı pişirip ekmeğe koy|Domates ve turşu ekle|Sıcak sun",
+"İzmir Köfte":"Köfteleri şekillendirip hafif kızart|Patatesleri dizip köfteleri üstüne koy|Domates sosu dök|Fırında pişirip sun",
+"Lokma":"Mayalı hamuru cıvık yoğurup kabart|Kaşıkla kızgın yağa döküp kızart|Soğuk şerbete atıp çıkar|Sıcak sun",
+"Enginar Dolması":"Enginarları limonlu suda beklet|İçini pirinçli harçla doldur|Zeytinyağlı suda kısık ateşte pişir|Dereotuyla sun",
+"Kars Kaşarı":"Kaşarı dilimle|Kahvaltıda veya eriterek sun",
+"Kaz Eti":"Kaz etini haşlayıp fırında kızart|Kaz yağıyla bulgur pilavı pişir|Eti pilavın üstünde sun",
+"Evelik Çorbası":"Evelik otunu doğrayıp haşla|Bulgur ve salça ekleyip pişir|Sarımsaklı yoğurtla sun",
+"Kars Balı":"Balı kaseye al|Kaymakla sun",
+"Etli Ekmek":"Hamuru ince ve uzun aç|Kıymalı harcı yay|Kızgın fırında pişir|Maydanoz ve limonla sun",
+"Banduma":"Hindi etini haşlayıp didikle|Yufkaları et suyuna batırıp tepsiye diz|Aralarına hindi eti ve ceviz koy|Tereyağı gezdirip fırınla",
+"Siyez Bulguru Pilavı":"Siyez bulgurunu yıka|Soğanı kavurup bulguru ekle|Suyunu koyup kısık ateşte pişir|Dinlendirip sun",
+"Taşköprü Sarımsağı":"Sarımsağı soy|Yemeklerde ezerek veya közleyerek kullan",
+"Çekme Helva":"Unu tereyağında kavur|Şeker şerbetiyle yoğur|Tel tel çekerek şekil ver|Sun",
+"Kayseri Mantısı":"Hamuru ince açıp küçük kareler kes|Her kareye kıymalı harç koyup kapat|Kaynar suda haşla|Sarımsaklı yoğurt ve salçalı tereyağıyla sun",
+"Mantı":"Hamuru ince açıp kare kes|Kıymalı harcı koyup kapat|Kaynar suda haşla|Sarımsaklı yoğurt ve tereyağıyla sun",
+"Pastırma":"Eti tuzlayıp bastırarak kurut|Çemenle kaplayıp tekrar kurut|İnce dilimleyip sun",
+"Sucuk":"Kıymayı sarımsak ve baharatla yoğur|Kılıfa doldurup kurut|Dilimleyip tavada pişir",
+"Yağlama":"Yufkaları sacda pişir|Kıymalı sosu hazırla|Yufka ve sosu kat kat diz|Dörde bölüp sarımsaklı yoğurtla sun",
+"Nevzine Tatlısı":"Hamuru yoğurup tepsiye bas|Fırında kızart|Pekmezli şerbeti dök|Cevizle sun",
+"Kırklareli Köftesi":"Kıymayı baharatla yoğurup dinlendir|Şekil verip ızgarada pişir|Piyazla sun",
+"Hardaliye":"Üzüm suyuna hardal tohumu ekle|Mayalanmaya bırak|Süzüp soğuk sun",
+"Kıvırcık Kuzu Eti":"Kuzu etini tuzla ov|Izgara veya fırında pişir|Dinlendirip dilimleyerek sun",
+"Bulama":"Üzüm şırasını koyulaşana kadar kaynat|Soğutup kaseyle sun|Cevizle servis et",
+"Çullama":"Tavuğu haşlayıp didikle|Hamur parçalarını tavuk suyunda pişir|Üstüne tavuğu koy|Tereyağı gezdirip sun",
+"Kesme Aşı":"Mercimeği haşla|Erişteyi ekleyip pişir|Salçalı sos ve nane ekle|Sıcak sun",
+"Kırşehir Köftesi":"Kıymayı baharatla yoğur|Şekil verip tavada veya ızgarada pişir|Pilavla sun",
+"Pişmaniye":"Şekeri kaynatıp macun yap|Kavrulmuş unla tel tel çek|Topak yapıp sun",
+"Maşukiye Alabalığı":"Alabalığı temizleyip tuzla|Izgara veya tereyağında tavada pişir|Limon ve salatayla sun",
+"Kandıra Yoğurdu":"Yoğurdu kaseye al|Ballı veya sade sun",
+"Ciğceli Kavurma":"Eti kendi yağında kavur|Tuz ekleyip kızarınca sun",
+"Ereğli Pidesi":"Mayalı hamuru açıp kayık şekli ver|İç harcı koy|Kızgın fırında pişir|Tereyağı sürüp sun",
+"Bamya Çorbası":"Kuru bamyayı limonlu suda haşla|Kuşbaşı eti kavurup salça ekle|Bamyayı katıp kısık ateşte pişir|Limonla sun",
+"Mevlâna Şekeri":"Şekeri kaynatıp ağda yap|Çekerek beyazlat|Küçük parçalar halinde kesip sun",
+"Mevlana Şekeri":"Şekeri kaynatıp ağda yap|Çekerek beyazlat|Küçük parçalar halinde kesip sun",
+"Sıkıcık Çorbası":"Bulgurla küçük köfteler yuvarla|Salçalı suda haşla|Sarımsaklı yoğurtla sun",
+"Cimcik":"Hamuru açıp küçük parçalar kes|Kaynar suda haşla|Sarımsaklı yoğurt ve tereyağıyla sun",
+"Tosunum":"Yufkaları kıymalı harçla kat kat diz|Fırında kızart|Yoğurtla sun",
+"Kütahya Güveci":"Et ve sebzeleri güvece diz|Suyunu ekleyip ağzını kapat|Fırında ağır ağır pişir|Güveçle sun",
+// PARCA3
+"Malatya Kayısısı":"Kayısıyı yıka|Taze veya kurusunu cevizle sun|Tatlısını yapacaksan şekerli suda pişirip kaymakla sun",
+"Analı Kızlı":"Bulgur hamurundan büyük köfteleri kıymayla doldur|Küçük toplar yuvarla|Nohutlu ekşili suda önce büyükleri sonra küçükleri pişir|Naneli tereyağıyla sun",
+"Kağıt Kebabı":"Eti ve sebzeleri yağlı kağıda sar|Paketleyip fırında pişir|Kağıdı açıp sun",
+"Kiraz Yaprağı Sarması":"Kiraz yapraklarını haşla|Bulgurlu içi sarıp tencereye diz|Ekşili suda pişir|Sarımsaklı yoğurtla sun",
+"Malatya Köftesi":"Bulgur ve kıymayla köfte hamuru yoğur|Şekil verip haşla veya kızart|Yoğurt ve tereyağıyla sun",
+"Mesir Macunu":"Şeker şerbetine 41 çeşit baharatı ekle|Koyulaşana kadar pişir|Kağıtlara sarıp sun",
+"Manisa Kebabı":"Köfteleri ızgarada pişir|Pideleri et suyuyla ıslatıp diz|Üstüne köfte, yoğurt ve sos koy|Tereyağı gezdirip sun",
+"Akhisar Köftesi":"Kıymayı baharatla yoğurup dinlendir|Şekil verip ızgarada pişir|Piyazla sun",
+"Sultaniye Üzümü":"Üzümü yıka|Soğutup sun|Kurusunu cevizle servis et",
+"Sinkonta":"Balkabağı ve soğanı doğra|Zeytinyağı ve salçayla fırınla|Sarımsaklı yoğurtla sun",
+"Maraş Dondurması":"Keçi sütünü salep ve şekerle kaynat|Koyulaşınca soğutup döv|Uzayan kıvama gelince keserek sun|Fıstıkla servis et",
+"Tarhana":"Yoğurt, un ve sebzeyle hamur yoğurup mayalandır|Parça parça serip kurut|Çorbasını yapacaksan suda ıslatıp kaynat|Kurusunu cips gibi de sun",
+"Eli Böğründe":"Et, domates, biber ve sarımsağı tepsiye yan yana diz|Tuz ve kuyruk yağı ekle|Fırında pişir|Lavaşla sun",
+"Maraş Biberi":"Biberi kurutup çek|Yemeklerin üstüne serperek kullan",
+"Fıstık Ezmesi":"Fıstığı ince çek|Şeker şerbetiyle yoğur|Şekil verip sun",
+"İkbebet":"Bulgur hamurunu yoğur|Kıymalı içi doldurup kapat|Tuzlu suda haşla|Tereyağıyla sun",
+"Sembusek":"Hamuru açıp kıymalı harcı koy|Kapalı pide gibi kapat|Fırında veya sacda pişir|Sıcak sun",
+"Mardin Kahvesi":"Kahveyi dibekte döv|Cezvede baharatla pişir|Köpüğüyle fincana döküp sun",
+"Badem Şekeri":"Bademleri şeker şerbetinde çevirerek kapla|Soğutup sun",
+"Çökertme Kebabı":"Patatesi kibrit gibi doğrayıp kızart|Üstüne sarımsaklı yoğurt koy|Eti jülyen doğrayıp kavur|Yoğurdun üstüne eti ve domates sosunu koyup sun",
+"Muğla Köftesi":"Kıymayı baharatla yoğur|Şekil verip tavada pişir|Pilavla sun",
+"Çam Balı":"Balı kaseye al|Kaymak ve cevizle sun",
+"Sakızlı Dondurma":"Sütü salep ve sakızla kaynat|Soğutup dondur|Arada karıştırarak kıvam ver|Sun",
+"Muş Köftesi":"Bulgur ve kıymayla hamur yoğur|İçli köfteler yapıp haşla|Tereyağıyla sun",
+"Herse":"Buğday ve eti birlikte uzun süre pişir|Dövüp özleştir|Tereyağıyla sun",
+"Muş Lalesi Balı":"Balı kaseye al|Kaymakla sun",
+"Nevşehir Tavası":"Et ve sebzeleri tepsiye diz|Salçalı suyu ekle|Fırında ağır ağır pişir|Sıcak sun",
+"Düğün Çorbası":"Eti haşlayıp didikle|Yoğurtlu terbiyeyi ılıştırıp ekle|Kaynatmadan pişir|Tereyağıyla sun",
+"Avanos Çömleğinde Güveç":"Et ve sebzeleri çömleğe doldur|Ağzını kapatıp fırında pişir|Çömlekle sun",
+"Köftür":"Üzüm şırasını unla koyulaştırıp pişir|Tepsiye döküp kurut|Dilimleyip cevizle sun",
+"Köfter":"Üzüm şırasını unla koyulaştırıp pişir|Tepsiye döküp kurut|Dilimleyip cevizle sun",
+"Niğde Tavası":"Et, patates, biber ve domatesi tepsiye diz|Salçalı suyu ekle|Fırında pişir|Sıcak sun",
+"Niğde Gazozu":"Soğut|Şişesiyle sun",
+"Söğürme":"Patlıcanları közleyip soy, ez|Domates ve biberle karıştır|Zeytinyağı ve sarımsak ekleyip sun",
+"Ayva Boranası":"Ayva ve eti birlikte pişir|Şeker ve baharat ekle|Kısık ateşte yumuşayınca sun",
+"Ordu Pidesi":"Mayalı hamuru ince açıp kayık şekli ver|İç harcı koy|Kızgın fırında pişir|Tereyağı sürüp sun",
+"Hamsi Buğulama":"Hamsileri tepsiye diz|Üstüne soğan, domates ve limon koy|Az suyla kısık ateşte pişir|Sıcak sun",
+"Karalahana Döşemesi":"Karalahanayı haşlayıp doğra|Mısır unuyla karıştırıp tavaya bas|İki tarafını kızart|Yoğurtla sun",
+"Rize Kavurması":"Eti kendi yağında kısık ateşte kavur|Tuz ekle|Kızarınca sun",
+"Hamsikoli":"Hamsi ve mısır ununu karıştır|Tepsiye yayıp fırınla|Dilimleyip sun",
+"Rize Çayı":"Çayı demliğe koyup üstüne kaynar su ekle|Kısık ateşte demlendir|İnce belli bardakta sun",
+"Islama Köfte":"Köfteleri ızgarada pişir|Ekmekleri kemik suyuna batırıp kızart|Köfteleri ekmeğin üstüne koy|Piyazla sun",
+"Dartılı Keşkek":"Buğday ve eti pişirip döv|Üstüne dartı gezdir|Sıcak sun",
+"Köstebek Pastası":"Kakaolu keki pişirip ortasını oy|Kremayı doldur|Ufaladığın keki üstüne kubbe yap|Soğutup sun",
+"Çerkez Tavuğu":"Tavuğu haşlayıp didikle|Cevizi ekmek ve sarımsakla çekip sos yap|Tavukla karıştır|Ceviz yağıyla sun",
+"Bafra Pidesi":"Mayalı hamuru ince aç|Kıymalı harcı koyup kapalı pide yap|Kızgın fırında pişir|Tereyağı sürüp sun",
+"Samsun Simidi":"Mayalı hamuru halka yap|Pekmezli suya batırıp susama bula|Kızgın fırında pişir",
+"Kaz Tiridi":"Kaz etini haşlayıp didikle|Yufkaları kaz suyuyla ıslatıp diz|Üstüne kaz etini koy|Fırınlayıp sun",
+"Nokul":"Hamuru açıp ceviz ve üzüm serp|Rulo yapıp dilimle|Fırında kızarana kadar pişir",
+"Hamsi Tava":"Hamsileri mısır ununa bula|Tavaya dizip iki tarafını kızart|Limonla sun",
+"Siirt Fıstığı":"Fıstığı kavur|Sun veya tatlılarda kullan",
+"Pervari Balı":"Balı kaseye al|Kaymakla sun",
+"Perde Pilavı":"Hamuru açıp tencereye ser|İç pilavı badem ve tavukla doldur|Üstünü hamurla kapatıp fırınla|Ters çevirip sun",
+"Sinop Mantısı":"Hamuru açıp kare kes, kıymayla kapat|Kaynar suda haşla|Yarısına sarımsaklı yoğurt, yarısına ceviz koy|Tereyağı gezdirip sun",
+"Kaşık Çıkartması":"Hamur parçalarını kaynar suda haşla|Sarımsaklı yoğurtla karıştır|Tereyağı gezdirip sun",
+"Sinop Kestanesi":"Kestaneyi çizip fırında veya tavada pişir|Soyup sun",
+"Sivas Köftesi":"Kıymayı sadece et ve tuzla yoğurup dinlendir|Yassı köfteler yap|Izgara veya tavada pişir|Pideyle sun",
+"Sivas Katmeri":"Hamuru açıp yağla, kat kat katla|Tepside dinlendir|Fırında kızarana kadar pişir",
+"Divriği Pilavı":"Eti haşlayıp didikle|Pirinci et suyunda nohutla pişir|Tepsiye pilav ve eti kat kat diz|Ters çevirip sun",
+"Tekirdağ Köftesi":"Kıymayı baharatla yoğurup bir gece dinlendir|Şekil verip ızgarada pişir|Piyaz ve acı sosla sun",
+"Hayrabolu Tatlısı":"Peynirli hamuru yoğurup top yap|Fırında kızart|Şerbete atıp şişir|Tahin ve fıstıkla sun",
+"Malkara Eski Kaşarı":"Kaşarı dilimle|Kahvaltıda sun",
+"Tokat Kebabı":"Et, patlıcan ve patatesi şişe diz|Fırında veya közde pişir|Lavaşın üstüne çekip sun",
+"Bat":"Mercimek ve ince bulguru haşlayıp karıştır|Salça, ceviz ve yeşillik ekle|Su ekleyip sulu kıvama getir|Asma yaprağıyla sun",
+"Zile Pekmezi":"Üzüm şırasını kaynat|Yumurta akıyla ağartıp koyulaştır|Soğutup sun",
+"Tokat Yaprağı Sarması":"Tokat yapraklarını haşla|Pirinçli içi sarıp tencereye diz|Zeytinyağlı suda pişir|Limonla sun",
+"Çökelikli Pide":"Hamuru açıp çökelekli harcı koy|Fırında pişir|Tereyağıyla sun",
+"Akçaabat Köftesi":"Kıymayı sarımsak ve baharatla yoğur|Şekil verip ızgarada pişir|Pilavla sun",
+"Trabzon Pidesi":"Hamuru kayık şekli ver|Peynirli harcı koy|Fırında pişirip ortasına yumurta kır|Tereyağıyla sun",
+"Zerefet":"Hamur parçalarını haşla|Sarımsaklı yoğurtla karıştır|Tereyağı gezdirip sun",
+"Gulik":"Gulik otunu ayıklayıp yıka|Soğanla kavur|Yumurta kırıp sun",
+"Dut Tatlıları":"Dutu kaynatıp pekmez yap|Şırayı bezlere serip pestil kurut|Cevizle sun",
+"Munzur Balı":"Balı kaseye al|Kaymakla sun",
+"Urfa Kebap":"Kıymayı tuzla yoğur, acı koyma|Şişe sapla|Közde çevirerek pişir|Lavaş ve soğanla sun",
+"Şıllık Tatlısı":"İnce krepler pişir|Arasına ceviz serp|Şerbet döküp sun",
+"Borani":"Pazıyı haşlayıp doğra|Sarımsaklı yoğurtla karıştır|Üstüne nohut ve tereyağı koyup sun",
+"Mırra":"Kahveyi cezvede uzun uzun kaynat|Süzüp tekrar kaynat|Küçük fincanla acı sun",
+"Uşak Tarhanası":"Yoğurt, un ve sebzeyle hamur mayalandır|Kurutup ufala|Çorbasını suda ıslatıp kaynatarak yap",
+"Cendere Tatlısı":"Hamuru yoğurup şekil ver|Fırında kızart|Şerbetleyip sun",
+"Alabalık":"Alabalığı temizleyip tuzla|Izgara veya tereyağında pişir|Limonla sun",
+"Döndürme":"Yufkayı iç harçla sarıp tepsiye döndürerek diz|Fırında kızart|Yoğurtla sun",
+"Van Kahvaltısı":"Otlu peyniri dilimle|Murtuğa ve kavutu hazırla|Bal, kaymak ve yumurtayla sofraya diz|Çayla sun",
+"Otlu Peynir":"Peyniri dilimle|Kahvaltıda cevizle sun",
+"Murtuğa":"Tereyağında unu kavur|Yumurtayı çırpıp ekle|Karıştırarak pişir|Sıcak sun",
+"Kavut":"Buğday ununu kavur|Tereyağı ve şekerle karıştır|Sütle sun",
+"İnci Kefali":"Balığı temizleyip tuzla|Unlayıp tavada kızart|Limonla sun",
+"Arabaşı":"Hamuru pişirip tepsiye dök, soğut|Tavuklu acı çorbayı kaynat|Hamuru baklava dilimi kes|Hamuru çorbaya batırarak ye",
+"Yozgat Tandır Kebabı":"Kuzu etini tuzla ov|Tandırda ağır ağır pişir|Evde ağzı kapalı güveçte 160 derecede 3 saat pişir|Lavaşla sun",
+"Çiğdem Pilavı":"Pirinci kavurup pilav pişir|Çiğdem çiçeklerini ekle|Demlendirip sun",
+"Beyaz Baklava":"Yufkaları cevizle kat kat diz|Düşük ısıda beyaz kalacak şekilde pişir|Şerbetleyip sun",
+"Devrek Simidi":"Mayalı hamuru halka yap|Pekmezli suya batırıp susama bula|Kızgın fırında pişir",
+"Aksaray Tava":"Et ve sebzeleri tepsiye diz|Salçalı suyu ekle|Fırında pişir|Sıcak sun",
+"Saray Tatlısı":"Hamuru yoğurup şekil ver|Fırında kızart|Şerbetleyip fıstıkla sun",
+"Bayburt Tava":"Et ve sebzeleri tepsiye diz|Suyunu ekle|Fırında pişir|Sıcak sun",
+"Galacoş":"Mercimeği haşla|Hamur parçalarını ekleyip pişir|Sarımsaklı yoğurt ve tereyağıyla sun",
+"Tatlı Çorba":"Buğdayı haşla|Kuru meyveleri ekleyip pişir|Şeker katıp sun",
+"Bayburt Balı":"Balı kaseye al|Kaymakla sun",
+"Calla":"Et, patlıcan ve sebzeleri güvece diz|Suyunu ekleyip ağzını kapat|Fırında ağır ağır pişir|Güveçle sun",
+"Divle Obruk Peyniri":"Peyniri dilimle|Kahvaltıda cevizle sun",
+"Zengibar Helvası":"Unu tereyağında kavur|Şeker şerbeti ekleyip karıştır|Koyulaşınca sun",
+"Keskin Tava":"Et ve sebzeleri tepsiye diz|Salçalı suyu ekle|Fırında pişir|Sıcak sun",
+"Tuvalak":"Bulgurla küçük köfteler yuvarla|Salçalı suda haşla|Yoğurtla sun",
+"Kırıkkale Pidesi":"Hamuru açıp iç harcı koy|Fırında pişir|Tereyağıyla sun",
+"Batman Köftesi":"Bulgur ve kıymayla köfte yap|Haşla veya kızart|Yoğurtla sun",
+"Şam Böreği":"Hamuru açıp kıymalı harcı koy|Kapalı börek yapıp kızart|Sıcak sun",
+"Sason Balı":"Balı kaseye al|Kaymakla sun",
+"Kipe":"İşkembe yi temizleyip iç pilavla doldur|Dikerek kapat|Salçalı suda yumuşayana kadar pişir|Dilimleyip sun",
+"Serbidev":"Et ve sebzeleri birlikte pişir|Baharat ekle|Sıcak sun",
+"Şırnak Balı":"Balı kaseye al|Kaymakla sun",
+"Amasra Salatası":"Sebzeleri renk renk doğrayıp tabağa diz|Limon ve zeytinyağı gezdir|Balığın yanında sun",
+"Bartın Mantısı":"Hamuru açıp kıymayla kapat|Kaynar suda haşla|Sarımsaklı yoğurt ve tereyağıyla sun",
+"Pumpum Çorbası":"Mısır ununu suyla karıştırarak pişir|Tereyağı ekle|Sıcak sun",
+"İncir Dondurması":"İncirleri sütle çek|Şeker ekleyip dondur|Arada karıştırıp sun",
+"Tatlı Börek":"Yufkayı cevizle sarıp fırınla|Şerbet döküp sun",
+"Ardahan Kazı":"Kaz etini haşlayıp fırında kızart|Kaz yağıyla bulgur pilavı pişir|Eti pilavla sun",
+"Ardahan Balı":"Balı kaseye al|Kaymakla sun",
+"Kaşar Peyniri":"Kaşarı dilimle|Kahvaltıda veya eriterek sun",
+"Bozbaş":"Eti haşla|Nohut ve patates ekleyip pişir|Baharat katıp sun",
+"Taş Köfte":"Eti taşta döv|Bulgur ve baharatla yoğurup köfte yap|Haşlayıp tereyağıyla sun",
+"Iğdır Kayısısı":"Kayısıyı yıka|Soğutup sun",
+"Katlet":"Patates ve kıymayla köfte yoğur|Şekil verip kızart|Yoğurtla sun",
+"Omaç Aşı":"Hamur parçalarını kaynar suda haşla|Salçalı sosla karıştır|Yoğurtla sun",
+"Yalova Sütlüsü":"Süt, un ve şekeri karıştırarak pişir|Fırında üstünü kızart|Soğutup sun",
+"Termal Kaplıca Yemekleri":"Yöresel sebzeleri zeytinyağında pişir|Et yemeklerini güveçte ağır ağır pişir|Sıcak sun",
+"Karamürsel Sepeti":"Fındık dallarını ıslatıp ör|Sepet şekli verip kurut",
+"Çınarcık Balığı":"Balığı temizleyip tuzla|Izgara veya tavada pişir|Limonla sun",
+"Yalova Kivisi":"Kiviyi soyup dilimle|Soğuk sun",
+"Safranbolu Lokumu":"Şeker ve nişastayı safranla uzun süre pişir|Tepsiye döküp soğut|Küp kesip pudra şekerine bula",
+"Peruhi":"Hamuru açıp peynirli harçla kapat|Kaynar suda haşla|Yoğurt ve tereyağıyla sun",
+"Bükme":"Hamuru açıp ıspanaklı harcı koy|Katlayıp sacda pişir|Tereyağıyla sun",
+"Safran":"Safranı ılık suda beklet|Pilav ve tatlılarda suyuyla kullan",
+"Yayım":"Ev eriştesini kaynar suda haşla|Sarımsaklı yoğurt ve tereyağıyla sun",
+"Kilis Tava":"Kıymayı baharatla yoğurup tepsiye bas|Üstüne patlıcan, domates ve biber diz|Fırında pişir|Lavaşla sun",
+"Cennet Çamuru":"Kadayıfı tereyağında kavur|Fıstık ve şerbet ekleyip karıştır|Kaymakla sun",
+"Kilis Katmeri":"Hamuru ince aç|Kaymak ve fıstık serp|Katlayıp fırında kızart|Fıstıkla sun",
+"Şıhıl Mahşi":"Kabakları oyup kıymalı harçla doldur|Salçalı suda pişir|Yoğurtla sun",
+"Osmaniye Fıstığı":"Fıstığı kavur|Kabuklarını ayıkla|Sun",
+"Etli Kömbe":"Hamuru açıp etli harcı koy|Tepsiye yayıp fırınla|Dilimleyip sun",
+"Bayram Kömbesi":"Un, yağ ve baharatla hamur yoğur|Kalıpla şekil ver|Fırında kızarana kadar pişir",
+"Tirşik Çorbası":"Tirşik otunu doğrayıp yoğurtla mayalandır|Un ve bulgur ekleyip uzun süre pişir|Sıcak sun",
+"Fıstıklı Tatlılar":"Fıstığı çekip şeker şerbetiyle yoğur|Şekil verip sun",
+"Düzce Köftesi":"Kıymayı baharatla yoğur|Şekil verip ızgarada pişir|Pilavla sun",
+"Melengücceği Tatlısı":"Yufkaları cevizle sarıp fırınla|Şerbet döküp sun",
+"Akçakoca Balığı":"Balığı temizleyip tuzla|Izgara veya tavada pişir|Limonla sun",
+"Konuralp Pirinci Pilavı":"Pirinci ıslatıp süz|Tereyağında kavur|Suyunu ekleyip kısık ateşte pişir|Demlendirip sun"
+};
+const app=document.getElementById('app');
+function ac(sehir,yemek,plaka,i){
+const liste=(typeof LEZZETLER!=='undefined'&&LEZZETLER[plaka])?LEZZETLER[plaka]:((YEMEKLER[sehir]||[]).map(ad=>({ad})));
+const onceki=i>0?liste[i-1]:null,sonraki=i<liste.length-1?liste[i+1]:null;
+const d=DETAY[sehir+"|"+yemek]||["",sehir+" Yöresel Lezzetleri","4.5",
+yemek+", "+sehir+" mutfağının en sevilen yöresel lezzetlerinden biridir. Kuşaktan kuşağa aktarılan tarifiyle şehrin sofralarında özel bir yere sahiptir.",
+yemek+" is one of the most loved local flavours of "+sehir+" cuisine, passed down through generations.",
+"Yöresel malzemeler|Tereyağı|Baharat|Tuz","Local ingredients|Butter|Spices|Salt",
+"Malzemeleri hazırla|Geleneksel usulde pişir|Dinlendir|Sıcak servis et","Prepare ingredients|Cook in traditional style|Rest|Serve warm"];
+if(YAPILIS[yemek]){d[7]=YAPILIS[yemek];}
+const harita="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(d[1]+" "+sehir);
+app.innerHTML=`
+<div class="ust"><div class="kucuk">${sehir.toUpperCase()} • YÖRESEL LEZZETLER</div>
+<h1>${yemek}</h1><p>Malzemeleri, yapılışı ve nerede yenir?</p>
+<div class="don"><a href="lezzetler-yeni.html?plaka=${plaka}">← LİSTEYE DÖN</a>
+<a href="sehir-yeni.html?plaka=${plaka}">${sehir.toUpperCase()}'A DÖN</a>
+<a href="index.html">ANA SAYFA</a></div></div>
+<div class="foto"><img src="images/yemekler/${plaka}-${i+1}.jpg" onerror="this.outerHTML='${yemek}'"></div>
+<div class="iki">
+<div class="kart"><h2>Tarihçesi <span>TÜRKÇE</span></h2><p>${d[3]}</p></div>
+<div class="kart"><h2>History <span>ENGLISH</span></h2><p>${d[4]}</p></div>
+<div class="kart"><h2>Malzemeler <span>TÜRKÇE</span></h2><ul>${d[5].split('|').map(m=>`<li>${m}</li>`).join('')}</ul></div>
+<div class="kart"><h2>Ingredients <span>ENGLISH</span></h2><ul>${d[6].split('|').map(m=>`<li>${m}</li>`).join('')}</ul></div>
+<div class="kart"><h2>Yapılışı <span>TÜRKÇE</span></h2><ol>${d[7].split('|').map(m=>`<li>${m}</li>`).join('')}</ol></div>
+<div class="kart"><h2>Recipe <span>ENGLISH</span></h2><ol>${d[8].split('|').map(m=>`<li>${m}</li>`).join('')}</ol></div>
+</div>
+<div class="mekan"><div class="ust-yazi">BU YEMEĞİ NEREDE YİYEBİLİRSİNİZ?</div>
+<h2>${d[1]}</h2><div class="yildiz">★★★★★</div><p><b>${d[2]} / 5</b> • ${sehir}</p>
+<div class="yorum">
+<div><b>★★★★★</b><br>"${yemek} burada bir başka, kesinlikle tavsiye ederim."</div>
+<div><b>★★★★★</b><br>"${sehir}'a gelip buraya uğramadan dönmeyin, lezzet efsane."</div>
+<div><b>★★★★★</b><br>"İlgisi, temizliği ve tadı çok güzel, tekrar geleceğiz."</div></div>
+<a class="harita" href="${harita}" target="_blank">📍 Haritada Gör</a></div>
+<div class="alt-nav">
+${onceki?`<a href="yemek.html?plaka=${plaka}&i=${i-1}"><small>← ÖNCEKİ LEZZET</small>${onceki.ad}</a>`:`<a href="lezzetler-yeni.html?plaka=${plaka}"><small>←</small>Listeye Dön</a>`}
+${sonraki?`<a href="yemek.html?plaka=${plaka}&i=${i+1}"><small>SONRAKİ LEZZET →</small>${sonraki.ad}</a>`:`<a href="lezzetler-yeni.html?plaka=${plaka}"><small>→</small>Listeye Dön</a>`}
+</div>`;
+window.scrollTo(0,0);
+}
+const params=new URLSearchParams(location.search);
+const plaka=parseInt(params.get("plaka"))||4;
+const i=parseInt(params.get("i"))||0;
+const sehirAd=(typeof SEHIRLER!=='undefined'&&SEHIRLER[plaka])?SEHIRLER[plaka].ad:SEHIRLER_LISTE[plaka-1];
+const yemekAd=(typeof LEZZETLER!=='undefined'&&LEZZETLER[plaka]&&LEZZETLER[plaka][i])?LEZZETLER[plaka][i].ad:((YEMEKLER[sehirAd]||[])[i]||"Yöresel Lezzet");
+ac(sehirAd,yemekAd,plaka,i);
+</script>
+</body>
+</html>

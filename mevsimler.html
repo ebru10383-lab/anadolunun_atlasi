@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hangi Mevsimde Hangi Şehre Gidilir? | Anadolu'nun Atlası</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#fdfbf8;color:#222}
+header{background:linear-gradient(180deg,#4a0715,#630b20 45%,#7a0f28);color:white;text-align:center;padding:42px 20px 48px}
+.rozet{font-size:11px;letter-spacing:6px;color:#d4af37}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,6vw,58px);color:#fff4d4;margin:14px 0 8px}
+header p{font-weight:300;line-height:1.7}
+.geri{display:inline-block;margin-top:22px;background:white;color:#7a0f28;text-decoration:none;padding:12px 28px;border-radius:14px;border:2px solid #d4af37;font-weight:600}
+.container{max-width:1150px;margin:auto;padding:38px 20px 60px}
+.mevsimler{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.mevsim-kutu{background:white;border:1px solid #f3e8e8;border-radius:22px;padding:18px;text-align:center;cursor:pointer;box-shadow:0 8px 22px rgba(75,7,21,.07);transition:.35s}
+.mevsim-kutu:hover{transform:translateY(-6px) scale(1.03)}
+.mevsim-kutu.active{background:#630b20;color:white;border-color:#d4af37}
+.mevsim-kutu .ikon{font-size:52px;line-height:1.2}
+.mevsim-kutu h2{font-family:'Cormorant Garamond',serif;font-size:34px;color:#630b20}
+.mevsim-kutu.active h2{color:#e8c97a}
+.mevsim-kutu p{font-size:13px;opacity:.75;margin-top:4px}
+.detay{display:none;margin-top:34px;background:white;border:1px solid #f3d8dd;border-radius:26px;padding:34px;box-shadow:0 20px 45px rgba(75,7,21,.14)}
+.detay.acik{display:block;animation:acilis .5s ease}
+@keyframes acilis{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.detay h2{font-family:'Cormorant Garamond',serif;font-size:42px;color:#630b20;text-align:center}
+.detay .aciklama{text-align:center;color:#777;margin:8px auto 28px;max-width:700px;line-height:1.7}
+.sehir-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.sehir{position:relative;background:#fdfbf8;border:1px solid #f3e8e8;border-radius:18px;text-decoration:none;color:#222;transition:.35s}
+.sehir img{width:100%;height:140px;object-fit:cover;display:block;background:linear-gradient(135deg,#630b20,#d4af37);border-radius:18px 18px 0 0}
+.sehir .bilgi{padding:16px;text-align:center}
+.sehir h3{font-family:'Cormorant Garamond',serif;font-size:28px;color:#630b20}
+.sehir .bilgi p{font-size:13px;color:#777;line-height:1.6;margin-top:5px}
+.sehir-grid:hover .sehir{opacity:.2;filter:blur(2px) grayscale(.4)}
+.sehir-grid .sehir:hover{opacity:1;filter:none;transform:translateY(-6px) scale(1.05);box-shadow:0 18px 38px rgba(75,7,21,.25);z-index:20}
+.neden{position:absolute;left:50%;bottom:calc(100% + 14px);transform:translate(-50%,10px);width:390px;max-width:88vw;background:#4a0715;color:#fff4d4;border:2px solid #d4af37;border-radius:20px;padding:22px 24px;text-align:left;font-size:14.5px;line-height:1.75;box-shadow:0 24px 50px rgba(0,0,0,.4);opacity:0;visibility:hidden;pointer-events:none;transition:.35s;z-index:30}
+.neden b{display:block;font-family:'Cormorant Garamond',serif;font-size:27px;color:#e8c97a;margin-bottom:7px;text-align:center}
+.neden:after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:11px solid transparent;border-top-color:#d4af37}
+.sehir:hover .neden{opacity:1;visibility:visible;transform:translate(-50%,0)}
+footer{background:#2b060f;color:#cbb9bc;text-align:center;padding:24px}
+footer b{color:#e8c97a;font-family:'Cormorant Garamond',serif;font-size:20px}
+@media(max-width:800px){.mevsimler{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.mevsimler{grid-template-columns:1fr 1fr;gap:12px}.detay{padding:22px 16px}.neden{width:300px}}
+</style>
+</head>
+<body>
+<header>
+<div class="rozet">81 ŞEHİR • 4 MEVSİM • 1 VATAN</div>
+<h1>Hangi Mevsimde<br>Hangi Şehre Gidilir?</h1>
+<p>Bir mevsim seç, o mevsimde en güzel olan şehirleri gör.<br>Şehrin üstüne gel, neden o mevsimde gidilir öğren.</p>
+<a class="geri" href="index.html">Ana Sayfaya Dön</a>
+</header>
+<div class="container">
+<div class="mevsimler" id="mevsimler"></div>
+<div class="detay" id="detay"></div>
+</div>
+<footer><b>ANADOLU'NUN ATLASI</b></footer>
+<script>
+const MEVSIMLER={
+ilkbahar:{ad:"İlkbahar",ikon:"🌸",aciklama:"Doğa uyanırken çiçekler, yeşil vadiler ve ılık havalar için en güzel zaman.",sehirler:[
+[1,"Adana","İlkbaharda portakal çiçekleri açar, bütün şehir mis gibi kokar ve yazın bunaltıcı sıcağı henüz başlamamıştır. Taşköprü, Sabancı Merkez Camii, Seyhan Nehri kıyısı ve Merkez Park gezilir, kebap ve şalgam yerinde yenir."],
+[2,"Adıyaman","Nemrut Dağı'na çıkmak için en rahat dönemdir, ne yaz sıcağı ne kış soğuğu vardır. Dev heykellerde gün doğumu izlenir, Cendere Köprüsü, Karakuş Tümülüsü ve Perre Antik Kenti gezilir."],
+[5,"Amasya","Yeşilırmak kıyısındaki yalı evleri çiçeklerle süslenir, hava ılık olur. Kral Kaya Mezarları, Amasya Kalesi, Şehzadeler Müzesi ve Ferhat ile Şirin Müzesi gezilir."],
+[11,"Bilecik","Vadiler yeşillenir, tarihi köyler bahar havasında çok güzel görünür. Şeyh Edebali Türbesi, Ertuğrul Gazi Türbesi, Söğüt ve Osmaneli evleri gezilir."],
+[15,"Burdur","Salda Gölü'nün turkuaz suyu ve beyaz kumsalı bahar ışığında parlar, kalabalık da azdır. Salda, Burdur Müzesi, Sagalassos Antik Kenti ve İnsuyu Mağarası gezilir."],
+[19,"Çorum","Hitit başkenti Hattuşa'yı sıcaklar başlamadan rahatça gezmek için idealdir. Hattuşa, Yazılıkaya, Alacahöyük ve Çorum Müzesi gezilir, leblebi alınır."],
+[20,"Denizli","Pamukkale travertenleri ılık havada gezilir, Hierapolis'te yürümek yormaz. Pamukkale, Hierapolis, Kleopatra Havuzu ve Laodikya Antik Kenti gezilir."],
+[22,"Edirne","Meriç ve Tunca kıyıları yeşillenir, şehir baharda canlanır. Selimiye Camii, II. Bayezid Külliyesi, Karaağaç ve tarihi köprüler gezilir, ciğer yenir."],
+[26,"Eskişehir","Porsuk Çayı kıyısında bahar yürüyüşü ve gondol keyfi için en güzel zamandır. Odunpazarı evleri, Sazova Parkı, Kentpark ve Balmumu Müzesi gezilir."],
+[31,"Hatay","Yaz sıcağı bastırmadan tarih ve lezzet gezisi yapılır, narenciye çiçekleri kokar. Hatay Arkeoloji Müzesi, St. Pierre Kilisesi, Harbiye Şelaleleri ve Uzun Çarşı gezilir."],
+[32,"Isparta","Mayıs ve haziranda güller açar, gül bahçeleri mis gibi kokar. Gül bahçeleri, Eğirdir Gölü, Davraz etekleri ve Yazılı Kanyon gezilir."],
+[34,"İstanbul","Laleler açar, Boğaz havası ne sıcak ne soğuk olur. Emirgan Korusu'nda lale bahçeleri, Sultanahmet, Galata Kulesi, Boğaz turu ve Adalar gezilir."],
+[43,"Kütahya","Çini ve tarih gezisi için ılık, sakin bir dönemdir. Kütahya Kalesi, Çini Müzesi, Aizanoi Antik Kenti ve Frig Vadisi gezilir."],
+[44,"Malatya","Kayısı ağaçları bembeyaz çiçek açar, şehir gelin gibi olur. Aslantepe Höyüğü, Battalgazi, Levent Vadisi ve kayısı bahçeleri gezilir."],
+[45,"Manisa","Mesir Macunu Festivali baharda yapılır, Spil Dağı yeşillenir. Spil Dağı, Ağlayan Kaya, Manisa Müzesi ve Sardes Antik Kenti gezilir."],
+[46,"Kahramanmaraş","Yaylalar yeşillenir, yaz sıcağı başlamadan şehir rahat gezilir. Kahramanmaraş Kalesi, Kapalı Çarşı, Başkonuş Yaylası ve Dondurma Müzesi gezilir."],
+[49,"Muş","Muş Ovası'nda kırmızı laleler açar, her yer renk cümbüşüne döner. Lale tarlaları, Murat Köprüsü, Muş Kalesi ve Malazgirt gezilir."],
+[56,"Siirt","Botan Vadisi yeşillenir, hava ne sıcak ne soğuk olur. Botan Vadisi, Veysel Karani Türbesi, Siirt Kalesi ve Tillo gezilir, büryan yenir."],
+[60,"Tokat","Vadiler yeşillenir, Ballıca Mağarası ve tarihi sokaklar baharda güzeldir. Tokat Kalesi, Ballıca Mağarası, Sulusaray ve tarihi hanlar gezilir."],
+[63,"Şanlıurfa","Yazın kavurucu sıcağı başlamadan gezmek için en doğru zamandır. Balıklıgöl, Göbeklitepe, Harran evleri ve Halfeti gezilir, sıra gecesine katılınır."],
+[65,"Van","Akdamar Adası'nda badem ağaçları çiçek açar, göl masmavi görünür. Akdamar Kilisesi, Van Kalesi, Muradiye Şelalesi ve Van kahvaltısı meşhurdur."]]},
+yaz:{ad:"Yaz",ikon:"☀️",aciklama:"Deniz, sahil ve yayla serinliği arayanlar için yaz şehirleri.",sehirler:[
+[7,"Antalya","Deniz sezonu açılır, sahiller ve koylar en güzel halini alır. Konyaaltı ve Lara plajları, Kaleiçi, Düden ve Kurşunlu şelaleleri, Aspendos ve Side gezilir."],
+[8,"Artvin","Yaylalar serin olur, dağlar yemyeşil görünür. Macahel, Karagöl, Mençuna Şelalesi ve Hatila Vadisi gezilir, yayla evlerinde kalınır."],
+[9,"Aydın","Ege denizi ısınır, sahil kasabaları canlanır. Kuşadası, Didim Altınkum, Efes'e yakın Selçuk yolu ve Dilek Yarımadası Milli Parkı gezilir."],
+[10,"Balıkesir","Hem Ege hem Marmara sahilleri yazın çok güzeldir. Ayvalık, Cunda Adası, Sarımsaklı plajı, Kazdağları ve Şeytan Sofrası gezilir."],
+[17,"Çanakkale","Adalarda deniz keyfi ve sakin koylar için yaz idealdir. Bozcaada, Gökçeada, Assos, Truva Antik Kenti ve Şehitlikler gezilir."],
+[28,"Giresun","Yayla şenlikleri yapılır, yüksekler serin olur. Kümbet ve Bektaş yaylaları, Giresun Adası, Mavi Göl ve Kuzalan Şelalesi gezilir."],
+[29,"Gümüşhane","Yaylalar yaz sıcağından kaçış yeridir, hava serin olur. Karaca Mağarası, Santa Harabeleri, Limni Gölü ve Zigana Yaylası gezilir."],
+[33,"Mersin","Uzun sahillerde deniz, yaylalarda serinlik bir arada yaşanır. Kızkalesi, Cennet Cehennem Mağaraları, Tarsus ve Anamur gezilir, tantuni yenir."],
+[35,"İzmir","Çeşme ve Alaçatı'da deniz, rüzgar ve sokak keyfi yazın yaşanır. Alaçatı, Çeşme plajları, Foça, Efes ve Kemeraltı gezilir, boyoz yenir."],
+[48,"Muğla","Türkiye'nin en güzel koyları yazın parlar, tekne turları yapılır. Bodrum, Marmaris, Fethiye Ölüdeniz, Datça ve Dalyan gezilir."],
+[52,"Ordu","Boztepe'den Karadeniz manzarası izlenir, yaylalar serin olur. Boztepe teleferiği, Çambaşı Yaylası, Yason Burnu ve Perşembe gezilir."],
+[53,"Rize","Yaylalar ve vadiler yazın serin ve yemyeşil olur. Ayder Yaylası, Fırtına Vadisi, Zil Kale, Palovit Şelalesi ve çay bahçeleri gezilir."],
+[55,"Samsun","Karadeniz sahili ve Atakum yazın canlanır. Atakum sahili, Bandırma Vapuru, Amazon Köyü ve Kızılırmak Deltası gezilir."],
+[57,"Sinop","Sakin koylarda deniz keyfi ve tarihi yarımada gezisi yapılır. Hamsilos Fiyordu, Sinop Kalesi, Tarihi Cezaevi ve Erfelek Şelaleleri gezilir."],
+[59,"Tekirdağ","Şarköy sahillerinde deniz, bağlarda üzüm keyfi yaşanır. Şarköy, Mürefte bağları, Uçmakdere ve Rakoczi Müzesi gezilir."],
+[61,"Trabzon","Uzungöl ve yaylalar yazın serin olur, Sümela rahat gezilir. Uzungöl, Sümela Manastırı, Ayasofya, Atatürk Köşkü ve Hıdırnebi Yaylası gezilir."],
+[67,"Zonguldak","Karadeniz kıyıları ve mağaralar yazın güzeldir. Gökgöl Mağarası, Filyos sahili, Kapuz Plajı ve Maden Müzesi gezilir."],
+[74,"Bartın","Amasra'da deniz, tarih ve taze balık bir aradadır. Amasra Kalesi, Çekiciler Çarşısı, İnkumu Plajı ve Güzelcehisar lav sütunları gezilir."],
+[80,"Osmaniye","Yaylalar serin kaçış yeridir, tarih de gezilir. Karatepe Aslantaş, Zorkun Yaylası, Kastabala Antik Kenti ve Haruniye Kaplıcası gezilir."],
+[81,"Düzce","Akçakoca'da deniz, içeride şelaleler ve göller gezilir. Akçakoca sahili, Samandere ve Güzeldere şelaleleri, Efteni Gölü gezilir."]]},
+sonbahar:{ad:"Sonbahar",ikon:"🍂",aciklama:"Sarı yapraklar, sakin şehirler ve fotoğraf çekmek için en güzel mevsim.",sehirler:[
+[6,"Ankara","Hava serinler, müzeler ve Anıtkabir sakin sakin gezilir. Anıtkabir, Anadolu Medeniyetleri Müzesi, Ankara Kalesi, Hamamönü ve Eymir Gölü gezilir."],
+[16,"Bursa","Tarihi çarşılar ve Cumalıkızık sonbahar renkleriyle sakin olur. Ulu Cami, Koza Han, Cumalıkızık, Tophane ve Gölyazı gezilir, İskender yenir."],
+[18,"Çankırı","Ilgaz etekleri renklenir, tuz mağarası serin havada gezilir. Tuz Mağarası, Ilgaz Dağı, Çankırı Kalesi ve Taş Mescit gezilir."],
+[21,"Diyarbakır","Yaz sıcağı biter, Hevsel Bahçeleri sarı renklere bürünür. Diyarbakır Surları, Ulu Cami, Hasan Paşa Hanı, On Gözlü Köprü ve Eğil gezilir."],
+[23,"Elazığ","Harput ve Hazar Gölü sonbahar ışığında çok güzel görünür. Harput Kalesi, Hazar Gölü, Keban Barajı ve Buzluk Mağarası gezilir."],
+[27,"Gaziantep","Hava ne sıcak ne soğuk olur, lezzet gezisi için en iyi zamandır. Zeugma Müzesi, Gaziantep Kalesi, Bakırcılar Çarşısı ve Rumkale gezilir, baklava yenir."],
+[39,"Kırklareli","Longoz ormanları sarı ve turuncuya döner, fotoğraf için harikadır. İğneada Longoz Ormanları, Dupnisa Mağarası, Kıyıköy ve Vize gezilir."],
+[40,"Kırşehir","Sakin şehir havası ve termal keyfi sonbaharda güzeldir. Cacabey Medresesi, Ahi Evran Türbesi, Kaman Kalehöyük ve termaller gezilir."],
+[42,"Konya","Serin havada Mevlana ve tarihi yerler rahat gezilir. Mevlana Müzesi, Sille köyü, Alaaddin Tepesi, Karatay Medresesi ve Çatalhöyük gezilir."],
+[47,"Mardin","Taş evlerde gün batımı altın rengine döner, sıcaklar biter. Eski Mardin sokakları, Deyrulzafaran Manastırı, Dara Antik Kenti ve Midyat gezilir."],
+[50,"Nevşehir","Kapadokya'da balonlar uçar, vadiler serin havada yürünür. Göreme Açık Hava Müzesi, Uçhisar Kalesi, Derinkuyu Yeraltı Şehri ve Ihlara gezilir."],
+[54,"Sakarya","Sapanca Gölü kıyısı sarı yapraklarla kaplanır, sakin olur. Sapanca, Maşukiye, Acarlar Longozu ve Taraklı evleri gezilir."],
+[66,"Yozgat","Çamlık Milli Parkı sonbaharda renk cümbüşüne döner. Çamlık, Yozgat Saat Kulesi, Sarıkaya Roma Hamamı ve Kazankaya Kanyonu gezilir."],
+[68,"Aksaray","Ihlara Vadisi'nde yürüyüş için hava tam ideal olur. Ihlara Vadisi, Selime Katedrali, Aksaray Müzesi ve Hasan Dağı etekleri gezilir."],
+[70,"Karaman","Tarihi yerler serin havada rahat gezilir, elma hasadı yapılır. Karaman Kalesi, Taşkale tahıl ambarları, Manazan Mağaraları ve Ermenek gezilir."],
+[71,"Kırıkkale","Kızılırmak kıyısı sakin ve sarı yapraklarla güzel olur. Çeşnigir Köprüsü, Silah Müzesi, Hasandede Türbesi ve Kızılırmak kıyısı gezilir."],
+[72,"Batman","Hasankeyf yaz sıcağı bitince rahatça gezilir. Hasankeyf Kalesi ve mağaraları, Malabadi Köprüsü ve Batman Müzesi gezilir."],
+[73,"Şırnak","Dağlar serinler, tarihi yerler rahat gezilir. Cudi Dağı etekleri, Kırmızı Medrese, Kasrik Boğazı ve Finik Ören Yeri gezilir."],
+[78,"Karabük","Safran çiçekleri sonbaharda açar, Safranbolu sakin olur. Safranbolu evleri, Kristal Teras, İncekaya Su Kemeri ve Yörük Köyü gezilir."],
+[79,"Kilis","Tarihi sokaklar serin havada keşfedilir, zeytin hasadı yapılır. Kilis evleri, Oylum Höyük, Ravanda Kalesi ve tarihi camiler gezilir."]]},
+kis:{ad:"Kış",ikon:"❄️",aciklama:"Kar, kayak ve sıcak şehir kaçamakları için kış şehirleri.",sehirler:[
+[3,"Afyonkarahisar","Soğuk havada termal sıcak su keyfi kışın çok güzeldir. Termal oteller, Afyon Kalesi, Frig Vadisi ve sucuk, kaymak, lokum meşhurdur."],
+[4,"Ağrı","Karlar altındaki İshak Paşa Sarayı masal gibi görünür. İshak Paşa Sarayı, Ağrı Dağı manzarası, Nuh'un Gemisi izi ve Doğubayazıt gezilir."],
+[12,"Bingöl","Kar yağar, kayak sezonu açılır. Hesarek Kayak Merkezi, Yüzen Ada, Bingöl Dağları ve kaplıcalar gezilir."],
+[13,"Bitlis","Kar manzaraları ve krater gölü kışın büyüleyici olur. Nemrut Krater Gölü, Bitlis Kalesi, Ahlat Selçuklu Mezarlığı ve Tatvan gezilir."],
+[14,"Bolu","Kartalkaya'da kayak, Abant'ta kar manzarası yaşanır. Kartalkaya, Abant Gölü, Yedigöller ve Gölcük gezilir."],
+[24,"Erzincan","Ergan Dağı'nda kayak sezonu açılır, kar kalitesi iyidir. Ergan Kayak Merkezi, Girlevik Şelalesi buz tutunca ve Kemaliye gezilir."],
+[25,"Erzurum","Palandöken Türkiye'nin en iyi kayak merkezlerindendir, kar uzun sürer. Palandöken, Çifte Minareli Medrese, Erzurum Kalesi ve cağ kebabı meşhurdur."],
+[30,"Hakkari","Karlı dağlar ve kayak merkezi kışın güzeldir. Mergabütan Kayak Merkezi, Zap Vadisi ve Hakkari dağ manzaraları gezilir."],
+[36,"Kars","Çıldır Gölü donar, buz üstünde yürünür ve balık tutulur. Çıldır Gölü, Ani Harabeleri kar altında, Kars Kalesi ve kaz eti meşhurdur."],
+[37,"Kastamonu","Ilgaz Dağı'nda kar ve kayak keyfi yaşanır. Ilgaz Kayak Merkezi, Kastamonu Kalesi, Horma Kanyonu ve tarihi konaklar gezilir."],
+[38,"Kayseri","Erciyes Dağı'nda kayak yapılır, şehir de gezilir. Erciyes Kayak Merkezi, Kayseri Kalesi, Kapalı Çarşı ve mantı, pastırma meşhurdur."],
+[41,"Kocaeli","Kartepe karla kaplanır, Sapanca manzarası izlenir. Kartepe kayak, Ormanya, Seka Park ve Maşukiye gezilir."],
+[51,"Niğde","Aladağlar bembeyaz olur, dağ manzarası büyüleyicidir. Aladağlar, Niğde Kalesi, Gümüşler Manastırı ve Tyana Antik Kenti gezilir."],
+[58,"Sivas","Yıldız Dağı'nda kayak yapılır, tarihi meydan karla güzelleşir. Yıldız Dağı Kayak Merkezi, Çifte Minareli Medrese, Gök Medrese ve Divriği gezilir."],
+[62,"Tunceli","Ovacık karla kaplanır, Munzur Dağları bembeyaz görünür. Ovacık, Munzur Vadisi, Munzur Gözeleri ve Pertek Kalesi gezilir."],
+[64,"Uşak","Murat Dağı'nda kar, kaplıcalarda sıcak su keyfi olur. Murat Dağı, Ulubey Kanyonu, Blaundus Antik Kenti ve Uşak Müzesi gezilir."],
+[69,"Bayburt","Kop Dağı ve kar altındaki kale çok güzel görünür. Bayburt Kalesi, Kop Dağı Kayak Merkezi, Baksı Müzesi ve yeraltı şehirleri gezilir."],
+[75,"Ardahan","Çıldır Gölü'nün Ardahan kıyısı donar, buz keyfi yapılır. Çıldır Gölü, Ardahan Kalesi, Şeytan Kalesi ve kar manzaraları gezilir."],
+[76,"Iğdır","Karlı Ağrı Dağı kışın en net ve en heybetli görünür. Ağrı Dağı manzarası, Tuz Mağaraları, Iğdır Ovası ve Aras Nehri gezilir."],
+[77,"Yalova","Termal kaplıcalar soğuk havada sıcak kaçış yeridir. Yalova Termal, Yürüyen Köşk, Sudüşen Şelalesi ve Çınarcık gezilir."]]}
+};
+function fotoHata(img,p){
+const liste=['images/'+p+'.jpg','images/'+String(p).padStart(2,'0')+'.png','images/'+p+'.png','images/'+String(p).padStart(2,'0')+'.jpeg','images/'+p+'.jpeg'];
+let i=+(img.dataset.i||0);
+if(i<liste.length){img.dataset.i=i+1;img.src=liste[i];}
+else{img.onerror=null;img.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';}
+}
+const kutular=document.getElementById('mevsimler');
+kutular.innerHTML=Object.keys(MEVSIMLER).map(k=>`
+<div class="mevsim-kutu" onclick="mevsimSec('${k}',this)">
+<div class="ikon">${MEVSIMLER[k].ikon}</div>
+<h2>${MEVSIMLER[k].ad}</h2>
+<p>${MEVSIMLER[k].sehirler.length} şehir • görmek için tıkla</p>
+</div>`).join('');
+function mevsimSec(k,el){
+document.querySelectorAll('.mevsim-kutu').forEach(x=>x.classList.remove('active'));
+el.classList.add('active');
+const m=MEVSIMLER[k];
+const detay=document.getElementById('detay');
+detay.innerHTML=`<h2>${m.ikon} ${m.ad} Şehirleri</h2><p class="aciklama">${m.aciklama}<br>Bir şehrin üstüne gel, nedenini gör.</p>
+<div class="sehir-grid">${m.sehirler.map(s=>`
+<a class="sehir" href="sehir-yeni.html?plaka=${s[0]}">
+<span class="neden"><b>${s[1]}'da ${m.ad}</b>${s[2]}</span>
+<img src="images/${String(s[0]).padStart(2,'0')}.jpg" alt="${s[1]}" onerror="fotoHata(this,${s[0]})">
+<div class="bilgi"><h3>${s[1]}</h3><p>Üstüne gel, nedenini gör</p></div></a>`).join('')}</div>`;
+detay.classList.remove('acik');void detay.offsetWidth;detay.classList.add('acik');
+detay.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>

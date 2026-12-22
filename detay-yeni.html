@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detay - Anadolu'nun Atlası</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#ffffff;color:#453630}
+header{background:#ffffff;color:#630b20;text-align:center;padding:44px 20px 10px}
+header .kucuk{font-size:11px;letter-spacing:5px;color:#a27a35}
+header h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:92px;line-height:1.2;margin-top:12px;color:#7a0f28}
+.don{margin:26px auto 0;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;max-width:440px}
+.don a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:200px;padding:15px 22px;background:#ffffff;color:#630b20;text-decoration:none;border:1px solid #d4af67;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:1.2px;box-shadow:0 5px 18px #0001;transition:.3s}
+.don a:hover{transform:translateY(-4px);background:#7a0f28;color:#ffffff}
+.container{max-width:1300px;margin:auto;padding:32px 24px 60px}
+.fotograf-kutu{max-width:1200px;margin:0 auto 38px;padding:25px;text-align:center;background:#fffdf7;border:1px solid #e8d5a7;border-radius:30px;box-shadow:0 12px 30px #4d271714}
+.fotograf-kutu h2{font-family:'Cormorant Garamond',serif;font-size:36px;color:#630b20;margin-bottom:8px}
+.fotograf-kutu p{font-size:13px;line-height:1.8;color:#79675d;margin-bottom:20px}
+.fotograf-galeri{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.fotograf-galeri.tek{grid-template-columns:minmax(0,900px);justify-content:center}
+.fotograf-galeri img,.fotograf-galeri video{display:block;width:100%;height:420px;object-fit:cover;border:1px solid #d4af67;border-radius:18px;background:#f0e5d5;cursor:zoom-in}
+.fotograf-galeri.tek img,.fotograf-galeri.tek video{height:520px}
+.fotograf-galeri img.buyuk{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;object-fit:contain;border:none;border-radius:0;background:rgba(0,0,0,.92);z-index:9999;padding:24px}
+.tarihce-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.kutu{padding:38px 30px 34px;background:linear-gradient(145deg,#fffefa,#f8f0e4);border:1px solid #dfc99d;border-radius:48px 42px 48px 38px;box-shadow:0 10px 28px #4d271710}
+.kutu h2{font-family:'Cormorant Garamond',serif;font-size:31px;color:#630b20;margin-bottom:18px}
+.kutu h2 span{display:block;font-size:19px;font-style:italic;color:#a27a35}
+.kutu p{line-height:2;color:#594b45;font-weight:300;font-size:14px;white-space:pre-line}
+.harita-kutu{text-align:center;margin:26px 0}
+.harita-kutu a{display:inline-block;background:#630b20;color:#e8c97a;text-decoration:none;padding:14px 38px;border-radius:14px;font-weight:600;border:1px solid #e8c97a}
+.nav-alt{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nav-alt a{flex:1;min-width:200px;background:white;border:1px solid #e8d5d8;border-radius:16px;padding:18px;text-decoration:none;color:#630b20;text-align:center}
+.nav-alt a:hover{background:#630b20;color:white}
+.nav-alt small{display:block;font-size:11px;letter-spacing:2px;opacity:.7;margin-bottom:6px}
+.nav-alt b{font-family:'Great Vibes',cursive;font-size:30px;font-weight:400;color:#2e7a4a}
+footer{background:#ffffff;color:#79675d;text-align:center;padding:20px;border-top:1px solid #e8d5a7}
+footer b{color:#630b20;font-family:'Cormorant Garamond',serif;font-size:20px}
+@media(max-width:760px){.tarihce-grid{grid-template-columns:1fr}header h1{font-size:64px}.fotograf-galeri img,.fotograf-galeri video,.fotograf-galeri.tek img,.fotograf-galeri.tek video{height:300px}}
+@media(max-width:420px){header h1{font-size:54px}.fotograf-galeri{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="kucuk" id="kategori">GEZİLECEK YERLER</div>
+<h1 id="baslik">Yükleniyor...</h1>
+<div class="don">
+<a id="geriDon" href="#">LİSTEYE DÖN</a>
+<a id="sehireDon" href="#">ŞEHRE DÖN</a>
+<a href="index.html">🏠 ANA SAYFA</a>
+</div>
+</header>
+<div class="container">
+<section class="fotograf-kutu">
+<h2 id="fotografBaslik">Fotoğraf Galerisi</h2>
+<p id="galeriYazi"></p>
+<div class="fotograf-galeri" id="galeri"></div>
+</section>
+<div class="tarihce-grid">
+<section class="kutu"><h2>Tarihçe <span>• Türkçe</span></h2><p id="tr"></p></section>
+<section class="kutu"><h2>History <span>• English</span></h2><p id="en"></p></section>
+</div>
+<div class="harita-kutu"><a id="haritaBtn" href="#" target="_blank">📍 Haritada Gör</a></div>
+<div class="nav-alt">
+<a id="onceki" href="#"><small>ÖNCEKİ YER</small><b id="oncekiIsim">-</b></a>
+<a id="sonraki" href="#"><small>SONRAKİ YER</small><b id="sonrakiIsim">-</b></a>
+</div>
+</div>
+<footer><b>ANADOLU'NUN ATLASI</b></footer>
+<script src="gezilecek.js"></script>
+<script>
+const SEHIR={1:"Adana",2:"Adıyaman",3:"Afyonkarahisar",4:"Ağrı",5:"Amasya",6:"Ankara",7:"Antalya",8:"Artvin",9:"Aydın",10:"Balıkesir",11:"Bilecik",12:"Bingöl",13:"Bitlis",14:"Bolu",15:"Burdur",16:"Bursa",17:"Çanakkale",18:"Çankırı",19:"Çorum",20:"Denizli",21:"Diyarbakır",22:"Edirne",23:"Elazığ",24:"Erzincan",25:"Erzurum",26:"Eskişehir",27:"Gaziantep",28:"Giresun",29:"Gümüşhane",30:"Hakkari",31:"Hatay",32:"Isparta",33:"Mersin",34:"İstanbul",35:"İzmir",36:"Kars",37:"Kastamonu",38:"Kayseri",39:"Kırklareli",40:"Kırşehir",41:"Kocaeli",42:"Konya",43:"Kütahya",44:"Malatya",45:"Manisa",46:"Kahramanmaraş",47:"Mardin",48:"Muğla",49:"Muş",50:"Nevşehir",51:"Niğde",52:"Ordu",53:"Rize",54:"Sakarya",55:"Samsun",56:"Siirt",57:"Sinop",58:"Sivas",59:"Tekirdağ",60:"Tokat",61:"Trabzon",62:"Tunceli",63:"Şanlıurfa",64:"Uşak",65:"Van",66:"Yozgat",67:"Zonguldak",68:"Aksaray",69:"Bayburt",70:"Karaman",71:"Kırıkkale",72:"Batman",73:"Şırnak",74:"Bartın",75:"Ardahan",76:"Iğdır",77:"Yalova",78:"Karabük",79:"Kilis",80:"Osmaniye",81:"Düzce"};
+const FOTOGRAFLAR={
+"4-1":["images/agri-ishakpasa-1.1.jpg","images/agri-ishakpasa-1.2.jpg","images/agri-ishakpasa-1.3.jpg","images/agri-ishakpasa-1.4.jpg"],
+"4-2":["images/agri-agridagi-2.1.jpg","images/agri-agridagi-2.2.jpg","images/agri-agridagi-2.3.jpg","images/agri-agridagi-2.4.jpg"],
+"4-3":["images/agri-meteorcukuru-3.1.jpg","images/agri-meteorcukuru-3.2.jpg","images/agri-meteorcukuru-3.3.jpg","images/agri-meteorcukuru-3.4.jpg"],
+"4-4":["images/agri-diyadinkaplicalari-4.1.jpg","images/agri-diyadinkaplicalari-4.2.jpg","images/agri-diyadinkaplicalari-4.3.jpg","images/agri-diyadinkaplicalari-4.4.jpg"],
+"4-5":["images/agri-balikgolu-5.1.jpg","images/agri-balikgolu-5.2.jpg","images/agri-balikgolu-5.3.jpg","images/agri-balikgolu-5.4.jpg"],
+"5-1":["images/amasya-kale-1.1.jpg","images/amasya-kale-1.2.jpg","images/amasya-kale-1.3.jpg","images/amasya-kale-1.4.jpg"],
+"5-2":["images/amasya-kralkaya-2.1.jpg","images/amasya-kralkaya-2.2.jpg","images/amasya-kralkaya-2.3.jpg","images/amasya-kralkaya-2.4.jpg"],
+"5-3":["images/amasya-yaliboyu-3.1.jpg","images/amasya-yaliboyu-3.2.jpg","images/amasya-yaliboyu-3.3.jpg","images/amasya-yaliboyu-3.4.jpg"],
+"5-4":["images/amasya-beyazit-4.1.jpg","images/amasya-beyazit-4.2.jpg","images/amasya-beyazit-4.3.jpg","images/amasya-beyazit-4.4.jpg"],
+"5-5":["images/amasya-borabay-5.1.jpg","images/amasya-borabay-5.2.jpg","images/amasya-borabay-5.3.jpg","images/amasya-borabay-5.4.jpg"],
+"17-1":["images/17-truvaantikkenti-1.1.jpg","images/17-truvaantikkenti-1.2.jpg","images/17-truvaantikkenti-1.3.jpg","images/17-truvaantikkenti-1.4.jpg"],
+"17-2":["images/17-şehitlerabidesi-2.1.jpg","images/17-şehitlerabidesi-2.2.jpg","images/17-şehitlerabidesi-2.3.jpg","images/17-şehitlerabidesi-2.4.jpg"],
+"17-3":["images/17-asosantik-3.1.jpg","images/17-asosantik-3.2.jpg","images/17-asosantik-3.3.jpg","images/17-asosantik-3.4.jpg"],
+"17-4":["images/17-bozcaada-4.1.jpg","images/17-bozcaada-4.2.jpg","images/17-bozcaada-4.3.jpg","images/17-bozcaada-4.4.jpg"],
+"17-5":["images/17-aynalıçarşı-5.1.jpg","images/17-aynalıçarşı-5.2.jpg","images/17-aynalıçarşı-5.3.jpg","images/17-aynalıçarşı-5.4.jpg"],
+"18-1":["images/18-çankırıkalesi-1.1.jpg","images/18-çankırıkalesi-1.2.jpg","images/18-çankırıkalesi-1.3.jpg","images/18-çankırıkalesi-1.4.jpg"],
+"18-2":["images/18-tuzmagrası-2.1.jpg","images/18-tuzmagrası-2.2.jpg","images/18-tuzmagrası-2.3.jpg","images/18-tuzmagrası-2.4.jpg"],
+"18-3":["images/18-taşmescit-3.1.jpg","images/18-taşmescit-3.2.jpg","images/18-taşmescit-3.3.jpg","images/18-taşmescit-3.4.jpg"],
+"18-4":["images/18-ılgazdağı-4.1.jpg","images/18-ılgazdağı-4.2.jpg","images/18-ılgazdağı-4.3.jpg","images/18-ılgazdağı-4.4.jpg"],
+"18-5":["images/18-çivitçioğlu-5.1.jpg","images/18-çivitçioğlu-5.2.jpg","images/18-çivitçioğlu-5.3.jpg","images/18-çivitçioğlu-5.4.jpg"],
+"19-1":["images/19-hatuşaa-1.1.jpg","images/19-hatuşaa-1.2.jpg","images/19-hatuşaa-1.3.jpg","images/19-hatuşaa-1.4.jpg"],
+"19-2":["images/19-alacahöyük-2.1.jpg","images/19-alacahöyük-2.2.jpg","images/19-alacahöyük-2.3.jpg","images/19-alacahöyük-2.4.jpg"],
+"19-3":["images/19-saatkulesi-3.1.jpg","images/19-saatkulesi-3.2.jpg","images/19-saatkulesi-3.3.jpg","images/19-saatkulesi-3.4.jpg"],
+"19-4":["images/19-incesukanyonu-4.1.jpg","images/19-incesukanyonu-4.2.jpg","images/19-incesukanyonu-4.3.jpg","images/19-incesukanyonu-4.4.jpg"],
+"19-5":["images/19-yazilikaya-5.1.jpg","images/19-yazilikaya-5.2.jpg","images/19-yazilikaya-5.3.jpg","images/19-yazilikaya-5.4.jpg"],
+"20-1":["images/20-pamukkale-1.1.jpg","images/20-pamukkale-1.2.jpg","images/20-pamukkale-1.3.jpg","images/20-pamukkale-1.4.jpg"],
+"20-2":["images/20-hierpolis-2.1.jpg","images/20-hierpolis-2.2.jpg","images/20-hierpolis-2.3.jpg","images/20-hierpolis-2.4.jpg"],
+"20-3":["images/20-kleopatra-3.1.jpg","images/20-kleopatra-3.2.jpg","images/20-kleopatra-3.3.jpg","images/20-kleopatra-3.4.jpg"],
+"20-4":["images/20-laodikeia.4.1.jpg","images/20-laodikeia.4.2.jpg","images/20-laodikeia.4.3.jpg","images/20-laodikeia.4.4.jpg"],
+"20-5":["images/20-kaklık-5.1.jpg","images/20-kaklık-5.2.jpg","images/20-kaklık-5.3.jpg","images/20-kaklık-5.4.jpg"],
+"21-1":["images/21-surlar-1.jpg"],"21-2":["images/21-hevsel-2.jpg"],"21-3":["images/21-ulucami-3.jpg"],"21-4":["images/21-ongözlü-4.jpg"],"21-5":["images/21-hasanpaşa-5.jpg"],
+"22-1":["images/22-selimiye-1.jpg"],"22-2":["images/22-meriç-2.jpg"],"22-3":["images/22-kırkpınar-3.jpg"],"22-4":["images/22-ikinibeyazit-4.jpg"],"22-5":["images/22-enezkalesi-5.jpg"],
+"23-1":["images/23-harput-1.jpg"],"23-2":["images/23-hazar-2.jpg"],"23-3":["images/23-keban.mp4"],"23-4":["images/23-ulucami-4.jpg"],"23-5":["images/23-buzluk.mp4"],
+"24-1":["images/24-girlevik-1.jpg"],"24-2":["images/24-kemaliye-2.jpg"],"24-3":["images/24-karanlik-3.mp4"],"24-4":["images/24-mama-4.jpg"],"24-5":["images/24-ergan-5.jpg"],
+"25-1":["images/25-ciftminare-1.jpg"],"25-2":["images/25-palandoken-2.jpg"],"25-3":["images/25-kale-3.jpg"],"25-4":["images/25-tortul-4.mp4"],"25-5":["images/25-uckumbetler-5.jpg"],
+"26-1":["images/26-odunpazarievleri-1.mp4"],"26-2":["images/26-porsukcayi-2.mp4"],"26-3":["images/26-sazovaparki-3.mp4"],"26-4":["images/26-yilmaz-4.mp4"],"26-5":["images/26-kursunlu-5.mp4"],
+"27-1":["images/27-gaziantep-1.mp4"],"27-2":["images/27-zeugma-2.mp4"],"27-3":["images/27-bakırcılar-3.mp4"],"27-4":["images/27-rumkale-4.mp4"],"27-5":["images/27-halfeti-5.mp4"],
+"28-1":["images/28-giresunkalesi-1.mp4"],"28-2":["images/28-giresunadasi-2.mp4"],"28-3":["images/28-kumbetyaylasi-3.mp4"],"28-4":["images/28-mavigol-4.mp4"],"28-5":["images/28-zeytinlik-5.mp4"],
+"29-1":["images/29-karaca-1.mp4"],"29-2":["images/29-santaharabeleri-2.mp4"],"29-3":["images/29-ziganadagi-3.mp4"],"29-4":["images/29-tomaraselalesi-4.mp4"],"29-5":["images/29-suleymaniye-5.mp4"],
+"30-1":["images/30-mirkalesi-1.mp4"],"30-2":["images/30-cilodaglari-2.mp4"],"30-3":["images/30-zipvadisi-3.mp4"],"30-4":["images/30-meydanmedresesi-4.mp4"],"30-5":["images/30-bercelanyaylasi-5.mp4"],
+"31-1":["images/31-hatayarkeoloji-1.mp4"],"31-2":["images/31-neccarcami-2.mp4"],"31-3":["images/31-pierre-3.mp4"],"31-4":["images/31-harbiyeselaleleri-4.mp4"],"31-5":["images/31-titustuneli-5.mp4"],
+"32-1":["images/32-egirdirgolu-1.mp4"],"32-2":["images/32-kovadagolu-2.mp4"],"32-3":["images/32-antikkenti-3.mp4"],"32-4":["images/32-davraz-4.mp4"],"32-5":["images/32-gulbahceleri-5.mp4"],
+"33-1":["images/33-kizkalesi-1.mp4"],"33-2":["images/33-cehhenemobrugu-2.mp4"],"33-3":["images/33-tarsusselalesi-3.mp4"],"33-4":["images/33-paulkuyusu-4.mp4"],"33-5":["images/33-anamurkalesi-5.mp4"],
+"34-1":["images/34-ayasofya-1.mp4"],"34-2":["images/34-topkapisarayi-2.mp4"],"34-3":["images/34-sultanahmet-3.mp4"],"34-4":["images/34-galatakulesi-4.mp4"],"34-5":["images/34-kapalicarsi-5.mp4"],
+"35-1":["images/35-saatkulesi-1.mp4"],"35-2":["images/35-sirince-2.mp4"],"35-3":["images/35-kordon-3.mp4"],"35-4":["images/35-alacati-4.mp4"],"35-5":["images/35-kadifekale-5.mp4"],
+"36-1":["images/36-aniharabeleri-1.mp4"],"36-2":["images/36-karskalesi-2.mp4"],"36-3":["images/36-çıldırgolu-3.mp4"],"36-4":["images/36-sarikamis-4.mp4"],"36-5":["images/36-taskopru-5.mp4"],
+"37-1":["images/37-kastamonukalesi-1.mp4"],"37-2":["images/37-nasrullahcami-2.mp4"],"37-3":["images/37-hormakanyonu-3.mp4"],"37-4":["images/37-ılıcaselalesi-4.mp4"],"37-5":["images/37-istikialyolu-5.mp4"],
+"38-1":["images/38-erciyesdagi-1.mp4"],"38-2":["images/38-kapuzbasi-2.mp4"],"38-3":["images/38-kayserikalesi-3.mp4"],"38-4":["images/38-soganlivadisi-4.mp4"],"38-5":["images/38-hunathatun-5.mp4"],
+"39-1":["images/39-dupnisamagrasi-1.mp4"],"39-2":["images/39-longozormanlari-2.mp4"],"39-3":["images/39-kiriklarelimüzesi-3.mp4"],"39-4":["images/39-hızırbeycami-4.mp4"],"39-5":["images/39-kıyıkköy-5.mp4"],
+"40-1":["images/40-ahievran-1.mp4"],"40-2":["images/40-cacabey-2.mp4"],"40-3":["images/40-seyfegolu-3.mp4"],"40-4":["images/40-japonbahcesi-4.mp4"],"40-5":["images/40-kesikkopru-5.mp4"],
+"41-1":["images/41-kartepe-1.mp4"],"41-2":["images/41-masukiye-2.mp4"],"41-3":["images/41-eskihisar-3.mp4"],"41-4":["images/41-ormanya-4.mp4"],"41-5":["images/41-izmitsaat-5.mp4"],
+"42-1":["images/42-mevlanamuzesi-1.mp4"],"42-2":["images/42-alaaddinmuzesi-2.mp4"],"42-3":["images/42-catalhoyuk-3.mp4"],"42-4":["images/42-sille-4.mp4"],"42-5":["images/42-karatay-5.mp4"],
+"43-1":["images/43-kutahyakalesi-1.mp4"],"43-2":["images/43-cinimuzesi-2.mp4"],"43-3":["images/43-aizanoi-3.mp4"],"43-4":["images/43-dumlupınar-4.mp4"],"43-5":["images/43-frigvadileri-5.mp4"],
+"44-1":["images/44-arslantepe-1.mp4"],"44-2":["images/44-battalgazi-2.mp4"],"44-3":["images/44-leventvadisi-3.mp4"],"44-4":["images/44-gunpınar-4.mp4"],"44-5":["images/44-silahtar-5.mp4"],
+"45-1":["images/45-spildagı-1.mp4"],"45-2":["images/45-sardesantikkenti-2.mp4"],"45-3":["images/45-muradiyecami-3.mp4"],"45-4":["images/45-kulaevleri-4.mp4"],"45-5":["images/45-mesirmacunu-5.mp4"],
+"46-1":["images/46-Kahramanmaraskalesi-1.mp4"],"46-2":["images/46-germaniciaantik-2.mp4"],"46-3":["images/46-baskonusyaylasi-3.mp4"],"46-4":["images/46-eshabıkehf-4.mp4"],"46-5":["images/46-kapalicarsi-5.mp4"],
+"47-1":["images/47-daraantikkenti-1.mp4"],"47-2":["images/47-mardinkalesi-2.mp4"],"47-3":["images/47-deyrulzafaran-3.mp4"],"47-4":["images/47-midyatevleri-4.mp4"],"47-5":["images/47-zinciriyemedresesi-5.mp4"],
+"48-1":["images/48-bodrumkalesi-1.mp4"],"48-2":["images/48-oludeniz-2.mp4"],"48-3":["images/48-marmriskalesi-3.mp4"],"48-4":["images/48-dalyan-4.mp4"],"48-5":["images/48-saklikentkanyonu-5.mp4"],
+"49-1":["images/49-tarihimuratkoprusu-1.mp4"],"49-2":["images/49-musovasi-2.mp4"],"49-3":["images/49-malazgirtakalesi-3.mp4"],"49-4":["images/49-musulucami-4.mp4"],"49-5":["images/49-hacligolu-5.mp4"],
+"50-1":["images/50-goremeacıkhavamuzesi-1.mp4"],"50-2":["images/50-uchisarkalesi-2.mp4"],"50-3":["images/50-yeraltisehri-3.mp4"],"50-4":["images/50-pasabaglari-4.mp4"],"50-5":["images/50-avanos-5.mp4"],
+"51-1":["images/51-nigdekalesi-1.mp4"],"51-2":["images/51-gumuslermanastırı-2.mp4"],"51-3":["images/51-aladaglar-3.mp4"],"51-4":["images/51-tyanaantik-4.mp4"],"51-5":["images/51-narlıgol-5.mp4"],
+"52-1":["images/52-boztepe-1.mp4"],"52-2":["images/52-yasonburnu-2.mp4"],"52-3":["images/52-cambasıyaylası-3.mp4"],"52-4":["images/52-hoynatadası-4.mp4"],"52-5":["images/52-kurulkalesi-5.mp4"],
+"53-1":["images/53-ayderyaylasi-1.mp4"],"53-2":["images/53-zilkale-2.mp4"],"53-3":["images/53-palovitselalesi-3.mp4"],"53-4":["images/53-fırtınaderesi-4.mp4"],"53-5":["images/53-rizekalesi-5.mp4"],
+"54-1":["images/54-sabancagolu-1.mp4"],"54-2":["images/54-acarlarlongozu-2.mp4"],"54-3":["images/54-taraklıevleri-3.mp4"],"54-4":["images/54-karasusahili-4.mp4"],"54-5":["images/54-Justinianus-5.mp4"],
+"55-1":["images/55-bandirmavapuru-1.mp4"],"55-2":["images/55-amisostepesi-2.mp4"],"55-3":["images/55-kizilirmak-3.mp4"],"55-4":["images/55-onuraniti-4.mp4"],"55-5":["images/55-sahinkayakanyonu-5.mp4"],
+"56-1":["images/56-ulucami-1.mp4"],"56-2":["images/56-hakkıturbesi-2.mp4","images/56-tillokalesi-2.mp4"],"56-3":["images/56-botanvadisi-3.mp4"],"56-4":["images/56-veyselkarani-4.mp4"],"56-5":["images/56-deliklitas-5.mp4"],
+"57-1":["images/57-sinopkalesi-1.mp4"],"57-2":["images/57-hamsilos-2.mp4"],"57-3":["images/57-tarihicezaevi-3.mp4"],"57-4":["images/57-inceburun-4.mp4"],"57-5":["images/57-erfelekselaleri-5.mp4"],
+"58-1":["images/58-divrigiulucami-1.mp4"],"58-2":["images/58-cifteminarelimedrese-2.mp4"],"58-3":["images/58-sivaskongresi-3.mp4"],"58-4":["images/58-gokmedresesi-4.mp4"],"58-5":["images/58-baliklikaplica-5.mp4"],
+"59-1":["images/59-rustempasa-1.mp4"],"59-2":["images/59-namıkkemalevi-2.mp4"],"59-3":["images/59-sarkoy-3.mp4"],"59-4":["images/59-ucmakdere-4.mp4"],"59-5":["images/59-tekirdagsahili-5.mp4"],
+"60-1":["images/60-tokatkalesi-1.mp4"],"60-2":["images/60-ballicamagrasi-2.mp4"],"60-3":["images/60-tokatgokmedrese-3.mp4"],"60-4":["images/60-alipasahamami-4.mp4"],"60-5":["images/60-sulusokak-5.mp4"],
+"61-1":["images/61-sumelamanastırı-1.mp4"],"61-2":["images/61-uzungol-2.mp4"],"61-3":["images/61-ataturkkosku-3.mp4"],"61-4":["images/61-tarihiayasofyacami-4.mp4"],"61-5":["images/61-boztepe-5.mp4"],
+"62-1":["images/62-munzurvadisi-1.mp4"],"62-2":["images/62-munzurgozeleri-2.mp4"],"62-3":["images/62-pertekkalesi-3.mp4"],"62-4":["images/62-tuncelimuzesi-4.mp4"],"62-5":["images/62-bagırpasadagı-5.mp4"],
+"63-1":["images/63-balikligol-1.mp4"],"63-2":["images/63-gobeklitepe-2.mp4"],"63-3":["images/63-sanlıurfakalesi-3.mp4"],"63-4":["images/63-harranevleri-4.mp4"],"63-5":["images/63-urfahalfeti-5.mp4"],
+"64-1":["images/64-ulubeykanyonu-1.mp4"],"64-2":["images/64-blaundus-2.mp4"],"64-3":["images/64-tasyaranvadisi-3.mp4"],"64-4":["images/64-usakarkeloji-4.mp4"],"64-5":["images/64-Clandraskoprusu-5.mp4"],
+"65-1":["images/65-vankalesi-1.mp4"],"65-2":["images/65-akdamaratasi-2.mp4"],"65-3":["images/65-vankedisievi-3.mp4"],"65-4":["images/65-muradiyeselalesi-4.mp4"],"65-5":["images/65-hosapkalesi-5.mp4"],
+"66-1":["images/66-capanoglucami-1.mp4"],"66-2":["images/66-yozgatcamlıgı-2.mp4"],"66-3":["images/66-saatkulesi-3.mp4"],"66-4":["images/66-kerkenes-4.mp4"],"66-5":["images/66-saraykentkaplıcalari-5.mp4"],
+"67-1":["images/67-gokgolmagrası-1.mp4"],"67-2":["images/67-filyosantikkenti-2.mp4"],"67-3":["images/67-cehhenemagzımagralari-3.mp4"],"67-4":["images/67-ereglisahili-4.mp4"],"67-5":["images/67-varageltuneli-5.mp4"],
+"68-1":["images/68-ihlaravadisi-1.mp4"],"68-2":["images/68-kervansaray-2.mp4"],"68-3":["images/68-hasandagı-3.mp4"],"68-4":["images/68-egriminare-4.mp4"],"68-5":["images/68-narligol-5.mp4"],
+"69-1":["images/69-bayburtkalesi-1.mp4"],"69-2":["images/69-baksimuzesi-2.mp4"],"69-3":["images/69-dedekorkutturbesi-3.mp4"],"69-4":["images/69-aydındepe-4.mp4"],"69-5":["images/69-sırakayalarselalesi-5.mp4"],
+"70-1":["images/70-karamankalesi-1.mp4"],"70-2":["images/70-binbirkilise-2.mp4"],"70-3":["images/70-manzaramagralari-3.mp4"],"70-4":["images/70-incesumagrası-4.mp4"],"70-5":["images/70-yunusemrecami-5.mp4"],
+"71-1":["images/71-kızılırmak-1.mp4"],"71-2":["images/71-silahmuzesi-2.mp4"],"71-3":["images/71-buklukale-3.mp4"],"71-4":["images/71-hasandedeturbesi-4.mp4"],"71-5":["images/71-karaahmetli-5.mp4"],
+"72-1":["images/72-hasankeyf-1.mp4"],"72-2":["images/72-malabadikoprusu-2.mp4"],"72-3":["images/72-hasankeyfmuzesi-3.mp4"],"72-4":["images/72-morkuyakos-4.mp4"],"72-5":["images/72-zeynelbeyturbesi-5.mp4"],
+"73-1":["images/73-cudidagı-1.mp4"],"73-2":["images/73-kasrikbogazı-2.mp4"],"73-3":["images/73-kırmızımedrese-3.mp4"],"73-4":["images/73-hznuhturbesi-4.mp4"],"73-5":["images/73-finıkorenyeri-5.mp4"],
+"74-1":["images/74-amasra-1.mp4"],"74-2":["images/74-kuredagları-2.mp4"],"74-3":["images/74-inkumuplaji-3.mp4"],"74-4":["images/74-lavsutunlari-4.mp4"],"74-5":["images/74-bartınirmagı-5.mp4"],
+"75-1":["images/75-kinzikalesi-1.mp4"],"75-2":["images/75-cıldırgolu-2.mp4"],"75-3":["images/75-seytankalesi-3.mp4"],"75-4":["images/75-yanlizcamkayak-4.mp4"],"75-5":["images/75-aktasgolu-5.mp4"],
+"76-1":["images/76-tuzmagrası-1.mp4"],"76-2":["images/76-igdirkervansarayi-2.mp4"],"76-3":["images/76-igdiragirdagi-3.mp4"],"76-4":["images/76-karakale-4.mp4"],"76-5":["images/76-soykirimaniti-5.mp4"],
+"77-1":["images/77-yuruyenkosk-1.mp4"],"77-2":["images/77-termalkaplicaları-2.mp4"],"77-3":["images/77-sudusenselaleri-3.mp4"],"77-4":["images/77-karamurselsahil-4.mp4"],"77-5":["images/77-cınarcık-5.mp4"],
+"78-1":["images/78-safranboluevleri-1.mp4"],"78-2":["images/78-kristalcam-2.mp4"],"78-3":["images/78-incekayasukemeri-3.mp4"],"78-4":["images/78-bulakmagrası-4.mp4"],"78-5":["images/78-yorukkoyu-5.mp4"],
+"79-1":["images/79-tarihievler-1.mp4"],"79-2":["images/79-ravandakalesi-2.mp4"],"79-3":["images/79-oylumhoyuk-3.mp4"],"79-4":["images/79-seyhmuhhamedbedevi-4.mp4"],"79-5":["images/79-afrincayi-5.mp4"],
+"80-1":["images/80-karatepeaslantas-1.mp4"],"80-2":["images/80-osmaniyekalesi-2.mp4"],"80-3":["images/80-zorkunyaylasi-3.mp4"],"80-4":["images/80-toprakkale-4.mp4"],"80-5":["images/80-kastabala-5.mp4"],
+"81-1":["images/81-akcakoca-1.mp4"],"81-2":["images/81-samandereselalesi-2.mp4"],"81-3":["images/81-guzeldereselalesi-3.mp4"],"81-4":["images/81-eftenigolu-4.mp4"],"81-5":["images/81-aydınpınar-5.mp4"]
+};
+const ISIMLE_FOTOGRAFLAR={"Bingöl Dağları":["images/bingöldağlari1.jpg","images/bingöldağlari2.jpg","images/bingöldağlari3.jpg","images/bingöldağlari4.jpg"]};
+const params=new URLSearchParams(location.search);
+const plaka=params.get("plaka")||"4";
+const id=parseInt(params.get("id"),10)||1;
+const liste=GEZILECEK[plaka]||[];
+const yer=liste[id-1]||liste[0];
+const ISIM_DUZELTME={"57-1":"Boyabat Kalesi","64-5":"Clandras Köprüsü"};
+if(ISIM_DUZELTME[plaka+"-"+id]){yer.ad=ISIM_DUZELTME[plaka+"-"+id];}
+const sehir=SEHIR[plaka]||"";
+document.title=yer.ad+" - Anadolu'nun Atlası";
+document.getElementById("kategori").innerText=sehir.toLocaleUpperCase("tr-TR")+" • GEZİLECEK YERLER";
+document.getElementById("baslik").innerText=yer.ad;
+document.getElementById("geriDon").href="gezilecek-yeni.html?plaka="+plaka;
+document.getElementById("sehireDon").href="sehir-yeni.html?plaka="+plaka;
+document.getElementById("sehireDon").innerText=sehir.toLocaleUpperCase("tr-TR")+"'YA DÖN";
+document.getElementById("fotografBaslik").innerText=yer.ad+" Fotoğraf Galerisi";
+document.getElementById("galeriYazi").innerText=sehir+"'nın güzelliklerini farklı açılardan keşfet.";
+const fotolar=ISIMLE_FOTOGRAFLAR[yer.ad]||FOTOGRAFLAR[plaka+"-"+id]||yer.fotolar||[];
+const galeri=document.getElementById("galeri");
+if(fotolar.length===1){galeri.classList.add("tek");}
+galeri.innerHTML=fotolar.map(function(f,i){if(f.toLowerCase().endsWith(".mp4")){return '<video controls preload="metadata" playsinline><source src="'+f+'" type="video/mp4"></video>';}return '<img src="'+f+'" alt="'+yer.ad+' fotoğrafı '+(i+1)+'">';}).join("");
+document.querySelectorAll("#galeri img").forEach(function(img){let sure;img.addEventListener("mouseenter",function(){sure=setTimeout(function(){img.classList.add("buyuk");},1000);});img.addEventListener("mouseleave",function(){clearTimeout(sure);img.classList.remove("buyuk");});});
+document.getElementById("tr").innerText=yer.tr||yer.aciklama||"";
+document.getElementById("en").innerText=yer.en||"English history will be added soon.";
+document.getElementById("haritaBtn").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(yer.ad+" "+sehir+", Türkiye");
+document.getElementById("haritaBtn").innerText="📍 Haritada Gör - "+yer.ad;
+const onceki=liste[id-2], sonraki=liste[id];
+if(onceki){document.getElementById("onceki").href="detay-yeni.html?plaka="+plaka+"&id="+(id-1);document.getElementById("oncekiIsim").innerText=onceki.ad;}else{document.getElementById("onceki").href="gezilecek-yeni.html?plaka="+plaka;document.getElementById("oncekiIsim").innerText="Listeye Dön";}
+if(sonraki){document.getElementById("sonraki").href="detay-yeni.html?plaka="+plaka+"&id="+(id+1);document.getElementById("sonrakiIsim").innerText=sonraki.ad;}else{document.getElementById("sonraki").href="gezilecek-yeni.html?plaka="+plaka;document.getElementById("sonrakiIsim").innerText="Listeye Dön";}
+</script>
+</body>
+</html>
