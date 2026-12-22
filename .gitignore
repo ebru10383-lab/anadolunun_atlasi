@@ -1,0 +1,4 @@
+# Large local videos excluded to stay within GitHub Pages 1 GB limit
+*.mp4
+*.mov
+*.avi

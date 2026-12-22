@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ebru10383-lab.github.io/anadolunun_atlasi/sitemap.xml

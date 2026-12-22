@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZL3MHBJVWN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-ZL3MHBJVWN');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adıyaman'ı Keşfet | Anadolu'nun Atlası</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bordo:#651b2b;--koyu-bordo:#3e101c;--altin:#c7a45b;--krem:#f8efd9;--yazi:#35241f}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:#f8f3e9;color:var(--yazi)}
+a{text-decoration:none;color:inherit}
+.hero{min-height:590px;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 24px;color:white;overflow:hidden;background:linear-gradient(180deg,rgba(44,9,19,.48),rgba(54,10,23,.83)),linear-gradient(90deg,rgba(62,16,28,.55),rgba(62,16,28,.12),rgba(62,16,28,.55)),url("adiyaman.jpg") center 50%/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:18px;border:1px solid rgba(199,164,91,.7);pointer-events:none}
+.hero-content{max-width:900px;position:relative;z-index:1;animation:ortayaCik 1s ease both}
+.rozet{color:var(--altin);font-size:12px;letter-spacing:4px;font-weight:500;margin-bottom:25px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(54px,8vw,100px);font-weight:600;line-height:1.05;margin-bottom:20px;text-shadow:0 4px 20px rgba(0,0,0,.3)}
+.hero h1 span{color:var(--altin);font-style:italic}
+.alt-baslik{font-size:12px;letter-spacing:4px;line-height:2;margin:0 auto 35px;max-width:700px}
+.don-kutu{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:190px;min-height:50px;padding:13px 23px;background:var(--krem);color:var(--bordo);border:1px solid var(--altin);border-radius:7px;font-size:12px;font-weight:600;letter-spacing:1px;transition:.3s ease}
+.don-kutu:hover{background:var(--altin);color:var(--koyu-bordo);transform:translateY(-3px);box-shadow:0 8px 22px #0003}
+.papyon{width:17px;height:17px;display:inline-block;position:relative;flex-shrink:0}
+.papyon:before,.papyon:after{content:"";position:absolute;top:3px;width:8px;height:11px;border:1px solid var(--altin);background:var(--bordo)}
+.papyon:before{left:0;transform:rotate(25deg)}
+.papyon:after{right:0;transform:rotate(-25deg)}
+.papyon-orta{position:absolute;z-index:1;width:5px;height:5px;top:6px;left:6px;background:var(--altin);border-radius:50%}
+section{padding:80px 7%}
+.bolum-baslik{text-align:center;margin-bottom:45px}
+.kucuk-baslik{color:var(--altin);font-size:11px;letter-spacing:4px;font-weight:600;margin-bottom:12px}
+.bolum-baslik h2{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,54px);color:var(--bordo);font-weight:600}
+.baslik-cizgisi{width:75px;height:2px;background:var(--altin);margin:18px auto 0}
+.tarihce{max-width:1150px;margin:0 auto}
+.tarihce-kartlari{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.tarihce-kart{background:#fffdf8;border:1px solid #c7a45b8c;border-radius:8px;padding:35px;box-shadow:0 10px 30px #3e101c0f;position:relative;overflow:hidden}
+.tarihce-kart:before{content:"";position:absolute;top:0;left:0;width:5px;height:100%;background:var(--bordo)}
+.tarihce-kart h3{font-family:'Cormorant Garamond',serif;color:var(--bordo);font-size:30px;margin-bottom:17px}
+.tarihce-kart p{font-size:14px;line-height:2;color:#66564d}
+.kesfet-bolumu{background:#efe5d2}
+.kartlar{max-width:1150px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
+.kesif-karti{background:#fffdf8;border:1px solid #c7a45ba6;border-radius:8px;padding:38px 25px;text-align:center;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.kesif-karti:hover{transform:translateY(-7px);box-shadow:0 16px 35px #3e101c1f}
+.kart-simge{width:65px;height:65px;border:1px solid var(--altin);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;color:var(--bordo);font-size:27px}
+.kesif-karti h3{font-family:'Cormorant Garamond',serif;color:var(--bordo);font-size:30px;margin-bottom:13px}
+.kesif-karti p{font-size:13px;line-height:1.9;color:#716057;margin-bottom:22px}
+.kart-link{display:inline-block;color:var(--bordo);font-size:11px;font-weight:600;letter-spacing:2px;border-bottom:1px solid var(--altin);padding-bottom:6px;transition:.3s}
+.kart-link:hover{color:#a47c32;letter-spacing:3px}
+footer{background:var(--koyu-bordo);color:var(--krem);text-align:center;padding:28px 15px;font-size:11px;letter-spacing:1px}
+footer span{color:var(--altin)}
+@keyframes ortayaCik{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:800px){.hero{min-height:510px}section{padding:60px 6%}.tarihce-kartlari,.kartlar{grid-template-columns:1fr}.kartlar{max-width:480px}.alt-baslik{letter-spacing:2px}}
+@media(max-width:480px){.hero{min-height:470px;padding:60px 20px}.hero:before{inset:10px}.rozet{font-size:9px;letter-spacing:2px}.alt-baslik{font-size:10px}.tarihce-kart{padding:27px 23px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="rozet">ANADOLU'NUN ATLASI · GÜNEYDOĞU ANADOLU · 02</div>
+    <h1>Adıyaman'ı <span>Keşfet</span></h1>
+    <p class="alt-baslik">TARİHİN, MEDENİYETLERİN VE NEMRUT'UN GÖRKEMLİ ŞEHRİ</p>
+    <a class="don-kutu" href="../index.html">
+      <span class="papyon"><span class="papyon-orta"></span></span>
+      ANA SAYFA
+    </a>
+  </div>
+</header>
+
+<section>
+  <div class="bolum-baslik">
+    <div class="kucuk-baslik">GEÇMİŞTEN GÜNÜMÜZE</div>
+    <h2>Bir Şehrin Hikâyesi</h2>
+    <div class="baslik-cizgisi"></div>
+  </div>
+  <div class="tarihce">
+    <div class="tarihce-kartlari">
+      <article class="tarihce-kart">
+        <h3>Adıyaman'ın Tarihçesi</h3>
+        <p>Adıyaman, binlerce yıllık geçmişiyle Anadolu'nun önemli tarih ve kültür merkezlerinden biridir. Bölgede Hitit, Pers, Kommagene, Roma ve Bizans gibi farklı medeniyetlerin izleri görülür. Özellikle Nemrut Dağı'ndaki anıtsal heykeller ve tümülüs, Kommagene Krallığı'nın günümüze ulaşan en etkileyici mirasları arasında yer alır.</p>
+        <br>
+        <p>Tarihî zenginlikleri, gelenekleri ve doğal güzellikleriyle Adıyaman, geçmişin izlerini günümüzde yaşatan özel şehirlerimizdendir.</p>
+      </article>
+      <article class="tarihce-kart">
+        <h3>The History of Adıyaman</h3>
+        <p>Adıyaman is one of Anatolia's remarkable cultural and historical destinations. Its history carries traces of several civilizations, including the Hittites, Persians, the Kingdom of Commagene, Romans and Byzantines.</p>
+        <br>
+        <p>Mount Nemrut is the city's best-known historical landmark. Its monumental statues and royal sanctuary reflect the legacy of the ancient Kingdom of Commagene. With its rich heritage, local traditions and natural beauty, Adıyaman offers visitors a journey through history.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="kesfet-bolumu">
+  <div class="bolum-baslik">
+    <div class="kucuk-baslik">ADIYAMAN'I YAKINDAN TANI</div>
+    <h2>Keşfe Nereden Başlamak İstersin?</h2>
+    <div class="baslik-cizgisi"></div>
+  </div>
+  <div class="kartlar">
+    
+<a class="kesif-karti" href="gezilecek.html">
+  <div class="kart-simge">✧</div>
+  <h3>Gezilecek Yerler</h3>
+  <p>Nemrut Dağı'ndan Cendere Köprüsü'ne, Adıyaman'ın tarihî yapılarını ve görülmeye değer güzelliklerini keşfet.</p>
+  <span class="kart-link">YERLERİ KEŞFET →</span>
+</a>
+    <a class="kesif-karti" href="oyunlar.html">
+  <div class="kart-simge">❋</div>
+  <h3>Halk Oyunları</h3>
+  <p>Adıyaman'ın yöresel oyunlarını, geleneksel ezgilerini ve kültürel mirasını yakından tanı.</p>
+  <span class="kart-link">OYUNLARI KEŞFET →</span>
+</a>
+
+<a class="kesif-karti" href="lezzetler.html">
+  <div class="kart-simge">❖</div>
+  <h3>Yöresel Lezzetler</h3>
+  <p>Çiğ köfte başta olmak üzere Adıyaman mutfağının sevilen tatlarını ve yerel yemek kültürünü keşfet.</p>
+  <span class="kart-link">LEZZETLERİ KEŞFET →</span>
+</a>
+
+  </div>
+</section>
+
+<footer><p><span>ANADOLU'NUN ATLASI</span> · Anadolu'nun kültürünü keşfet</p></footer>
+</body>
+</html>

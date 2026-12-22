@@ -1,0 +1,633 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZL3MHBJVWN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-ZL3MHBJVWN');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Afyonkarahisar'ı Keşfet | Anadolu'nun Atlası</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bordo: #650e25;
+    --koyu-bordo: #350611;
+    --altin: #d7b568;
+    --krem: #fffaf2;
+    --yazi: #35252a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(ellipse at top, #fff 0%, #fbf5ed 65%, #f6eee5 100%);
+    color: var(--yazi);
+    min-height: 100vh;
+}
+
+/* ÜST BÖLÜM */
+
+header {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    color: white;
+    padding: 75px 22px 65px;
+    background:
+        linear-gradient(140deg, rgba(53,6,17,.78), rgba(101,14,37,.58) 55%, rgba(53,6,17,.82)),
+        url("afyonkarahisar.jpg") center 50% / cover no-repeat;
+}
+
+header::before,
+header::after {
+    content: "✦";
+    position: absolute;
+    color: rgba(215,181,104,.35);
+    font-size: 100px;
+    pointer-events: none;
+}
+
+header::before {
+    top: 15px;
+    left: 7%;
+}
+
+header::after {
+    bottom: 0;
+    right: 7%;
+}
+
+.rozet {
+    color: var(--altin);
+    font-size: 11px;
+    letter-spacing: 5px;
+    font-weight: 500;
+}
+
+.ust-cizgi {
+    width: 90px;
+    height: 1px;
+    background: var(--altin);
+    margin: 22px auto;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 7vw, 76px);
+    line-height: 1.12;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-shadow: 0 5px 24px rgba(0,0,0,.25);
+}
+
+h1 span {
+    display: block;
+    margin-top: 5px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(54px, 8vw, 91px);
+    font-style: italic;
+    font-weight: 600;
+    color: var(--altin);
+}
+
+.baslik-alt {
+    margin-top: 18px;
+    color: #f1dfe2;
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    line-height: 1.9;
+}
+
+/* ANA SAYFAYA DÖN */
+
+.don-kutu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 32px;
+    padding: 13px 25px;
+    border: 1px solid rgba(215,181,104,.9);
+    border-radius: 8px;
+    background: linear-gradient(135deg, #fffdf8, #f5e8cd);
+    box-shadow: 0 8px 24px rgba(0,0,0,.18);
+    transition: transform .3s, box-shadow .3s;
+    text-decoration: none;
+    color: var(--bordo);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .7px;
+}
+
+.don-kutu:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 13px 28px rgba(0,0,0,.25);
+}
+
+.papyon {
+    position: relative;
+    width: 28px;
+    height: 23px;
+    flex-shrink: 0;
+}
+
+.papyon::before,
+.papyon::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    width: 12px;
+    height: 17px;
+    background: linear-gradient(135deg, #e9cf8b, #b58b3d);
+    border: 1px solid #a57c31;
+}
+
+.papyon::before {
+    left: 0;
+    clip-path: polygon(0 0,100% 25%,100% 75%,0 100%,15% 50%);
+}
+
+.papyon::after {
+    right: 0;
+    clip-path: polygon(100% 0,0 25%,0 75%,100% 100%,85% 50%);
+}
+
+.papyon-orta {
+    position: absolute;
+    z-index: 2;
+    width: 8px;
+    height: 9px;
+    top: 7px;
+    left: 10px;
+    background: #6a1026;
+    border-radius: 2px;
+}
+
+/* ANA İÇERİK */
+
+.container {
+    width: min(1160px, 92%);
+    margin: auto;
+    padding: 58px 0 72px;
+}
+
+.bolum-ust {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.kucuk-baslik {
+    color: #a47e39;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.bolum-ust h2 {
+    margin-top: 9px;
+    color: var(--bordo);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(29px, 4vw, 42px);
+    font-weight: 600;
+}
+
+.bolum-cizgi {
+    width: 60px;
+    height: 2px;
+    margin: 17px auto 0;
+    background: var(--altin);
+}
+
+/* TÜRKÇE VE İNGİLİZCE TARİHÇE */
+
+.tarihceler {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+.tarihce-kutu {
+    position: relative;
+    overflow: hidden;
+    padding: 34px 31px;
+    background: linear-gradient(145deg, #fffefa, #fff8ef);
+    border: 1px solid #e7d7bb;
+    border-radius: 6px;
+    box-shadow: 0 12px 30px rgba(75,34,37,.07);
+    transition: transform .35s, box-shadow .35s;
+}
+
+.tarihce-kutu:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 38px rgba(75,34,37,.12);
+}
+
+.tarihce-kutu::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--altin), var(--bordo));
+}
+
+.dil-etiketi {
+    display: inline-block;
+    padding: 6px 12px;
+    color: #8b6a30;
+    border: 1px solid #e4d0a8;
+    background: #fbf1dc;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.tarihce-kutu h3 {
+    margin: 18px 0 17px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--bordo);
+}
+
+.tarihce-kutu p {
+    font-size: 13px;
+    line-height: 2;
+    color: #66575a;
+    font-weight: 300;
+}
+
+.tarihce-kutu p + p {
+    margin-top: 14px;
+}
+
+/* KEŞİF KARTLARI */
+
+.kesif-bolumu {
+    margin-top: 68px;
+}
+
+.kartlar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.kart {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-height: 300px;
+    padding: 35px 23px 29px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--yazi);
+    background: #fffdf9;
+    border: 1px solid #eadbc3;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(70,27,36,.06);
+    transition: transform .35s, box-shadow .35s, border-color .35s;
+}
+
+.kart::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: linear-gradient(90deg, var(--bordo), var(--altin), var(--bordo));
+    transform: scaleX(.25);
+    transform-origin: center;
+    transition: transform .35s;
+}
+
+.kart:hover {
+    transform: translateY(-9px);
+    border-color: #d5b878;
+    box-shadow: 0 18px 35px rgba(70,27,36,.13);
+}
+
+.kart:hover::before {
+    transform: scaleX(1);
+}
+
+.kart-ikon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 78px;
+    height: 78px;
+    margin-bottom: 21px;
+    font-size: 34px;
+    border: 1px solid #e3cca0;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff9ed, #f3e4c9);
+    box-shadow: 0 5px 14px rgba(100,14,37,.06);
+    transition: transform .35s;
+}
+
+.kart:hover .kart-ikon {
+    transform: rotate(-6deg) scale(1.08);
+}
+
+.kart h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    line-height: 1.15;
+    font-weight: 700;
+    color: var(--bordo);
+}
+
+.kart h3 span {
+    display: block;
+    color: #a88440;
+    font-style: italic;
+}
+
+.kart p {
+    margin-top: 13px;
+    color: #857579;
+    font-size: 12px;
+    line-height: 1.8;
+    font-weight: 300;
+}
+
+.kesfet {
+    display: inline-block;
+    margin-top: auto;
+    padding-top: 24px;
+    color: var(--bordo);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: color .3s;
+}
+
+.kart:hover .kesfet {
+    color: #ad8232;
+}
+
+/* ALT BÖLÜM */
+
+footer {
+    padding: 27px 20px;
+    text-align: center;
+    background: var(--koyu-bordo);
+    border-top: 2px solid var(--altin);
+}
+
+footer strong {
+    display: block;
+    color: var(--altin);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    letter-spacing: 3px;
+}
+
+footer p {
+    margin-top: 7px;
+    color: #d8c1c6;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* MOBİL UYUMLULUK */
+
+@media (max-width: 800px) {
+    .tarihceler,
+    .kartlar {
+        grid-template-columns: 1fr;
+    }
+
+    .kart {
+        min-height: 260px;
+    }
+
+    .container {
+        padding-top: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 48px 16px 42px;
+        background-position: center center;
+    }
+
+    .rozet {
+        font-size: 9px;
+        letter-spacing: 2px;
+        line-height: 2;
+    }
+
+    .baslik-alt {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .don-kutu {
+        padding: 12px 17px;
+    }
+
+    .tarihce-kutu {
+        padding: 27px 23px;
+    }
+
+    .tarihce-kutu h3 {
+        font-size: 31px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="rozet">ANADOLU'NUN ATLASI · EGE BÖLGESİ · 03</div>
+    <div class="ust-cizgi"></div>
+
+    <h1>
+        Afyonkarahisar'ı
+        <span>Keşfet</span>
+    </h1>
+
+    <p class="baslik-alt">
+        TARİHİN, TERMAL KAYNAKLARIN VE EŞSİZ LEZZETLERİN ŞEHRİ
+    </p>
+
+    <a class="don-kutu" href="../index.html">
+        <span class="papyon">
+            <span class="papyon-orta"></span>
+        </span>
+        ANA SAYFAYA DÖN
+    </a>
+</header>
+
+<main class="container">
+
+    <section aria-labelledby="tarihce-baslik">
+        <div class="bolum-ust">
+            <div class="kucuk-baslik">GEÇMİŞTEN GÜNÜMÜZE</div>
+            <h2 id="tarihce-baslik">Bir Şehrin Hikâyesi</h2>
+            <div class="bolum-cizgi"></div>
+        </div>
+
+        <div class="tarihceler">
+
+            <article class="tarihce-kutu">
+                <span class="dil-etiketi">TÜRKÇE</span>
+                <h3>Afyonkarahisar'ın Tarihçesi</h3>
+
+                <p>
+                    Afyonkarahisar, Ege Bölgesi'nin iç kesiminde yer alan ve
+                    Anadolu'nun tarihî geçiş yolları üzerinde bulunan köklü
+                    şehirlerimizden biridir. Şehrin geçmişi Friglere kadar
+                    uzanır. Bölge, tarih boyunca farklı medeniyetlere ev
+                    sahipliği yapmış; konumu sayesinde kültürel ve ticari
+                    açıdan önemini korumuştur.
+                </p>
+
+                <p>
+                    Şehrin simgesi olan Afyonkarahisar Kalesi, sarp bir kaya
+                    kütlesi üzerinde yükselir ve kentin tarihî görünümüne
+                    damgasını vurur. Frig Vadisi'ndeki kaya yerleşimleri,
+                    anıtlar ve eski yollar da bölgenin binlerce yıllık
+                    geçmişini günümüze taşır.
+                </p>
+
+                <p>
+                    Afyonkarahisar, Millî Mücadele döneminde de önemli bir
+                    yere sahiptir. Büyük Taarruz'un başarıya ulaşmasında
+                    bölge belirleyici olmuş; şehrin çevresi bağımsızlık
+                    mücadelesinin tarihî mekânları arasında yer almıştır.
+                </p>
+
+                <p>
+                    Günümüzde Afyonkarahisar; termal kaynakları, tarihî
+                    eserleri, mermeri, kaymağı, sucuğu ve lokumuyla tanınır.
+                    Geleneksel değerlerini modern yaşamla buluşturan şehir,
+                    ziyaretçilerine tarih, doğa ve lezzeti bir arada sunar.
+                </p>
+            </article>
+
+            <article class="tarihce-kutu">
+                <span class="dil-etiketi">ENGLISH</span>
+                <h3>The History of Afyonkarahisar</h3>
+
+                <p>
+                    Afyonkarahisar is a historic city in the inner part of
+                    Türkiye's Aegean Region, located along important routes
+                    crossing Anatolia. Its history dates back to the Phrygian
+                    period, and the area has been shaped by many civilizations
+                    over the centuries.
+                </p>
+
+                <p>
+                    The city's best-known landmark is Afyonkarahisar Castle,
+                    which stands on a steep volcanic rock formation.
+                    The rock-cut settlements, monuments and ancient routes
+                    of the nearby Phrygian Valley reveal the area's rich
+                    archaeological and cultural heritage.
+                </p>
+
+                <p>
+                    Afyonkarahisar also played an important role during
+                    the Turkish War of Independence. The surrounding region
+                    was a significant setting for the Great Offensive,
+                    a major turning point in the struggle for independence.
+                </p>
+
+                <p>
+                    Today, Afyonkarahisar is known for its thermal springs,
+                    historic landmarks, marble, traditional cream, sucuk
+                    sausage and Turkish delight. The city brings together
+                    history, nature and local cuisine in a distinctive
+                    Anatolian experience.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="kesif-bolumu" aria-labelledby="kesif-baslik">
+        <div class="bolum-ust">
+            <div class="kucuk-baslik">AFYONKARAHİSAR SENİ BEKLİYOR</div>
+            <h2 id="kesif-baslik">Şehrin Güzelliklerini Keşfet</h2>
+            <div class="bolum-cizgi"></div>
+        </div>
+
+        <div class="kartlar">
+
+            <a class="kart" href="gezilecek.html">
+                <div class="kart-ikon">⌖</div>
+                <h3>Gezilecek <span>Yerler</span></h3>
+                <p>
+                    Afyonkarahisar Kalesi'nden Frig Vadisi'ne kadar
+                    şehrin tarihî yapılarını ve doğal güzelliklerini keşfet.
+                </p>
+                <span class="kesfet">YERLERİ KEŞFET →</span>
+            </a>
+
+            <a class="kart" href="oyunlar.html">
+                <div class="kart-ikon">♬</div>
+                <h3>Halk <span>Oyunları</span></h3>
+                <p>
+                    Afyonkarahisar'ın geleneksel oyunlarını, müziğini
+                    ve kuşaktan kuşağa aktarılan kültürünü tanı.
+                </p>
+                <span class="kesfet">KÜLTÜRÜ TANI →</span>
+            </a>
+
+            <a class="kart" href="lezzetler.html">
+                <div class="kart-ikon">❦</div>
+                <h3>Yöresel <span>Lezzetler</span></h3>
+                <p>
+                    Kaymak, sucuk, lokum ve yöreye özgü diğer tatlarla
+                    Afyonkarahisar mutfağını keşfet.
+                </p>
+                <span class="kesfet">LEZZETLERİ KEŞFET →</span>
+            </a>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <strong>ANADOLU'NUN ATLASI</strong>
+    <p>ANADOLU'NUN HİKÂYESİNİ BİRLİKTE KEŞFET</p>
+</footer>
+
+</body>
+</html>

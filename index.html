@@ -1,10 +1,30 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZL3MHBJVWN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-ZL3MHBJVWN');
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anadolu'nun Atlası</title>
-
+<title>Anadolu'nun Atlası | 81 Şehir, Kültür, Tarih ve Gezi Rehberi</title>
+<meta name="description" content="Türkiye'nin 81 şehrini keşfedin: gezilecek yerler, yöresel lezzetler, halk oyunları, şehir tarihçeleri ve mevsimlere göre gezi önerileri.">
+<link rel="canonical" href="https://ebru10383-lab.github.io/anadolunun_atlasi/">
+<link rel="icon" type="image/png" href="images/atlas-logo.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Anadolu'nun Atlası | 81 Şehir, 81 Hikaye">
+<meta property="og:description" content="Türkiye'nin 81 şehrini keşfedin: gezilecek yerler, yöresel lezzetler, halk oyunları ve tarihçeler.">
+<meta property="og:url" content="https://ebru10383-lab.github.io/anadolunun_atlasi/">
+<meta property="og:image" content="https://ebru10383-lab.github.io/anadolunun_atlasi/images/atlas-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
@@ -604,12 +624,14 @@ overflow:hidden;
     <div class="cizgi"></div>
 
     <div class="atlas-baslik-alani">
-        <div class="anadolu-yazisi">ANADOLU’NUN</div>
+        <h1 class="anadolu-yazisi">ANADOLU’NUN</h1>
 
         <img
             src="images/atlas-logo.png"
             alt="Anadolu'nun Atlası"
             class="atlas-logo"
+            fetchpriority="high"
+            decoding="async"
         >
 
         <svg class="ucan-kus kus-sol" viewBox="0 0 120 70" aria-hidden="true">
@@ -756,6 +778,7 @@ function ciz() {
    aria-label="${s.ad} şehrini incele">
            <div class="card-foto">
     <img src="${foto(s)}" alt="${s.ad} fotoğrafı"
+         loading="lazy" decoding="async"
          onerror="this.parentElement.style.display='none';this.remove();">
 </div>
             <div class="tarih-kutusu">

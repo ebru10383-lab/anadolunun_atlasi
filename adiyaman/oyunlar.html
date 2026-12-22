@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZL3MHBJVWN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-ZL3MHBJVWN');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adıyaman Yöresel Oyunlar | Anadolu'nun Atlası</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#ffffff;color:#453630}
+header{background:#ffffff;text-align:center;padding:44px 20px 10px}
+.kucuk{font-size:11px;letter-spacing:5px;color:#a27a35}
+header h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:92px;line-height:1.2;margin-top:12px;color:#7a0f28}
+header p{color:#79675d;font-family:'Cormorant Garamond',serif;font-size:22px;margin-top:6px}
+.don{margin:26px auto 0;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;max-width:440px}
+.don a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:200px;padding:15px 22px;background:#ffffff;color:#630b20;text-decoration:none;border:1px solid #d4af67;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:1.2px;box-shadow:0 5px 18px #0001;transition:.3s}
+.don a:hover{transform:translateY(-4px);background:#7a0f28;color:#ffffff}
+.container{max-width:1200px;margin:auto;padding:42px 25px 70px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:27px}
+.kart{grid-column:span 2;display:flex;flex-direction:column;align-items:center;min-height:285px;padding:35px 25px 28px;background:linear-gradient(145deg,#fffefa,#f8f0e4);border:1px solid #dfc99d;border-radius:36px;text-decoration:none;color:#443434;text-align:center;box-shadow:0 10px 28px #4d271710;transition:.35s}
+.kart:nth-child(4){grid-column:2/span 2}
+.kart:nth-child(5){grid-column:4/span 2}
+.kart:hover{transform:translateY(-9px);box-shadow:0 18px 38px #4a071524}
+.kart-numara{display:flex;align-items:center;justify-content:center;width:39px;height:39px;margin-bottom:17px;border:1px solid #d8bb79;border-radius:50%;color:#a47b32;font-family:'Cormorant Garamond',serif;font-size:20px}
+.kart:hover .kart-numara{background:#630b20;color:#f8efd9}
+.kart h3{font-family:'Cormorant Garamond',serif;font-size:32px;color:#630b20}
+.kart p{margin-top:13px;color:#806f69;font-size:12px;line-height:1.9;font-weight:300}
+.detay{margin-top:auto;padding:10px 22px;background:#630b20;color:#f0d68a;border-radius:999px;font-size:10px;font-weight:600;letter-spacing:1px}
+.kart:hover .detay{background:#e8d5a7;color:#630b20}
+.alt-not{text-align:center;margin-top:48px;padding:23px 20px;border-top:1px solid #e9dcc8;border-bottom:1px solid #e9dcc8;color:#927e70;font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic}
+footer{background:#ffffff;color:#79675d;text-align:center;padding:20px;border-top:1px solid #e8d5a7}
+footer b{color:#630b20;font-family:'Cormorant Garamond',serif;font-size:20px}
+footer p{margin-top:6px;font-size:10px;letter-spacing:2px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(4,1fr)}.kart:nth-child(4){grid-column:1/span 2}.kart:nth-child(5){grid-column:3/span 2}}
+@media(max-width:560px){header h1{font-size:64px}.grid{grid-template-columns:1fr}.kart,.kart:nth-child(4),.kart:nth-child(5){grid-column:1;min-height:250px}}
+</style>
+</head>
+<body>
+<header>
+<div class="kucuk">ADIYAMAN • YÖRESEL OYUNLAR</div>
+<h1>Yöresel Oyunlar</h1>
+<p>Adıyaman'ın Geleneksel Halk Oyunları</p>
+<div class="don">
+<a href="../sehir-yeni.html?plaka=2">ADIYAMAN'A DÖN</a>
+<a href="../index.html">🏠 ANA SAYFA</a>
+</div>
+</header>
+<main class="container">
+<div class="grid" id="liste"></div>
+<div class="alt-not">“Her oyunda bir gelenek, her ritimde Anadolu'nun sesi...”</div>
+</main>
+<footer><b>ANADOLU'NUN ATLASI</b><p>ANADOLU'NUN KÜLTÜRÜNÜ KEŞFET</p></footer>
+<script>
+const oyunlar=[
+["Adıyaman Halayı","Davul ve zurna eşliğinde, el ele verilerek oynanan geleneksel halay."],
+["Delilo","Bölgenin düğünlerinde ve kutlamalarında görülen hareketli bir halay."],
+["Esmerim","Yöresel ezgilerle oynanan, toplu oyun geleneğinin sevilen örneklerinden."],
+["Hasat Oyunu","Kırsal yaşamı ve imece kültürünü çağrıştıran yöresel oyun geleneği."],
+["Düz Halay","Oyuncuların yan yana dizilerek ritme uyum sağladığı toplu halk oyunu."]
+];
+document.getElementById('liste').innerHTML=oyunlar.map((oyun,i)=>`
+<a class="kart" href="detay.html?tur=oyunlar&id=${i+1}">
+<span class="kart-numara">${String(i+1).padStart(2,'0')}</span>
+<h3>${oyun[0]}</h3><p>${oyun[1]}</p>
+<span class="detay">DETAYLARI KEŞFET →</span></a>`).join('');
+</script>
+</body>
+</html>

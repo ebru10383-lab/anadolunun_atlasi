@@ -1,0 +1,650 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZL3MHBJVWN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-ZL3MHBJVWN');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Adana'yı Keşfet | Anadolu'nun Atlası</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bordo: #650e25;
+    --koyu-bordo: #350611;
+    --altin: #d7b568;
+    --krem: #fffaf2;
+    --yazi: #35252a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background:
+        radial-gradient(ellipse at top, #fff 0%, #fbf5ed 65%, #f6eee5 100%);
+    color: var(--yazi);
+    min-height: 100vh;
+}
+
+/* ÜST BÖLÜM - ADANA FOTOĞRAFI */
+
+header {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    color: white;
+    padding: 62px 22px 54px;
+    background:
+        linear-gradient(
+            140deg,
+            rgba(53, 6, 17, .76),
+            rgba(101, 14, 37, .62) 55%,
+            rgba(53, 6, 17, .78)
+        ),
+        url("../images/adana.jpg") center 50% / cover no-repeat;
+}
+
+header::before,
+header::after {
+    content: "✦";
+    position: absolute;
+    color: rgba(215, 181, 104, .30);
+    font-size: 100px;
+    pointer-events: none;
+}
+
+header::before {
+    top: 15px;
+    left: 7%;
+}
+
+header::after {
+    bottom: 0;
+    right: 7%;
+}
+
+.rozet {
+    color: var(--altin);
+    font-size: 11px;
+    letter-spacing: 6px;
+    font-weight: 500;
+}
+
+.ust-cizgi {
+    width: 90px;
+    height: 1px;
+    background: var(--altin);
+    margin: 22px auto;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(43px, 7vw, 76px);
+    line-height: 1.12;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-shadow: 0 5px 24px rgba(0, 0, 0, .2);
+}
+
+h1 span {
+    display: block;
+    margin-top: 5px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(54px, 8vw, 91px);
+    font-style: italic;
+    font-weight: 600;
+    color: var(--altin);
+}
+
+.baslik-alt {
+    margin-top: 18px;
+    color: #f1dfe2;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+
+/* ANA SAYFAYA DÖN KUTUSU */
+
+.don-kutu {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 32px;
+    padding: 13px 25px;
+    border: 1px solid rgba(215, 181, 104, .8);
+    border-radius: 9px;
+    background: linear-gradient(135deg, #fffdf8, #f5e8cd);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+    transition: transform .3s, box-shadow .3s;
+}
+
+.don-kutu:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 13px 28px rgba(0, 0, 0, .25);
+}
+
+.don-kutu a {
+    text-decoration: none;
+    color: var(--bordo);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .5px;
+}
+
+.papyon {
+    position: relative;
+    width: 37px;
+    height: 27px;
+    flex-shrink: 0;
+}
+
+.papyon::before,
+.papyon::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    width: 15px;
+    height: 20px;
+    background: linear-gradient(135deg, #e9cf8b, #b58b3d);
+    border: 1px solid #a57c31;
+}
+
+.papyon::before {
+    left: 0;
+    clip-path: polygon(0 0, 100% 25%, 100% 75%, 0 100%, 15% 50%);
+    border-radius: 3px;
+}
+
+.papyon::after {
+    right: 0;
+    clip-path: polygon(100% 0, 0 25%, 0 75%, 100% 100%, 85% 50%);
+    border-radius: 3px;
+}
+
+.papyon-orta {
+    position: absolute;
+    z-index: 2;
+    width: 9px;
+    height: 11px;
+    top: 9px;
+    left: 14px;
+    background: #6a1026;
+    border-radius: 3px;
+}
+
+/* GENEL İÇERİK */
+
+.container {
+    width: min(1160px, 92%);
+    margin: auto;
+    padding: 56px 0 70px;
+}
+
+.bolum-ust {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.kucuk-baslik {
+    color: #a47e39;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.bolum-ust h2 {
+    margin-top: 9px;
+    color: var(--bordo);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(29px, 4vw, 42px);
+    font-weight: 600;
+}
+
+.bolum-cizgi {
+    width: 60px;
+    height: 2px;
+    margin: 17px auto 0;
+    background: var(--altin);
+}
+
+/* TÜRKÇE VE İNGİLİZCE TARİHÇE */
+
+.tarihceler {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+.tarihce-kutu {
+    position: relative;
+    overflow: hidden;
+    padding: 34px 31px;
+    min-height: 340px;
+    background: linear-gradient(145deg, #fffefa, #fff8ef);
+    border: 1px solid #e7d7bb;
+    border-radius: 5px;
+    box-shadow: 0 12px 30px rgba(75, 34, 37, .07);
+    transition: transform .35s, box-shadow .35s;
+}
+
+.tarihce-kutu:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 38px rgba(75, 34, 37, .12);
+}
+
+.tarihce-kutu::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--altin), var(--bordo));
+}
+
+.dil-etiketi {
+    display: inline-block;
+    padding: 6px 12px;
+    color: #8b6a30;
+    border: 1px solid #e4d0a8;
+    background: #fbf1dc;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.tarihce-kutu h3 {
+    margin: 18px 0 17px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 35px;
+    font-weight: 700;
+    color: var(--bordo);
+}
+
+.tarihce-kutu p {
+    font-size: 13px;
+    line-height: 2;
+    color: #66575a;
+    font-weight: 300;
+}
+
+.tarihce-kutu .ingilizce {
+    font-size: 13px;
+}
+
+/* ÜÇ KEŞİF KARTI */
+
+.kesif-bolumu {
+    margin-top: 68px;
+}
+
+.kartlar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.kart {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-height: 300px;
+    padding: 35px 23px 29px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--yazi);
+    background: #fffdf9;
+    border: 1px solid #eadbc3;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(70, 27, 36, .06);
+    transition: transform .35s, box-shadow .35s, border-color .35s;
+}
+
+.kart::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: linear-gradient(90deg, var(--bordo), var(--altin), var(--bordo));
+    transform: scaleX(.25);
+    transform-origin: center;
+    transition: transform .35s;
+}
+
+.kart:hover {
+    transform: translateY(-9px);
+    border-color: #d5b878;
+    box-shadow: 0 18px 35px rgba(70, 27, 36, .13);
+}
+
+.kart:hover::before {
+    transform: scaleX(1);
+}
+
+.kart-ikon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 78px;
+    height: 78px;
+    margin-bottom: 21px;
+    font-size: 34px;
+    border: 1px solid #e3cca0;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff9ed, #f3e4c9);
+    box-shadow: 0 5px 14px rgba(100, 14, 37, .06);
+    transition: transform .35s;
+}
+
+.kart:hover .kart-ikon {
+    transform: rotate(-6deg) scale(1.08);
+}
+
+.kart h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    line-height: 1.15;
+    font-weight: 700;
+    color: var(--bordo);
+}
+
+.kart h3 span {
+    display: block;
+    color: #a88440;
+    font-style: italic;
+}
+
+.kart p {
+    margin-top: 13px;
+    color: #857579;
+    font-size: 12px;
+    line-height: 1.8;
+    font-weight: 300;
+}
+
+.kesfet {
+    display: inline-block;
+    margin-top: auto;
+    padding-top: 24px;
+    color: var(--bordo);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: color .3s;
+}
+
+.kart:hover .kesfet {
+    color: #ad8232;
+}
+
+/* ALT BÖLÜM */
+
+footer {
+    padding: 27px 20px;
+    text-align: center;
+    background: var(--koyu-bordo);
+    border-top: 2px solid var(--altin);
+}
+
+footer strong {
+    display: block;
+    color: var(--altin);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    letter-spacing: 3px;
+}
+
+footer p {
+    margin-top: 7px;
+    color: #d8c1c6;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* TELEFON VE TABLET UYUMLULUĞU */
+
+@media (max-width: 800px) {
+    .tarihceler {
+        grid-template-columns: 1fr;
+    }
+
+    .kartlar {
+        grid-template-columns: 1fr;
+    }
+
+    .kart {
+        min-height: 260px;
+    }
+
+    .container {
+        padding-top: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 45px 16px 40px;
+        background-position: center center;
+    }
+
+    .rozet {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .baslik-alt {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .don-kutu {
+        gap: 10px;
+        padding: 12px 17px;
+    }
+
+    .tarihce-kutu {
+        padding: 27px 23px;
+    }
+
+    .tarihce-kutu h3 {
+        font-size: 31px;
+    }
+
+    .bolum-ust h2 {
+        font-size: 29px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="rozet">ANADOLU'NUN ATLASI · AKDENİZ BÖLGESİ · 01</div>
+    <div class="ust-cizgi"></div>
+
+    <h1>
+        Adana'yı
+        <span>Keşfet</span>
+    </h1>
+
+    <p class="baslik-alt">TARİHİN, KÜLTÜRÜN VE LEZZETİN BULUŞTUĞU ŞEHİR</p>
+
+    <div class="don-kutu">
+        <div class="papyon">
+            <span class="papyon-orta"></span>
+        </div>
+       <a href="../index.html">← Ana Sayfaya Dön</a>
+    </div>
+</header>
+
+<main class="container">
+
+    <section aria-labelledby="tarihce-baslik">
+        <div class="bolum-ust">
+            <div class="kucuk-baslik">Geçmişten Günümüze</div>
+            <h2 id="tarihce-baslik">Bir Şehrin Hikâyesi</h2>
+            <div class="bolum-cizgi"></div>
+        </div>
+
+        <div class="tarihceler">
+
+            <article class="tarihce-kutu">
+                <span class="dil-etiketi">TÜRKÇE</span>
+                <h3>Adana'nın Tarihçesi</h3>
+
+                <p>
+                    Adana, Türkiye'nin güneyinde, Çukurova'nın bereketli topraklarında
+                    ve Seyhan Nehri'nin kıyısında yer alan köklü bir şehirdir.
+                    Bölgenin tarihi binlerce yıl öncesine uzanır. Verimli toprakları,
+                    su kaynakları ve önemli geçiş yolları sayesinde Adana, tarih
+                    boyunca farklı medeniyetlerin dikkatini çekmiştir.
+                </p>
+
+                <p style="margin-top:14px;">
+                    Çukurova ve çevresi Hititler başta olmak üzere birçok eski
+                    uygarlığın etkisi altında kalmıştır. Daha sonraki dönemlerde
+                    Persler, Makedonyalılar, Romalılar ve Bizanslılar bölgenin
+                    tarihinde iz bırakmıştır. Roma döneminden günümüze ulaşan
+                    Taşköprü, Adana'nın en tanınmış tarihî eserlerinden biridir.
+                    Seyhan Nehri üzerinde bulunan köprü, şehrin geçmişiyle bugünü
+                    birbirine bağlayan önemli bir simgedir.
+                </p>
+
+                <p style="margin-top:14px;">
+                    Orta Çağ boyunca bölge, farklı siyasi güçlerin egemenliğine
+                    girmiş; Türklerin Anadolu'daki ilerleyişiyle yeni bir kültürel
+                    dönem yaşamıştır. Adana, Osmanlı döneminde tarım ve ticaret
+                    açısından önem kazanmıştır. Özellikle pamuk üretimi, Çukurova'nın
+                    ekonomik gelişiminde büyük rol oynamıştır.
+                </p>
+
+                <p style="margin-top:14px;">
+                    Günümüzde Adana; tarihî yapıları, geniş tarım alanları,
+                    kendine özgü mutfağı, geleneksel kültürü ve canlı şehir
+                    yaşamıyla öne çıkar. Adana Kebabı, Sabancı Merkez Camii,
+                    Taşköprü ve her yıl düzenlenen kültür-sanat etkinlikleri,
+                    şehrin tanınmasına katkıda bulunur. Adana, geçmişin izlerini
+                    modern yaşamla bir araya getiren özel bir Anadolu şehridir.
+                </p>
+            </article>
+
+            <article class="tarihce-kutu">
+                <span class="dil-etiketi">ENGLISH</span>
+                <h3>The History of Adana</h3>
+
+                <p class="ingilizce">
+                    Adana is a historic city in southern Türkiye, situated on the
+                    fertile plains of Çukurova and along the Seyhan River. Its
+                    history stretches back thousands of years. Thanks to its
+                    productive agricultural land, water resources and important
+                    trade routes, the region has attracted many civilizations
+                    throughout history.
+                </p>
+
+                <p class="ingilizce" style="margin-top:14px;">
+                    The wider Çukurova region was influenced by several ancient
+                    civilizations, including the Hittites. In later periods,
+                    Persians, Macedonians, Romans and Byzantines also left their
+                    mark on the area. One of Adana's best-known historical
+                    landmarks is Taşköprü, a Roman-era stone bridge spanning the
+                    Seyhan River and connecting the city's past with its present.
+                </p>
+
+                <p class="ingilizce" style="margin-top:14px;">
+                    During the Middle Ages, the region came under the influence
+                    of different political powers. The arrival and expansion of
+                    Turkish communities brought new cultural traditions.
+                    Under Ottoman rule, Adana became increasingly important
+                    for agriculture and trade. Cotton production played a major
+                    role in the economic development of the Çukurova plain.
+                </p>
+
+                <p class="ingilizce" style="margin-top:14px;">
+                    Today, Adana is known for its historical monuments, fertile
+                    countryside, distinctive cuisine and vibrant cultural life.
+                    Famous landmarks include Taşköprü and Sabancı Central Mosque,
+                    while Adana Kebab is one of the city's most celebrated
+                    culinary specialties. Adana brings together the heritage
+                    of the past and the energy of modern urban life.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="kesif-bolumu" aria-labelledby="kesif-baslik">
+        <div class="bolum-ust">
+            <div class="kucuk-baslik">Adana Seni Bekliyor</div>
+            <h2 id="kesif-baslik">Şehrin Güzelliklerini Keşfet</h2>
+            <div class="bolum-cizgi"></div>
+        </div>
+
+        <div class="kartlar">
+
+            <a class="kart" href="gezilecek.html">
+                <div class="kart-ikon">⌖</div>
+                <h3>Gezilecek <span>Yerler</span></h3>
+                <p>Adana'nın tarihî yapılarını, doğal güzelliklerini ve mutlaka görülmesi gereken noktalarını keşfet.</p>
+                <span class="kesfet">YERLERİ KEŞFET &nbsp; →</span>
+            </a>
+
+            <a class="kart" href="oyunlar.html">
+                <div class="kart-ikon">♬</div>
+                <h3>Halk <span>Oyunları</span></h3>
+                <p>Adana'nın geleneksel danslarını, müziğini ve nesilden nesile aktarılan kültürünü tanı.</p>
+                <span class="kesfet">KÜLTÜRÜ TANI &nbsp; →</span>
+            </a>
+
+            <a class="kart" href="lezzetler.html">
+                <div class="kart-ikon">❦</div>
+                <h3>Adana'nın <span>Lezzetleri</span></h3>
+                <p>Meşhur kebabından yöresel tatlarına kadar Adana mutfağının eşsiz lezzetleriyle tanış.</p>
+                <span class="kesfet">LEZZETLERİ KEŞFET &nbsp; →</span>
+            </a>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <strong>ANADOLU'NUN ATLASI</strong>
+    <p>ANADOLU'NUN HİKÂYESİNİ BİRLİKTE KEŞFET</p>
+</footer>
+
+</body>
+</html>
+```

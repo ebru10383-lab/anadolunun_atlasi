@@ -1,9 +1,29 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZL3MHBJVWN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-ZL3MHBJVWN');
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Detay - Anadolu'nun Atlası</title>
+<meta name="description" content="Anadolu'nun Atlası şehir detayları, fotoğraf galerisi, tarihçe bilgileri ve harita konumları.">
+<link rel="canonical" href="https://ebru10383-lab.github.io/anadolunun_atlasi/detay-yeni.html">
+<link rel="icon" type="image/png" href="images/atlas-logo.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Detay | Anadolu'nun Atlası">
+<meta property="og:description" content="Anadolu'nun Atlası şehir detayları, fotoğraf galerisi, tarihçe bilgileri ve harita konumları.">
+<meta property="og:url" content="https://ebru10383-lab.github.io/anadolunun_atlasi/detay-yeni.html">
+<meta property="og:image" content="https://ebru10383-lab.github.io/anadolunun_atlasi/images/atlas-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
@@ -184,7 +204,7 @@ document.getElementById("galeriYazi").innerText=sehir+"'nın güzelliklerini far
 const fotolar=ISIMLE_FOTOGRAFLAR[yer.ad]||FOTOGRAFLAR[plaka+"-"+id]||yer.fotolar||[];
 const galeri=document.getElementById("galeri");
 if(fotolar.length===1){galeri.classList.add("tek");}
-galeri.innerHTML=fotolar.map(function(f,i){if(f.toLowerCase().endsWith(".mp4")){return '<video controls preload="metadata" playsinline><source src="'+f+'" type="video/mp4"></video>';}return '<img src="'+f+'" alt="'+yer.ad+' fotoğrafı '+(i+1)+'">';}).join("");
+galeri.innerHTML=fotolar.map(function(f,i){if(f.toLowerCase().endsWith(".mp4")){return '<video controls preload="none" playsinline><source src="'+f+'" type="video/mp4"></video>';}return '<img src="'+f+'" alt="'+yer.ad+' fotoğrafı '+(i+1)+'" loading="lazy" decoding="async">';}).join("");
 document.querySelectorAll("#galeri img").forEach(function(img){let sure;img.addEventListener("mouseenter",function(){sure=setTimeout(function(){img.classList.add("buyuk");},1000);});img.addEventListener("mouseleave",function(){clearTimeout(sure);img.classList.remove("buyuk");});});
 document.getElementById("tr").innerText=yer.tr||yer.aciklama||"";
 document.getElementById("en").innerText=yer.en||"English history will be added soon.";
