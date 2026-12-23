@@ -65,6 +65,7 @@ body{background:#fdfbf8;color:#3d2929}
 <div class="wrap" id="app"></div>
 <script src="sehirler.js"></script>
 <script src="lezzetler.js"></script>
+<script src="malzemeler.js"></script>
 <script>
 const SEHIRLER_LISTE=["Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya","Ankara","Antalya","Artvin","Aydın","Balıkesir","Bilecik","Bingöl","Bitlis","Bolu","Burdur","Bursa","Çanakkale","Çankırı","Çorum","Denizli","Diyarbakır","Edirne","Elazığ","Erzincan","Erzurum","Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkari","Hatay","Isparta","Mersin","İstanbul","İzmir","Kars","Kastamonu","Kayseri","Kırklareli","Kırşehir","Kocaeli","Konya","Kütahya","Malatya","Manisa","Kahramanmaraş","Mardin","Muğla","Muş","Nevşehir","Niğde","Ordu","Rize","Sakarya","Samsun","Siirt","Sinop","Sivas","Tekirdağ","Tokat","Trabzon","Tunceli","Şanlıurfa","Uşak","Van","Yozgat","Zonguldak","Aksaray","Bayburt","Karaman","Kırıkkale","Batman","Şırnak","Bartın","Ardahan","Iğdır","Yalova","Karabük","Kilis","Osmaniye","Düzce"];
 const YEMEKLER={
@@ -511,6 +512,8 @@ yemek+" is one of the most loved local flavours of "+sehir+" cuisine, passed dow
 "Yöresel malzemeler|Tereyağı|Baharat|Tuz","Local ingredients|Butter|Spices|Salt",
 "Malzemeleri hazırla|Geleneksel usulde pişir|Dinlendir|Sıcak servis et","Prepare ingredients|Cook in traditional style|Rest|Serve warm"];
 if(YAPILIS[yemek]){d[7]=YAPILIS[yemek];}
+const mlz=(typeof MALZEMELER!=='undefined')&&(MALZEMELER[sehir+"|"+yemek]||MALZEMELER[yemek]);
+if(mlz){d[5]=mlz[0];d[6]=mlz[1];}
 const harita="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(d[1]+" "+sehir);
 app.innerHTML=`
 <div class="ust"><div class="kucuk">${sehir.toUpperCase()} • YÖRESEL LEZZETLER</div>
